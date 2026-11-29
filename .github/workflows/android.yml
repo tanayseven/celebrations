@@ -48,11 +48,17 @@ jobs:
           # the last release
           fetch-depth: 0
 
-      # Node, Java and gh, as locked in mise.lock: only these, not the desktop apps' tools
+      # Java and gh, as locked in mise.lock: only these, not the desktop apps' tools
       - name: Setup tools with mise
         uses: jdx/mise-action@v5
         with:
-          install_args: node java gh
+          install_args: java gh
+
+      # Capacitor 8's CLI needs Node 22, which mise.lock doesn't pin yet
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
 
       - name: Cache Gradle
         uses: gradle/actions/setup-gradle@v6

@@ -33,7 +33,7 @@
 		"@capacitor/android": "^8.0.0",
 		"@capacitor/core": "^8.0.0",
 		"@capacitor/filesystem": "^7.1.9",
-		"@capacitor/share": "^7.0.4",
+		"@capacitor/share": "^8.0.0",
 		"@fontsource/baloo-bhai-2": "5.3.0",
 		"@fontsource/baloo-bhaina-2": "5.3.0",
 		"@fontsource/baloo-chettan-2": "5.3.0",

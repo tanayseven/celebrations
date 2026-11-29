@@ -111,12 +111,15 @@ version = "22.22.0"
 backend = "core:node"
 
 [tools.node."platforms.linux-x64"]
+checksum = "sha256:c33c39ed9c80deddde77c960d00119918b9e352426fd604ba41638d6526a4744"
 url = "https://nodejs.org/dist/v22.22.0/node-v22.22.0-linux-x64.tar.gz"
 
 [tools.node."platforms.macos-arm64"]
+checksum = "sha256:5ed4db0fcf1eaf84d91ad12462631d73bf4576c1377e192d222e48026a902640"
 url = "https://nodejs.org/dist/v22.22.0/node-v22.22.0-darwin-arm64.tar.gz"
 
 [tools.node."platforms.windows-x64"]
+checksum = "sha256:c97fa376d2becdc8863fcd3ca2dd9a83a9f3468ee7ccf7a6d076ec66a645c77a"
 url = "https://nodejs.org/dist/v22.22.0/node-v22.22.0-win-x64.zip"
 
 [[tools.python]]

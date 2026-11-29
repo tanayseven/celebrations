@@ -145,7 +145,9 @@ The app is wrapped for Android with [Capacitor](https://capacitorjs.com) 7 (the 
 $ npm run android:build
 ```
 
-will build the web app, copy it into the Android project, and build a debug APK at `android/app/build/outputs/apk/debug/app-debug.apk`.
+will build the web app, copy it into the Android project, and build a debug APK at `android/app/build/outputs/apk/debug/app-debug.apk`. The [Android check](.github/workflows/android-check.yml) builds it the same way for every pull request that changes the Android project, the npm packages or the tools, so an update that breaks it is found before it's merged rather than by the nightly release.
+
+Capacitor and its plugins are compiled with the Kotlin that `kotlin_version` in `android/variables.gradle` names. It has to be at least as new as the Kotlin standard library the AndroidX libraries bring in: AppCompat 1.8 brings Kotlin 2.1's, which Kotlin 1.9, Capacitor's own default, can't read.
 
 ```sh
 $ npm run android:run

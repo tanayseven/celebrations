@@ -4,14 +4,20 @@ ext {
     compileSdkVersion = 36
     targetSdkVersion = 36
     androidxActivityVersion = '1.9.2'
-    androidxAppCompatVersion = '1.7.0'
-    androidxCoordinatorLayoutVersion = '1.2.0'
+    androidxAppCompatVersion = '1.8.0'
+    androidxCoordinatorLayoutVersion = '1.3.0'
     androidxCoreVersion = '1.15.0'
     androidxFragmentVersion = '1.8.4'
-    coreSplashScreenVersion = '1.0.1'
+    coreSplashScreenVersion = '1.2.0'
     androidxWebkitVersion = '1.12.1'
     junitVersion = '4.13.2'
     androidxJunitVersion = '1.2.1'
-    androidxEspressoCoreVersion = '3.6.1'
+    androidxEspressoCoreVersion = '3.7.0'
     cordovaAndroidVersion = '10.1.1'
+    // The Kotlin that Capacitor and its plugins (Filesystem) are compiled with, which
+    // otherwise is 1.9. AppCompat 1.8 and Core SplashScreen 1.2 bring in Kotlin 2's
+    // standard library, which Kotlin 1.9 can't read. 2.1.20 is the standard library
+    // AppCompat 1.8 brings, and works with the Android Gradle plugin 8.7 and Gradle 8.11
+    // the app's built with
+    kotlin_version = '2.1.20'
 }

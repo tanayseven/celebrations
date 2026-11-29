@@ -27,7 +27,7 @@ Live at: https://diwali.tanay.tech/, and the game itself at https://diwali.tanay
 [![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)](https://github.com/tanayseven/diwali/releases/latest)
 [![Web](https://img.shields.io/badge/Web-browser-4285F4?style=flat)](https://diwali.tanay.tech/play)
 
-[![Capacitor](https://img.shields.io/badge/Capacitor-7-119EFF?style=flat&logo=capacitor&logoColor=white)](https://capacitorjs.com)
+[![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?style=flat&logo=capacitor&logoColor=white)](https://capacitorjs.com)
 [![Matter.js](https://img.shields.io/badge/Matter.js-0.20-4B5562?style=flat)](https://brm.io/matter-js/)
 [![Wails](https://img.shields.io/badge/Wails-2.17-DF0000?style=flat&logo=wails&logoColor=white)](https://wails.io)
 [![Go](https://img.shields.io/badge/Go-1.27-00ADD8?style=flat&logo=go&logoColor=white)](https://go.dev)
@@ -139,13 +139,15 @@ will serve that build locally.
 
 ## Android
 
-The app is wrapped for Android with [Capacitor](https://capacitorjs.com) 7 (the newest that runs on Node 20), in `android/`. It always runs in landscape, turning between either way round with the device but never into portrait, on tablets and foldables too, and it can't be put in split screen. It has no internet permission: the manifest removes it, so no plugin can add it back. Its only permission is to vibrate, for the feedback below. It needs the Android SDK, with `ANDROID_HOME` pointing at it, and JDK 21, which mise installs.
+The app is wrapped for Android with [Capacitor](https://capacitorjs.com) 8 (which needs Node 22 or newer), in `android/`. It always runs in landscape, turning between either way round with the device but never into portrait, on tablets and foldables too, and it can't be put in split screen. It has no internet permission: the manifest removes it, so no plugin can add it back. Its only permission is to vibrate, for the feedback below. It needs the Android SDK, with `ANDROID_HOME` pointing at it, and JDK 21, which mise installs.
 
 ```sh
 $ npm run android:build
 ```
 
-will build the web app, copy it into the Android project, and build a debug APK at `android/app/build/outputs/apk/debug/app-debug.apk`.
+will build the web app, copy it into the Android project, and build a debug APK at `android/app/build/outputs/apk/debug/app-debug.apk`. The [Android check](.github/workflows/android-check.yml) builds it the same way for every pull request that changes the Android project, the npm packages or the tools, so an update that breaks it is found before it's merged rather than by the nightly release.
+
+Capacitor and its plugins are compiled with the Kotlin that `kotlin_version` in `android/variables.gradle` names. It has to be at least as new as the Kotlin standard library the AndroidX libraries bring in: AppCompat 1.8 brings Kotlin 2.1's, which Kotlin 1.9, Capacitor's own default, can't read.
 
 ```sh
 $ npm run android:run
@@ -161,9 +163,7 @@ will build the release app bundle for Google Play at `android/app/build/outputs/
 
 ### Google Play
 
-Each nightly bundle is released on Google Play's testing tracks, once the `PLAY_SERVICE_ACCOUNT_JSON` secret is set; until then those steps are skipped. It's uploaded once, to **internal** testing, which isn't reviewed, so its testers get it within minutes. Then `scripts/release/play-release.sh` releases the same build through Play's API, without uploading it again, to everyone on **closed** (`alpha`) testing. Google reviews it first, so it reaches people after the review.
-
-**Open** (`beta`) testing and **production** are left out for now. Play refuses both with "Precondition check failed" until a new personal account's closed test has run long enough (12 testers for 14 days) and Google gives it access. Once it does, add `beta production:0.2` back after `alpha` in `.github/workflows/android.yml`: that releases to everyone on open testing, and to production as a **staged rollout to 20%** of users. Each track is changed on its own, so one Play won't take a release on, such as a testing track that isn't set up yet, doesn't stop the others: the run fails, and its log says which track and what Play said.
+Each nightly bundle is released on every one of Google Play's tracks, once the `PLAY_SERVICE_ACCOUNT_JSON` secret is set; until then those steps are skipped. It's uploaded once, to **internal** testing, which isn't reviewed, so its testers get it within minutes. Then `scripts/release/play-release.sh` releases the same build through Play's API, without uploading it again, to everyone on **closed** (`alpha`) and **open** (`beta`) testing, and to **production** as a **staged rollout to 20%** of users. Google reviews those first, so they reach people after the review. Each track is changed on its own, so one Play won't take a release on, such as a testing track that isn't set up yet, or open testing and production on a new personal account before its closed test is done, doesn't stop the others: the run fails, and its log says which track and what Play said.
 
 The script is run from the workflow's own commit, not the tag's, so a fix to it applies to a tag built again. The [Android build](.github/workflows/android.yml) can be run by hand for a tag from the Actions tab: that builds it again, attaches it to its release, and publishes it, as long as Play doesn't have its version code yet. Its "what's new" notes are the release's changelog, the commits since the release before it. To give it to everyone, increase the rollout to 100% in Play Console, under Production; or halt it there if something's wrong. A newer release replaces one still rolling out, so with releases most nights, the rest of the users only get a release once it's rolled out to everyone. The tracks, and the production rollout's share, are the arguments to `play-release.sh` in `.github/workflows/android.yml`.
 
@@ -284,7 +284,7 @@ The Desktop build can also be run by hand from the Actions tab with a date tag, 
 The [Notify](.github/workflows/notify.yml) workflow posts to a Discord channel when a run on `main` or for a release finishes, through the webhook in the `CI_NOTIFY_WEBHOOK` secret; without it, nothing's posted. It posts:
 
 - **A deploy from `main`:** whether the website's up to date, with the commit merged, or the step it failed at.
-- **A release** (the nightly's, or the Android, desktop or itch.io workflow's for a tag pushed or run by hand): how it went on the GitHub release (each of Android, Windows, macOS and Linux), Google Play (internal and closed testing), itch.io and the website, each passed, failed (at which step), skipped (for want of its secret) or not run (as something before it failed), with the commits since the last release.
+- **A release** (the nightly's, or the Android, desktop or itch.io workflow's for a tag pushed or run by hand): how it went on the GitHub release (each of Android, Windows, macOS and Linux), Google Play (internal testing, then closed and open testing and production), itch.io and the website, each passed, failed (at which step), skipped (for want of its secret) or not run (as something before it failed), with the commits since the last release.
 
 A nightly with nothing new to release posts nothing. [`scripts/notify/notify.mjs`](scripts/notify/notify.mjs) works out what happened from the run's jobs and steps, by their names, and [`scripts/notify/messages.mjs`](scripts/notify/messages.mjs) has everything the messages say and how they look: the wording, emoji and colours, whether successes or a nightly with nothing new are posted, and who's mentioned when something fails. To see a change to it, post one of each kind of message, made up, to the channel:
 

@@ -84,13 +84,18 @@ const reactions = [7, 10, 6, 12, 8]
 const reactionJitter = 1.5
 const quickestReaction = 5
 // What a race can be, by what the player does to win it. A race asked for in the URL
-// (?challenge=rangoli) is the first one every time, as the tests ask
+// (?challenge=rangoli) is the first one every time, and with ?challenge=none there are
+// none, as the tests ask, so a race can't add to the points they count
 type Challenge = Decoration["kind"]
 const challengeFor: Record<Challenge, Progress> = {kandil: "kandilLit", lights: "lightsHung", rangoli: "rangoliPlaced"}
 const askedChallenge = (() => {
   const asked = new URLSearchParams(window.location.search).get("challenge")
-  return asked && asked in challengeFor ? asked as Challenge : undefined
+  return asked === "none" ? "none" : asked && asked in challengeFor ? asked as Challenge : undefined
 })()
+// With ?neighbours=still in the URL, the neighbours put nothing up, race for nothing and
+// set off no rockets, as tests of what the player does ask: a neighbour quick to a race,
+// or with a kandil to shield a hit, would otherwise beat a test on a slow machine
+const stillNeighbours = new URLSearchParams(window.location.search).get("neighbours") === "still"
 
 // A pill at the top of the screen with the time left, the player's points, and who's
 // ahead of them, if anyone is
@@ -596,7 +601,9 @@ const runTournamentRound = async (background: Background, neighbours: Decoration
   // When each neighbour puts up each of its decorations, spread over its share of the
   // round, from when it starts. What it doesn't get to in time isn't put up
   let paceIdx = 0
-  const planned = neighbours.flatMap((decorations, idx) => {
+  // None, if they're to stay still
+  const busy = stillNeighbours ? neighbours.map((): Decoration[] => []) : neighbours
+  const planned = busy.flatMap((decorations, idx) => {
     if (decorations.length === 0) {
       return []
     }
@@ -614,15 +621,16 @@ const runTournamentRound = async (background: Background, neighbours: Decoration
   }).sort((a, b) => a.at - b.at)
 
   // Which neighbour's which pace, for how quickly they react to a race
-  const reactionOf = new Map(neighbours.flatMap((decorations, idx) => decorations.length > 0 ? [idx] : [])
+  // Only those with something to put up race and set off rockets
+  const reactionOf = new Map(busy.flatMap((decorations, idx) => decorations.length > 0 ? [idx] : [])
     .map((idx, k) => [idx, reactions[k % reactions.length]]))
-  // The races, each a different thing to do, the one asked for first
+  // The races, each a different thing to do, the one asked for first, or none
   const kinds = (Object.keys(challengeFor) as Challenge[]).sort(() => Math.random() - 0.5)
-  if (askedChallenge) {
+  if (askedChallenge && askedChallenge !== "none") {
     kinds.splice(kinds.indexOf(askedChallenge), 1)
     kinds.unshift(askedChallenge)
   }
-  const races = challengeAt.map((share, k) => ({at: roundSeconds * share, kind: kinds[k % kinds.length]}))
+  const races = askedChallenge === "none" ? [] : challengeAt.map((share, k) => ({at: roundSeconds * share, kind: kinds[k % kinds.length]}))
   const open = (kind: Challenge, now: number) => {
     const length = Math.min(challengeSeconds, roundSeconds - now)
     race = {kind, until: now + length, length}

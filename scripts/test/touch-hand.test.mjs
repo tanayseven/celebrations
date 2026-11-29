@@ -644,8 +644,9 @@ test("a tournament round counts down, scores what's put up, ranks every house, a
   round.on("pageerror", error => console.error("Page error:", error.message))
   try {
     // A round long enough to put down a rangoli in on a very slow machine, where the game
-    // runs a good deal slower than the clock
-    await round.goto(`http://localhost:${port}/?guests=off&start=porch&round=90`)
+    // runs a good deal slower than the clock, without races, so the rangoli can't win one
+    // and score more than its own 40
+    await round.goto(`http://localhost:${port}/?guests=off&start=porch&round=90&challenge=none`)
     await round.getByRole("button", {name: "English"}).tap()
     for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
       await round.getByText(text).waitFor({timeout: 60000})
@@ -771,8 +772,10 @@ test("a street challenge in a tournament round is won by the first house to do i
   const round = await context.newPage()
   round.on("pageerror", error => console.error("Page error:", error.message))
   try {
-    // The first race, a quarter of the way in, is to put down a rangoli
-    await round.goto(`http://localhost:${port}/?guests=off&start=porch&round=90&challenge=rangoli`)
+    // The first race, a quarter of the way in, is to put down a rangoli. The neighbours
+    // stay still, as one hurrying its own rangoli down can win the race in 5 seconds,
+    // before a slow machine's tapped
+    await round.goto(`http://localhost:${port}/?guests=off&start=porch&round=90&challenge=rangoli&neighbours=still`)
     await round.getByRole("button", {name: "English"}).tap()
     for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
       await round.getByText(text).waitFor({timeout: 60000})
@@ -815,8 +818,10 @@ test("in a tournament round, a rocket put down at the end of the porch is aimed 
   const round = await context.newPage()
   round.on("pageerror", error => console.error("Page error:", error.message))
   try {
-    // Zoomed all the way out, to see the whole of the porch, to its ends
-    await round.goto(`http://localhost:${port}/?guests=off&camera&round=120`)
+    // Zoomed all the way out, to see the whole of the porch, to its ends. The neighbours
+    // stay still, so Sai Krupa hangs no kandil to shield the hit, and none of their rockets
+    // slow a slow machine down further
+    await round.goto(`http://localhost:${port}/?guests=off&camera&round=120&neighbours=still`)
     await round.getByRole("button", {name: "English"}).tap()
     for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
       await round.getByText(text).waitFor({timeout: 60000})
@@ -856,17 +861,13 @@ test("in a tournament round, a rocket put down at the end of the porch is aimed 
     await round.waitForTimeout(500)
     await round.touchscreen.tap(spot.x, spot.y - 6)
     await round.waitForFunction(() => /You 15/.test(document.querySelector("[role=status]")?.textContent ?? ""), undefined, {timeout: 20000})
-    // Its fuse burns down, it flies across and bursts over Sai Krupa: a hit, or, if Sai
-    // Krupa's hung a kandil by then, as it might have on a slow machine, shielded
-    const over = ["Your rocket burst over Sai Krupa +25", "Sai Krupa's kandil shielded it +10"]
-    await round.waitForFunction(over => window.feedLines.some(line => over.includes(line)), over, {timeout: 60000})
-    if (await round.evaluate(() => window.feedLines.includes("Your rocket burst over Sai Krupa +25"))) {
-      // 15 for lighting it and 25 for the hit, or more, if a kandil's shielded a neighbour's since
-      // in the pill, or in the results, if the round's over by now on a slow machine
-      await round.waitForFunction(() => Number(/You (\d+)/.exec(document.querySelector("[role=status]")?.textContent ?? "")?.[1]
-        ?? /\(You\)\s*(\d+)/.exec(document.querySelector("[aria-label=Results]")?.textContent ?? "")?.[1]) >= 40,
-        undefined, {timeout: 15000})
-    }
+    // Its fuse burns down, it flies across and bursts over Sai Krupa, a hit
+    await round.waitForFunction(() => window.feedLines.includes("Your rocket burst over Sai Krupa +25"), undefined, {timeout: 60000})
+    // 15 for lighting it and 25 for the hit, in the pill, or in the results, if the round's
+    // over by now on a slow machine
+    await round.waitForFunction(() => Number(/You (\d+)/.exec(document.querySelector("[role=status]")?.textContent ?? "")?.[1]
+      ?? /\(You\)\s*(\d+)/.exec(document.querySelector("[aria-label=Results]")?.textContent ?? "")?.[1]) === 40,
+      undefined, {timeout: 15000})
   } finally {
     await context.close()
   }

@@ -17,7 +17,7 @@ ext {
     // The Kotlin that Capacitor and its plugins (Filesystem) are compiled with, which
     // otherwise is 1.9. AppCompat 1.8 and Core SplashScreen 1.2 bring in Kotlin 2's
     // standard library, which Kotlin 1.9 can't read. 2.1.20 is the standard library
-    // AppCompat 1.8 brings, and works with the Android Gradle plugin 8.7 and Gradle 8.11
+    // AppCompat 1.8 brings, and works with the Android Gradle plugin 9 and Gradle 9
     // the app's built with
     kotlin_version = '2.1.20'
 }

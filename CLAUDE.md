@@ -19,3 +19,4 @@ See README.md for what the app does and how to run, build and deploy it.
 
 - Every tool is pinned to an exact version in `mise.toml` and locked in `mise.lock`, which installs must match. After adding a tool or changing a version, run `mise lock` and commit both files. Keep new versions at least a week old (`minimum_release_age`).
 - Generated files are made with `mise run generate` (or `generate:i18n`, `generate:icons`), not by hand.
+- The tests don't build the Android app; `.github/workflows/android-check.yml` does, on pull requests that change the Android project, the npm packages or the tools. Capacitor and its plugins are compiled with the Kotlin in `kotlin_version` in `android/variables.gradle`, which must be at least the Kotlin standard library the AndroidX libraries bring in: an AndroidX update that needs a newer one fails to build until it's raised.

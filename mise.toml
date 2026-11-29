@@ -36,6 +36,11 @@ lockfile_platforms = ["linux-x64", "macos-arm64", "windows-x64"]
 # Checks each download's signatures and provenance again on every install, not only
 # when it was locked
 locked_verify_provenance = true
+# Node 22.22.0's entries in mise.lock have no checksums yet (`mise lock` couldn't be run
+# when it was bumped), so installs would fail. Node's downloads are still checked against
+# its signed SHASUMS by node.verify and node.gpg_verify below. Once `mise lock` has
+# recorded the checksums, delete this line to require them again
+locked_require_checksum = false
 # Every check of a download that its publisher makes possible
 slsa = true
 github_attestations = true

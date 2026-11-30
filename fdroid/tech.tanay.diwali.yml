@@ -18,20 +18,20 @@ Builds:
     subdir: android/app
     init:
       - cd ../..
-      - curl -Lo node.tar.gz https://nodejs.org/dist/v20.18.0/node-v20.18.0-linux-x64.tar.gz
-      - echo "24a5d58a1d4c2903478f4b7c3cfd2eeb5cea2cae3baee11a4dc6a1fed25fec6c  node.tar.gz"
+      - curl -Lo node.tar.gz https://nodejs.org/dist/v26.13.1/node-v26.13.1-linux-x64.tar.gz
+      - echo "518674de2b621728a5e4486f5fb3b7d2900bb3cc4aa97969edaa463db99f9778  node.tar.gz"
         | sha256sum -c -
       - tar xzf node.tar.gz
       - rm node.tar.gz
     gradle:
       - yes
     prebuild:
-      - export PATH=$PWD/../../node-v20.18.0-linux-x64/bin:$PATH
+      - export PATH=$PWD/../../node-v26.13.1-linux-x64/bin:$PATH
       - cd ../..
       - npm ci
       - npm run build
       - npx cap sync android
-      - rm -rf node-v20.18.0-linux-x64
+      - rm -rf node-v26.13.1-linux-x64
       - find node_modules -mindepth 1 -maxdepth 1 ! -name @capacitor -exec rm -rf {} +
       - find node_modules/@capacitor -mindepth 1 -maxdepth 1 ! -name android ! -name filesystem
         ! -name share -exec rm -rf {} +

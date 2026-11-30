@@ -27,7 +27,7 @@ Live at: https://diwali.tanay.tech/, and the game itself at https://diwali.tanay
 [![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)](https://github.com/tanayseven/diwali/releases/latest)
 [![Web](https://img.shields.io/badge/Web-browser-4285F4?style=flat)](https://diwali.tanay.tech/play)
 
-[![Capacitor](https://img.shields.io/badge/Capacitor-7-119EFF?style=flat&logo=capacitor&logoColor=white)](https://capacitorjs.com)
+[![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?style=flat&logo=capacitor&logoColor=white)](https://capacitorjs.com)
 [![Matter.js](https://img.shields.io/badge/Matter.js-0.20-4B5562?style=flat)](https://brm.io/matter-js/)
 [![Wails](https://img.shields.io/badge/Wails-2.17-DF0000?style=flat&logo=wails&logoColor=white)](https://wails.io)
 [![Go](https://img.shields.io/badge/Go-1.27-00ADD8?style=flat&logo=go&logoColor=white)](https://go.dev)
@@ -139,7 +139,7 @@ will serve that build locally.
 
 ## Android
 
-The app is wrapped for Android with [Capacitor](https://capacitorjs.com) 7 (the newest that runs on Node 20), in `android/`. It always runs in landscape, turning between either way round with the device but never into portrait, on tablets and foldables too, and it can't be put in split screen. It has no internet permission: the manifest removes it, so no plugin can add it back. Its only permission is to vibrate, for the feedback below. It needs the Android SDK, with `ANDROID_HOME` pointing at it, and JDK 21, which mise installs.
+The app is wrapped for Android with [Capacitor](https://capacitorjs.com) 8 (which needs Node 22 or newer), in `android/`. It always runs in landscape, turning between either way round with the device but never into portrait, on tablets and foldables too, and it can't be put in split screen. It has no internet permission: the manifest removes it, so no plugin can add it back. Its only permission is to vibrate, for the feedback below. It needs the Android SDK, with `ANDROID_HOME` pointing at it, and JDK 21, which mise installs.
 
 ```sh
 $ npm run android:build

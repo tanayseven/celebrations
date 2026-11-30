@@ -1,0 +1,53 @@
+name: Android check
+
+# Builds the Android app for a pull request that changes what goes into it: the Android
+# project, the npm packages (Capacitor and its plugins are built from them), or the tools.
+# The tests don't build it, so without this a dependency update that breaks it, such as
+# an AndroidX library needing a newer Kotlin, is only found when the nightly release
+# fails to build it. It builds the debug APK as the release does, unsigned and unpublished
+on:
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'capacitor.config.ts'
+      - 'mise.toml'
+      - 'mise.lock'
+      - '.github/workflows/android-check.yml'
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request replaces a run still going
+concurrency:
+  group: android-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    # The same runner the release builds on
+    runs-on: ubuntu-latest
+    env:
+      # Every one of mise's protections, which it only takes from the environment
+      MISE_PARANOID: 1
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # Node and Java, as locked in mise.lock
+      - name: Setup tools with mise
+        uses: jdx/mise-action@v5
+        with:
+          install_args: node java
+
+      - name: Cache Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Install dependencies
+        run: npm ci
+
+      # As android.yml builds it, with the runner's Android SDK
+      - name: Build the APK
+        run: npm run android:build

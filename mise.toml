@@ -4,7 +4,7 @@
 # README) and commit both files
 [tools]
 # Capacitor 8's CLI needs Node 22 or newer
-node = "22.23.5"
+node = "26.13.1"
 # For Gradle's Android build
 java = "temurin-21.0.13+9.0.LTS"
 # Attaches the APK to a GitHub release (android.yml)
@@ -14,7 +14,7 @@ aws-cli = "2.41.2"
 # The desktop apps for Windows, macOS and Linux: Go, Wails, which builds them around
 # the system's web view, and nfpm, which packages the Linux one (desktop.yml)
 go = "1.27.4"
-"go:github.com/wailsapp/wails/v2/cmd/wails" = "v2.17.1"
+"go:github.com/wailsapp/wails/v2/cmd/wails" = "v3.1.0"
 "aqua:goreleaser/nfpm" = "2.49.0"
 # Sets up Google Play's publishing in Google Cloud: its API, and the service account
 # android.yml publishes with. mise has it only through a vfox plugin, which runs the

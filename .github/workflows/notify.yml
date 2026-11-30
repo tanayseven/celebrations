@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   notify:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       # It's here, as a secret can't be tested in a step's if
       CI_NOTIFY_WEBHOOK: ${{ secrets.CI_NOTIFY_WEBHOOK }}

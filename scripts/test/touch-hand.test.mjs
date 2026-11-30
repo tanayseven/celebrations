@@ -772,10 +772,12 @@ test("a street challenge in a tournament round is won by the first house to do i
   const round = await context.newPage()
   round.on("pageerror", error => console.error("Page error:", error.message))
   try {
-    // The first race, a quarter of the way in, is to put down a rangoli. The neighbours
-    // stay still, as one hurrying its own rangoli down can win the race in 5 seconds,
-    // before a slow machine's tapped
-    await round.goto(`http://localhost:${port}/?guests=off&start=porch&round=90&challenge=rangoli&neighbours=still`)
+    // The first race, a quarter of the way in, is to put down a rangoli. The round's long
+    // enough that the race opens well after the design's been picked, even on a slow
+    // machine, as it's open for only 10 seconds. The neighbours stay still, as one
+    // hurrying its own rangoli down can win the race in 5 seconds, before a slow
+    // machine's tapped
+    await round.goto(`http://localhost:${port}/?guests=off&start=porch&round=240&challenge=rangoli&neighbours=still`)
     await round.getByRole("button", {name: "English"}).tap()
     for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
       await round.getByText(text).waitFor({timeout: 60000})
@@ -792,12 +794,13 @@ test("a street challenge in a tournament round is won by the first house to do i
     await round.waitForTimeout(800)
     await round.touchscreen.tap(slot(0).x, slot(0).y)
     const panel = round.getByRole("dialog", {name: "Draw Rangoli"})
-    await panel.waitFor({timeout: 3000})
+    await panel.waitFor({timeout: 5000})
     await round.getByRole("button", {name: "centre star"}).tap()
     await round.getByRole("button", {name: "✓"}).tap()
-    await panel.waitFor({state: "hidden", timeout: 3000})
+    await panel.waitFor({state: "hidden", timeout: 5000})
     const race = round.getByRole("alert")
-    await round.getByText("First to put down a rangoli +50").waitFor({timeout: 30000})
+    // The race opens a quarter of the way into the round, 60 seconds in
+    await round.getByText("First to put down a rangoli +50").waitFor({timeout: 60000})
     await round.touchscreen.tap(porch.x, porch.y + 20)
     await round.getByText("You won the race! +50").waitFor({timeout: 5000})
     // Its points and the rangoli's both

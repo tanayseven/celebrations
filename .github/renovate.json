@@ -9,6 +9,12 @@
   "minimumReleaseAge": "7 days",
   "packageRules": [
     {
+      "description": "The Android Gradle plugin 8.x uses an internal Gradle API that Gradle 9.6 removed, so the build fails on it. Stay on Gradle 9.5 until the app moves to an Android Gradle plugin that works with it",
+      "matchDatasources": ["gradle-version"],
+      "matchPackageNames": ["gradle"],
+      "allowedVersions": "<9.6"
+    },
+    {
       "description": "AndroidX and the Android Gradle plugin are only on Google's Maven",
       "matchDatasources": ["maven"],
       "matchPackageNames": ["androidx.**", "com.android.**", "com.google.android.**"],

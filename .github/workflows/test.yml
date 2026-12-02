@@ -1,8 +1,10 @@
 name: Tests
 
-# Every pull request runs the tests in scripts/test/: the game played in headless
-# Chromium as a phone, checking the hand that holds what a finger drags, and the Google
-# Play production release script against a stand-in for Play's API
+# Every pull request type checks the code and builds the website and the itch.io game as
+# they're released, then runs the tests in scripts/test/: the game played in headless
+# Chromium as a phone, checking the hand that holds what a finger drags, and the release
+# scripts against stand-ins. So an update that breaks a build, such as a new TypeScript or
+# Vite, fails its pull request rather than the deploy or the nightly release
 on:
   pull_request:
 
@@ -16,8 +18,8 @@ concurrency:
 
 jobs:
   test:
-    # Not ubuntu-latest, now 26.04, which the locked playwright-core can't install
-    # Chromium on yet
+    # A version, not ubuntu-latest, so a newer one comes as an update of its own, which
+    # these tests run on before it's taken
     runs-on: ubuntu-26.04
     # Usually done in 11 or 12 minutes, but a slow runner can take twice that, and the
     # tournament's tests play whole rounds
@@ -38,6 +40,15 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Type check
+        run: npm run check
+
+      # As the deploy builds the website, and the itch.io release its browser game
+      - name: Build the website and the itch.io game
+        run: |
+          npm run build:web
+          npm run build:itch
 
       # The Chromium that the locked playwright-core was made for, with the system
       # libraries it needs

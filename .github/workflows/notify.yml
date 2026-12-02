@@ -17,6 +17,8 @@ permissions:
 
 jobs:
   notify:
+    # Not for the desktop build's runs for pull requests, which are only checks
+    if: github.event.workflow_run.event != 'pull_request'
     runs-on: ubuntu-26.04
     env:
       # It's here, as a secret can't be tested in a step's if

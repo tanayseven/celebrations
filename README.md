@@ -7,7 +7,7 @@ Live at: https://diwali.tanay.tech/, and the game itself at https://diwali.tanay
 [![PixiJS](https://img.shields.io/badge/PixiJS-8.22-E91E63?style=flat)](https://pixijs.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vite.dev)
-[![Node.js](https://img.shields.io/badge/Node.js-20.18.0-5FA04E?style=flat&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-26.13.1-5FA04E?style=flat&logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![mise](https://img.shields.io/badge/mise-managed-1E1E2E?style=flat)](https://mise.jdx.dev)
 [![Amazon S3](https://img.shields.io/badge/Amazon%20S3-FF9900?style=flat)](https://aws.amazon.com/s3/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white)](https://github.com/tanayseven/diwali/actions/workflows/deploy.yml)
@@ -116,6 +116,16 @@ $ npm run test:e2e
 ```
 
 will play the game in headless Chromium as a phone held sideways (a Pixel 7, with touch) and check that a finger dragging a diya, the match, a firework or a kandil's frame has a hand drawn holding it, and a mouse doesn't; that oil goes into a diya the bottle only touches; that the Fireworks bar's match lights a diya; that a diya let go by a finger with it shown just above the bar goes onto the porch; that a tap on a placed firework doesn't move it; and that the matchstick lights a diya tapped after it's tapped, carried by a mouse after a click, or let go a moment after it's put to it. It starts the dev server itself, and the game is muted from the start, so nothing is heard. It needs Playwright's Chromium (`npx playwright-core install chromium`), or another one in `PLAYWRIGHT_CHROMIUM`. It also runs `scripts/release/play-release.sh` against a local stand-in for Google's token endpoint and Play's API, with a throwaway key, checking the signed token, the release it makes on each track, that a track Play refuses doesn't stop the others, and that a refused token stops it, and `scripts/release/itch.sh` with a stand-in for butler, checking each build goes to its own itch.io channel, and a missing one, or one butler fails to push, fails it after the rest are pushed. The tests are in `scripts/test/`. The [Tests](.github/workflows/test.yml) workflow runs them on every pull request.
+
+Every pull request is checked by building what each part of the release builds, so an update that breaks one fails its pull request rather than the nightly release:
+
+| Check | Runs for | What it does |
+| --- | --- | --- |
+| [Tests](.github/workflows/test.yml) | every pull request | type checks (`npm run check`), builds the website (`build:web`) and the itch.io game (`build:itch`), and runs the tests above |
+| [Android check](.github/workflows/android-check.yml) | changes to the Android project, the npm packages or the tools | builds the Android app |
+| [Desktop build](.github/workflows/desktop.yml) | changes to the desktop app, the npm packages or the tools | builds the Windows, macOS and Linux apps, without releasing them |
+
+[Renovate](https://docs.renovatebot.com) opens the dependency updates, set up in [`.github/renovate.json`](.github/renovate.json): each a week after its release, at most five open at once, kept rebased onto `main` so their checks test them as it is now, with what must match updated together (Wails' library and CLI, Capacitor and its plugins, the Android Gradle plugin and Gradle). It doesn't offer Wails 3, which is a migration of its own.
 
 ```sh
 $ npm run demo

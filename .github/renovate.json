@@ -4,10 +4,42 @@
   "description": [
     "New versions only once they've been out a week, as mise.toml's are (CLAUDE.md).",
     "The Android build looks in google() and mavenCentral() for everything, so Renovate would too, and Maven Central rate-limits it.",
-    "Each library's looked up only where it's published: AndroidX and the Android Gradle plugin on Google's Maven, the rest on Maven Central."
+    "Each library's looked up only where it's published: AndroidX and the Android Gradle plugin on Google's Maven, the rest on Maven Central.",
+    "Each open pull request is rebased whenever main moves, so its checks test it on main as it is now, and only a few are open at once, as each runs the full checks.",
+    "What has to move together is updated together: Wails' library and CLI, Capacitor and its plugins, and the Android Gradle plugin and Gradle."
   ],
   "minimumReleaseAge": "7 days",
+  "rebaseWhen": "behind-base-branch",
+  "prConcurrentLimit": 5,
   "packageRules": [
+    {
+      "description": "Wails' Go library and its CLI, which builds with it, in one pull request",
+      "matchPackageNames": ["github.com/wailsapp/wails/**", "go:github.com/wailsapp/wails/**"],
+      "groupName": "Wails"
+    },
+    {
+      "description": "Wails 3 is a new API and CLI (wails3), under another module path, so a v3 'update' to the v2 library or CLI can't work, as the CLI's v3.1.0 under wails/v2 couldn't even be installed. Moving to it is a migration of its own",
+      "matchPackageNames": ["github.com/wailsapp/wails/**", "go:github.com/wailsapp/wails/**"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Capacitor and its plugins must all be on the same major version, as Capacitor 8 core with Capacitor 7 plugins doesn't build. @capacitor/assets, a separate tool, isn't one of them",
+      "matchPackageNames": ["@capacitor/core", "@capacitor/cli", "@capacitor/android", "@capacitor/filesystem", "@capacitor/share"],
+      "groupName": "Capacitor"
+    },
+    {
+      "description": "The Android Gradle plugin and Gradle, each of which only works with some versions of the other, in one pull request",
+      "matchDatasources": ["maven"],
+      "matchPackageNames": ["com.android.tools.build:gradle"],
+      "groupName": "Android build tools"
+    },
+    {
+      "description": "Gradle, with the Android Gradle plugin",
+      "matchDatasources": ["gradle-version"],
+      "matchPackageNames": ["gradle"],
+      "groupName": "Android build tools"
+    },
     {
       "description": "The Android Gradle plugin 8.x uses an internal Gradle API that Gradle 9.6 removed, so the build fails on it. Stay on Gradle 9.5 until the app moves to an Android Gradle plugin that works with it",
       "matchDatasources": ["gradle-version"],

@@ -5,7 +5,8 @@
 //
 //   kind     "release", a date tag's builds and where they went; "deploy", the website
 //            deployed from a merge to main; "build", a desktop build tried out without a
-//            tag; or "none", a nightly that found nothing new to release
+//            tag; "none", a nightly that found nothing new to release; or "cancelled",
+//            a run stopped on purpose, such as one started by re-pushing a released tag
 //   status   "success", "partial" (some went out, some didn't) or "failure"
 //   tag      the release's date tag, such as 2026.11.27, and previousTag, the one before
 //   since    how many commits are in it since previousTag, if it's known
@@ -32,6 +33,8 @@ export const settings = {
   postSuccess: true,
   // Whether to post when the nightly found nothing new, so made no release
   postNoRelease: false,
+  // Whether to post when a run was cancelled, which is done on purpose, not a failure
+  postCancelled: false,
   // Who to mention when something fails or only partly works, as Discord writes them:
   // "<@user id>", "<@&role id>", or "@here". Empty mentions nobody
   mentionOnFailure: "",
@@ -106,6 +109,12 @@ const shortSha = sha => sha.slice(0, 7)
 
 // The message for a summary, as Discord's webhook takes it, or nothing to post nothing
 export const render = summary => {
+  if (summary.kind === "cancelled") {
+    return settings.postCancelled
+      ? {username: settings.username, avatar_url: settings.avatarUrl, allowed_mentions: {parse: []},
+        embeds: [{title: `⏹️ ${summary.workflow} · cancelled`, url: summary.runUrl, color: colours.none, footer: {text: summary.workflow}, timestamp: summary.finishedAt}]}
+      : undefined
+  }
   const failed = summary.status !== "success"
   if (!failed && !settings.postSuccess) {
     return undefined

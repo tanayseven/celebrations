@@ -47,6 +47,12 @@
       "allowedVersions": "<9.6"
     },
     {
+      "description": "The Android Gradle plugin 9 needs Gradle 9.6 or newer, which the rule above keeps out, and Capacitor 8 is made for the plugin's 8.x. Moving to 9 is a migration of its own, with Capacitor and Gradle, so stay on 8.x until then",
+      "matchDatasources": ["maven"],
+      "matchPackageNames": ["com.android.tools.build:gradle"],
+      "allowedVersions": "<9"
+    },
+    {
       "description": "AndroidX and the Android Gradle plugin are only on Google's Maven",
       "matchDatasources": ["maven"],
       "matchPackageNames": ["androidx.**", "com.android.**", "com.google.android.**"],

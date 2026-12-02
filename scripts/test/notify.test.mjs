@@ -67,6 +67,19 @@ test("a nightly with nothing new posts nothing, unless it's asked to", () => {
   }
 })
 
+test("a cancelled run posts nothing, as it was stopped on purpose, unless it's asked to", () => {
+  const sample = samples["a release that went out everywhere"]
+  const summary = summarise({...sample, run: {...sample.run, conclusion: "cancelled"}})
+  assert.equal(summary.kind, "cancelled")
+  assert.equal(render(summary), undefined)
+  settings.postCancelled = true
+  try {
+    assert.match(render(summary).embeds[0].title, /cancelled/)
+  } finally {
+    settings.postCancelled = false
+  }
+})
+
 test("only failures are posted when successes are switched off, mentioning who's set", () => {
   settings.postSuccess = false
   settings.mentionOnFailure = "<@123456789>"

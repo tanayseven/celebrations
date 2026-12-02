@@ -171,6 +171,11 @@ const summarise = ({run, jobs, tag, previousTag, since, serverUrl = "https://git
   }
   const targets = targetsOf(jobs)
 
+  // Stopped on purpose, such as a build started by re-pushing a tag that's already
+  // released, so not a failure to report
+  if (run.conclusion === "cancelled") {
+    return {...summary, kind: "cancelled", targets: [], status: "cancelled"}
+  }
   if (run.name === "Deploy to S3") {
     return {...summary, kind: "deploy", targets, status: overall(targets, run.conclusion)}
   }

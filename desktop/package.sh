@@ -92,7 +92,7 @@ case $platform in
     build -platform windows/amd64,windows/arm64 -nsis
     for arch in amd64 arm64; do
       label=$([[ $arch == amd64 ]] && echo x64 || echo arm64)
-      # Named after the app, as "Diwali Celebration-amd64-installer.exe"
+      # Named after the app, as "Celebrations-amd64-installer.exe"
       cp build/bin/*-$arch-installer.exe "$out/$name-$version-windows-$label-setup.exe"
       portable="$out/$name-$version-windows-$label"
       mkdir -p "$portable"
@@ -105,7 +105,7 @@ case $platform in
   macos)
     # One app for Intel Macs and Apple silicon both
     build -platform darwin/universal
-    app="build/bin/Diwali Celebration.app"
+    app="build/bin/Celebrations.app"
     identity=${APPLE_SIGNING_IDENTITY:-}
     notarizing=$([[ -n $identity && -n ${APPLE_ID:-} && -n ${APPLE_TEAM_ID:-} && -n ${APPLE_APP_PASSWORD:-} ]] && echo yes || echo)
     # Sent to Apple to be checked, waiting for its verdict, then the ticket it gives
@@ -133,7 +133,7 @@ case $platform in
     cp -R "$app" "$image/"
     ln -s /Applications "$image/Applications"
     dmg="$out/$name-$version-macos.dmg"
-    hdiutil create -volname "Diwali Celebration" -srcfolder "$image" -ov -format UDZO "$dmg"
+    hdiutil create -volname "Celebrations" -srcfolder "$image" -ov -format UDZO "$dmg"
     rm -rf "$image"
     if [[ -n $identity ]]; then
       codesign --force --timestamp --sign "$identity" "$dmg"

@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Odia, in Odia script
 const or = {
-	title: "ଦୀପାବଳି ଉତ୍ସବ",
+	title: "ଉତ୍ସବ",
+	diwaliTitle: "ଦୀପାବଳି ଉତ୍ସବ",
 	loading: "ଲୋଡ୍ ହେଉଛି…",
+	festivals: {
+		heading: "ଆପଣ କ'ଣ ପାଳନ କରୁଛନ୍ତି?",
+		diwali: "ଦୀପାବଳି",
+		diwaliAbout: "ଦୀପ ଜାଳନ୍ତୁ, ବାଣ ଫୁଟାନ୍ତୁ ଏବଂ ରଙ୍ଗୋଲି ଆଙ୍କନ୍ତୁ",
+		christmas: "ଖ୍ରୀଷ୍ଟମାସ",
+		christmasAbout: "ଗଛ ରଖନ୍ତୁ, ବଲ୍ ଝୁଲାନ୍ତୁ ଏବଂ ଆଲୋକ ଲଗାନ୍ତୁ",
+	},
+	christmas: {
+		decorations: "ଖ୍ରୀଷ୍ଟମାସ ଗଛ",
+		tree: "ଖ୍ରୀଷ୍ଟମାସ ଗଛ",
+		treeHint: "ସେଠାରେ ରଖିବାକୁ ପିଣ୍ଡାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ",
+		star: "ତାରା",
+		starHint: "ଉପରେ ଲଗାଇବାକୁ ଗୋଟିଏ ଗଛରେ ଟ୍ୟାପ୍ କରନ୍ତୁ",
+		bauble: "ସଜ୍ଜା ବଲ୍",
+		baubleHint: "ଝୁଲାଇବାକୁ ଗୋଟିଏ ଗଛରେ ଟ୍ୟାପ୍ କରନ୍ତୁ",
+		gift: "ଉପହାର",
+		giftHint: "ସେଠାରେ ରଖିବାକୁ ପିଣ୍ଡାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ",
+		housePickerHint: "ଖ୍ରୀଷ୍ଟମାସ ପାଇଁ ଏହାକୁ ସଜାନ୍ତୁ। ଆପଣଙ୍କ ପଡ଼ୋଶୀମାନେ ସେମାନଙ୍କ ଗଛ ଓ ଆଲୋକ ଆଗରୁ ଲଗାଇ ସାରିଛନ୍ତି, ଏବଂ ବରଫ ପଡ଼ୁଛି।",
+	},
 	tools: {
 		diyas: "ଦୀପ",
 		fireworks: "ବାଣ",
@@ -84,8 +104,6 @@ const or = {
 		heading: "ଆପଣ କିପରି ପାଳିବେ?",
 		freePlay: "ମୁକ୍ତ ଖେଳ",
 		freePlayAbout: "ନିଜ ଗତିରେ ଆପଣଙ୍କ ଘର ସଜାନ୍ତୁ",
-		tournament: "ପ୍ରତିଯୋଗିତା",
-		tournamentAbout: "ସବୁଠାରୁ ସୁନ୍ଦର ଘର ପାଇଁ ପଡ଼ୋଶୀଙ୍କ ସହ ପ୍ରତିଯୋଗିତା କରନ୍ତୁ",
 		greeting: "ଶୁଭେଚ୍ଛା",
 		greetingAbout: "ପଠାଇବା ପାଇଁ ଭିଡିଓ ଶୁଭେଚ୍ଛା ରେକର୍ଡ କରନ୍ତୁ",
 	},
@@ -104,34 +122,6 @@ const or = {
 		wish: "ଦୀପାବଳିର ଶୁଭେଚ୍ଛା, {to}!",
 		signed: "ଅନେକ ସ୍ନେହ ସହ, {from}",
 		shareText: "ଦୀପାବଳିର ଶୁଭେଚ୍ଛା, {to}! {from}ଙ୍କ ତରଫରୁ ଦୀପାବଳି ଶୁଭେଚ୍ଛା, {url} ରେ ତିଆରି",
-	},
-	tournament: {
-		you: "ଆପଣ",
-		go: "ଆରମ୍ଭ!",
-		results: "ଫଳାଫଳ",
-		youWin: "ଆପଣ ଜିତିଲେ!",
-		houseWins: "{house} ଜିତିଲା!",
-		playAgain: "ପୁଣି ଖେଳନ୍ତୁ",
-		street: "ପୂରା ଗଳି ଦେଖାନ୍ତୁ",
-		streetLeft: "ବାମ ପଟର ଘର",
-		streetRight: "ଡାହାଣ ପଟର ଘର",
-		feed: {
-			lights: "{house} ଆଲୁଅ ଲଗାଇଲା",
-			kandil: "{house} ଆକାଶଦୀପ ଟାଙ୍ଗିଲା",
-			rangoli: "{house} ରଙ୍ଗୋଲି ଆଙ୍କିଲା",
-			hit: "{house}ର ରକେଟ {target} ଉପରେ ଫାଟିଲା",
-			hitYou: "{house}ର ରକେଟ ଆପଣଙ୍କ ଘର ଉପରେ ଫାଟିଲା",
-			youHit: "ଆପଣଙ୍କ ରକେଟ {house} ଉପରେ ଫାଟିଲା",
-			shielded: "{house}ର ଆକାଶଦୀପ ରକ୍ଷା କଲା",
-			youShielded: "ଆପଣଙ୍କ ଆକାଶଦୀପ ରକ୍ଷା କଲା",
-		},
-		challenge: {
-			kandil: "ସମସ୍ତଙ୍କ ଆଗରୁ ଆକାଶଦୀପ ଟାଙ୍ଗନ୍ତୁ",
-			lights: "ସମସ୍ତଙ୍କ ଆଗରୁ ଆଲୁଅର ମାଳ ଟାଙ୍ଗନ୍ତୁ",
-			rangoli: "ସମସ୍ତଙ୍କ ଆଗରୁ ରଙ୍ଗୋଲି ଆଙ୍କନ୍ତୁ",
-			won: "{house} ଦୌଡ଼ ଜିତିଲା",
-			youWon: "ଆପଣ ଦୌଡ଼ ଜିତିଲେ!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

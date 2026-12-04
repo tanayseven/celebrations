@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Maithili, in Devanagari
 const mai = {
-	title: "दिवाली उत्सव",
+	title: "उत्सव",
+	diwaliTitle: "दिवाली उत्सव",
 	loading: "लोड भ' रहल अछि…",
+	festivals: {
+		heading: "अहाँ की मना रहल छी?",
+		diwali: "दिवाली",
+		diwaliAbout: "दीया जराउ, फटाका छोड़ू आ रंगोली बनाउ",
+		christmas: "क्रिसमस",
+		christmasAbout: "गाछ लगाउ, सजावटी गेंद टाँगू आ लाइट लगाउ",
+	},
+	christmas: {
+		decorations: "क्रिसमस गाछ",
+		tree: "क्रिसमस गाछ",
+		treeHint: "ओतए रखबाक लेल ओसारा पर टैप करू",
+		star: "तारा",
+		starHint: "ऊपर लगेबाक लेल कोनो गाछ पर टैप करू",
+		bauble: "सजावटी गेंद",
+		baubleHint: "टाँगबाक लेल कोनो गाछ पर टैप करू",
+		gift: "उपहार",
+		giftHint: "ओतए रखबाक लेल ओसारा पर टैप करू",
+		housePickerHint: "एकरा क्रिसमस लेल सजाउ। अहाँक पड़ोसी अपन गाछ आ लाइट पहिनहि लगा लेने छथि, आ बर्फ खसि रहल अछि।",
+	},
 	tools: {
 		diyas: "दीया",
 		fireworks: "पटाखा",
@@ -84,8 +104,6 @@ const mai = {
 		heading: "अहाँ कोना मनाएब?",
 		freePlay: "मुक्त खेल",
 		freePlayAbout: "अपन घर अपन गति सँ सजाउ",
-		tournament: "प्रतियोगिता",
-		tournamentAbout: "सभसँ सुन्नर घरक लेल पड़ोसी सभ सँ प्रतियोगिता करू",
 		greeting: "शुभकामना",
 		greetingAbout: "पठेबाक लेल वीडियो शुभकामना रिकॉर्ड करू",
 	},
@@ -104,34 +122,6 @@ const mai = {
 		wish: "दिवालीक शुभकामना, {to}!",
 		signed: "बहुत स्नेहक संग, {from}",
 		shareText: "दिवालीक शुभकामना, {to}! {from} दिससँ दिवालीक शुभकामना, {url} पर बनाओल",
-	},
-	tournament: {
-		you: "अहाँ",
-		go: "शुरू!",
-		results: "परिणाम",
-		youWin: "अहाँ जीति गेलहुँ!",
-		houseWins: "{house} जीति गेल!",
-		playAgain: "फेर सँ खेलू",
-		street: "पूरा गली देखाउ",
-		streetLeft: "बामा दिसक घर",
-		streetRight: "दहिना दिसक घर",
-		feed: {
-			lights: "{house} बत्ती लगौलक",
-			kandil: "{house} कंदील टांगलक",
-			rangoli: "{house} रंगोली बनौलक",
-			hit: "{house}क रॉकेट {target}क ऊपर फुटल",
-			hitYou: "{house}क रॉकेट अहाँक घरक ऊपर फुटल",
-			youHit: "अहाँक रॉकेट {house}क ऊपर फुटल",
-			shielded: "{house}क कंदील बचा लेलक",
-			youShielded: "अहाँक कंदील बचा लेलक",
-		},
-		challenge: {
-			kandil: "सभसँ पहिने कंदील टाँगू",
-			lights: "सभसँ पहिने बत्तीक लड़ी लगाउ",
-			rangoli: "सभसँ पहिने रंगोली बनाउ",
-			won: "{house} दौड़ जीति लेलक",
-			youWon: "अहाँ दौड़ जीति लेलहुँ!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

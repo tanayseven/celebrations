@@ -3,13 +3,13 @@ Categories:
 License: MIT
 AuthorName: Tanay PrabhuDesai
 WebSite: https://diwali.tanay.tech
-SourceCode: https://github.com/tanayseven/diwali
-IssueTracker: https://github.com/tanayseven/diwali/issues
+SourceCode: https://github.com/tanayseven/celebrations
+IssueTracker: https://github.com/tanayseven/celebrations/issues
 
-AutoName: Diwali Celebration
+AutoName: Celebrations
 
 RepoType: git
-Repo: https://github.com/tanayseven/diwali.git
+Repo: https://github.com/tanayseven/celebrations.git
 
 Builds:
   - versionName: 2026.11.06

@@ -1,6 +1,6 @@
 {
   "$schema": "https://wails.io/schemas/config.v2.json",
-  "name": "Diwali Celebration",
+  "name": "Celebrations",
   "outputfilename": "diwali-celebration",
   "frontend:dir": "..",
   "frontend:install": "npm ci",
@@ -12,9 +12,9 @@
   },
   "info": {
     "companyName": "Tanay PrabhuDesai",
-    "productName": "Diwali Celebration",
+    "productName": "Celebrations",
     "productVersion": "0.0.0",
     "copyright": "Copyright © Tanay PrabhuDesai, MIT License",
-    "comments": "Light diyas, set off fireworks, hang kandils and draw rangoli on Diwali night"
+    "comments": "Celebrate Diwali or Christmas on a house's porch at night"
   }
 }

@@ -47,14 +47,19 @@ let browser
 let page
 let touchscreen
 
-// Free play, from the menu after the splashes, once it's faded in, as taps before then
-// are taken to be meant for the splash before
-const freePlay = async on => {
-  const menu = on.getByRole("dialog", {name: "How will you celebrate?"})
+// A button on a menu, once it's faded in, as taps before then are taken to be meant for
+// the screen before
+const pickFrom = async (on, heading, choice) => {
+  const menu = on.getByRole("dialog", {name: heading})
   await menu.waitFor({timeout: 10000})
-  await on.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='How will you celebrate?']")).opacity === "1")
-  await menu.getByRole("button", {name: "Free play"}).tap()
+  await on.waitForFunction(name => getComputedStyle(document.querySelector(`[aria-label='${name}']`)).opacity === "1", heading)
+  await menu.getByRole("button", {name: choice}).tap()
   await menu.waitFor({state: "hidden", timeout: 20000})
+}
+// Diwali, from the festivals after the splashes, then free play, from its menu
+const freePlay = async on => {
+  await pickFrom(on, "What are you celebrating?", "Diwali")
+  await pickFrom(on, "How will you celebrate?", "Free play")
 }
 
 before(async () => {
@@ -534,12 +539,16 @@ test("the first visit picks a house, then the guided first run waits for each st
       await first.waitForTimeout(900)
       await first.touchscreen.tap(screen.width / 2, screen.height / 2)
     }
-    // Then free play or a tournament, the tournament shown behind the trophy
-    const menu = first.getByRole("dialog", {name: "How will you celebrate?"})
-    await menu.waitFor({timeout: 10000})
-    const tournament = menu.getByRole("button", {name: "Tournament"})
-    assert.ok(await tournament.locator("img[src$='trophy.svg']").count() === 1, "the tournament's shown with the trophy")
-    await freePlay(first)
+    // Then which festival, and for Diwali, free play or a greeting
+    const choicesOf = async heading => {
+      const menu = first.getByRole("dialog", {name: heading})
+      await menu.waitFor({timeout: 10000})
+      return menu.getByRole("button").evaluateAll(buttons => buttons.map(button => button.getAttribute("aria-label")))
+    }
+    assert.deepEqual(await choicesOf("What are you celebrating?"), ["Diwali", "Christmas"])
+    await pickFrom(first, "What are you celebrating?", "Diwali")
+    assert.deepEqual(await choicesOf("How will you celebrate?"), ["Free play", "Greeting"])
+    await pickFrom(first, "How will you celebrate?", "Free play")
     // Every house on the street to pick from, and the first picked, and remembered
     const picker = first.getByRole("dialog", {name: "Pick your house"})
     await picker.waitFor({timeout: 10000})
@@ -628,249 +637,6 @@ test("in the Android app, a kandil lit in a later session is followed, after a p
     await asked.waitFor({state: "hidden", timeout: 3000})
     const saved = await app.evaluate(() => JSON.parse(localStorage.getItem("diwali-rating")))
     assert.deepEqual(saved, {sessions: 2, askFrom: 5, never: false}, "asked again three sessions on")
-  } finally {
-    await context.close()
-  }
-})
-
-test("a tournament round counts down, scores what's put up, ranks every house, and goes back to free play", async () => {
-  const context = await browser.newContext(phone)
-  await context.addInitScript(settings => {
-    localStorage.setItem("diwali-audio", JSON.stringify(settings))
-    localStorage.setItem("diwali-house", "deepaNiwas")
-    localStorage.setItem("diwali-introduced-tools", JSON.stringify(["tour", "rangoli"]))
-  }, muted)
-  const round = await context.newPage()
-  round.on("pageerror", error => console.error("Page error:", error.message))
-  try {
-    // A round long enough to put down a rangoli in on a very slow machine, where the game
-    // runs a good deal slower than the clock, without races, so the rangoli can't win one
-    // and score more than its own 40
-    await round.goto(`http://localhost:${port}/?guests=off&start=porch&round=90&challenge=none`)
-    await round.getByRole("button", {name: "English"}).tap()
-    for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
-      await round.getByText(text).waitFor({timeout: 60000})
-      await round.waitForTimeout(900)
-      await round.touchscreen.tap(screen.width / 2, screen.height / 2)
-    }
-    const menu = round.getByRole("dialog", {name: "How will you celebrate?"})
-    await menu.waitFor({timeout: 10000})
-    await round.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='How will you celebrate?']")).opacity === "1")
-    await menu.getByRole("button", {name: "Tournament"}).tap()
-    // The time left and the player's points, at the top
-    const hud = round.getByRole("status")
-    await hud.waitFor({timeout: 30000})
-    assert.match(await hud.innerText(), /You 0/)
-    // Once it's started, a rangoli put down scores, picked from its panel and put down
-    // with a tap, as it can be without a drag on a slow machine
-    await round.getByText("Go!").waitFor({timeout: 30000})
-    await round.touchscreen.tap(52, rail.rangoli)
-    await round.waitForTimeout(800)
-    await round.touchscreen.tap(slot(0).x, slot(0).y)
-    const panel = round.getByRole("dialog", {name: "Draw Rangoli"})
-    await panel.waitFor({timeout: 5000})
-    await round.getByRole("button", {name: "centre star"}).tap()
-    await round.getByRole("button", {name: "✓"}).tap()
-    await panel.waitFor({state: "hidden", timeout: 5000})
-    await round.touchscreen.tap(porch.x, porch.y + 20)
-    // 40, or 90 if the race just then was to put down a rangoli
-    await round.waitForFunction(() => /You (40|90)\b/.test(document.querySelector("[role=status]")?.textContent ?? ""), undefined, {timeout: 30000})
-    // Then every house, ranked, with the player's among them
-    const results = round.getByRole("dialog", {name: "Results"})
-    await results.waitFor({timeout: 150000})
-    assert.equal(await results.getByRole("listitem").count(), 6)
-    assert.match(await results.innerText(), /Deepa Niwas \(You\)\s+(40|90)\b/)
-    assert.equal(await hud.count(), 0, "the round's time and points are gone")
-    await round.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='Results']")).opacity === "1")
-    await results.getByRole("button", {name: "Free play"}).tap()
-    await results.waitFor({state: "hidden", timeout: 5000})
-  } finally {
-    await context.close()
-  }
-})
-
-test("in a tournament round, the street button shows three houses at a time, slid along by the arrows, a tap on a neighbour looks at it, and what it puts up is said", async () => {
-  const context = await browser.newContext(phone)
-  await context.addInitScript(settings => {
-    localStorage.setItem("diwali-audio", JSON.stringify(settings))
-    localStorage.setItem("diwali-house", "deepaNiwas")
-  }, muted)
-  const round = await context.newPage()
-  round.on("pageerror", error => console.error("Page error:", error.message))
-  try {
-    await round.goto(`http://localhost:${port}/?guests=off&start=porch&round=90&camera`)
-    await round.getByRole("button", {name: "English"}).tap()
-    for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
-      await round.getByText(text).waitFor({timeout: 60000})
-      await round.waitForTimeout(900)
-      await round.touchscreen.tap(screen.width / 2, screen.height / 2)
-    }
-    const menu = round.getByRole("dialog", {name: "How will you celebrate?"})
-    await menu.waitFor({timeout: 10000})
-    await round.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='How will you celebrate?']")).opacity === "1")
-    await menu.getByRole("button", {name: "Tournament"}).tap()
-    await round.getByText("Go!").waitFor({timeout: 30000})
-    const street = round.getByRole("button", {name: "Show the whole street"})
-    await street.tap()
-    await round.waitForTimeout(1500)
-    assert.equal(await street.getAttribute("aria-pressed"), "true")
-    // Which houses are wholly on screen, from side to side and roof to ground, once the
-    // view's eased there, which can take a good few seconds on a slow machine
-    const shows = async expected => {
-      try {
-        await round.waitForFunction(expected => JSON.stringify(window.diwaliCamera.houses().map(({left, top, right, bottom}) => {
-          const from = window.diwaliCamera.toScreen({x: left, y: top})
-          const to = window.diwaliCamera.toScreen({x: right, y: bottom})
-          return from.x >= 0 && from.y >= 0 && to.x <= innerWidth && to.y <= innerHeight
-        })) === JSON.stringify(expected), expected, {timeout: 20000})
-      } catch {
-        assert.fail(`the houses on screen aren't ${JSON.stringify(expected)}`)
-      }
-      // And it's stopped there, not moving from one frame to the next, as a tap while
-      // it's still moving doesn't count
-      await round.waitForFunction(() => {
-        const {x} = window.diwaliCamera.toScreen({x: 0, y: 0})
-        const still = window.lastViewX === x
-        window.lastViewX = x
-        return still
-      }, undefined, {timeout: 20000, polling: "raf"})
-    }
-    // Deepa Niwas, third along, with a neighbour either side
-    await shows([false, true, true, true, false, false])
-    // Then a house along to the right
-    await round.getByRole("button", {name: "Houses to the right"}).tap()
-    await shows([false, false, true, true, true, false])
-    // A tap on the house furthest right of them looks at it, out of the street
-    const last = await round.evaluate(() => {
-      const {left, right, bottom} = window.diwaliCamera.houses()[4]
-      return window.diwaliCamera.toScreen({x: (left + right) / 2, y: bottom - 60})
-    })
-    await round.touchscreen.tap(last.x, last.y)
-    await round.waitForFunction(() => document.querySelector("[aria-label='Show the whole street']").getAttribute("aria-pressed") === "false",
-      undefined, {timeout: 5000})
-    // Eased in to it, in the middle of the screen, however long that takes
-    await round.waitForFunction(width => {
-      const {left, right} = window.diwaliCamera.houses()[4]
-      return Math.abs(window.diwaliCamera.toScreen({x: (left + right) / 2, y: 0}).x - width / 2) < width / 4
-    }, screen.width, {timeout: 20000})
-    // A neighbour's decorating is said under the round's pill, as it's done, the first
-    // of it a good while into the round, as the neighbours take their time
-    await round.waitForFunction(() => [...document.querySelectorAll("[aria-live=polite]")]
-      .some(line => / \+\d+$/.test(line.textContent ?? "")), undefined, {timeout: 60000})
-  } finally {
-    await context.close()
-  }
-})
-
-test("a street challenge in a tournament round is won by the first house to do it, here the player's rangoli", async () => {
-  const context = await browser.newContext(phone)
-  await context.addInitScript(settings => {
-    localStorage.setItem("diwali-audio", JSON.stringify(settings))
-    localStorage.setItem("diwali-house", "deepaNiwas")
-    localStorage.setItem("diwali-introduced-tools", JSON.stringify(["tour"]))
-  }, muted)
-  const round = await context.newPage()
-  round.on("pageerror", error => console.error("Page error:", error.message))
-  try {
-    // The first race, a quarter of the way in, is to put down a rangoli. The round's long
-    // enough that the race opens well after the design's been picked, even on a slow
-    // machine, as it's open for only 10 seconds. The neighbours stay still, as one
-    // hurrying its own rangoli down can win the race in 5 seconds, before a slow
-    // machine's tapped
-    await round.goto(`http://localhost:${port}/?guests=off&start=porch&round=240&challenge=rangoli&neighbours=still`)
-    await round.getByRole("button", {name: "English"}).tap()
-    for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
-      await round.getByText(text).waitFor({timeout: 60000})
-      await round.waitForTimeout(900)
-      await round.touchscreen.tap(screen.width / 2, screen.height / 2)
-    }
-    const menu = round.getByRole("dialog", {name: "How will you celebrate?"})
-    await menu.waitFor({timeout: 10000})
-    await round.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='How will you celebrate?']")).opacity === "1")
-    await menu.getByRole("button", {name: "Tournament"}).tap()
-    await round.getByText("Go!").waitFor({timeout: 30000})
-    // A design picked, ready to put down once the race starts
-    await round.touchscreen.tap(52, rail.rangoli)
-    await round.waitForTimeout(800)
-    await round.touchscreen.tap(slot(0).x, slot(0).y)
-    const panel = round.getByRole("dialog", {name: "Draw Rangoli"})
-    await panel.waitFor({timeout: 5000})
-    await round.getByRole("button", {name: "centre star"}).tap()
-    await round.getByRole("button", {name: "✓"}).tap()
-    await panel.waitFor({state: "hidden", timeout: 5000})
-    const race = round.getByRole("alert")
-    // The race opens a quarter of the way into the round, 60 seconds in
-    await round.getByText("First to put down a rangoli +50").waitFor({timeout: 60000})
-    await round.touchscreen.tap(porch.x, porch.y + 20)
-    await round.getByText("You won the race! +50").waitFor({timeout: 5000})
-    // Its points and the rangoli's both
-    await round.waitForFunction(() => /You 90/.test(document.querySelector("[role=status]")?.textContent ?? ""), undefined, {timeout: 3000})
-    assert.equal(await race.count(), 1)
-  } finally {
-    await context.close()
-  }
-})
-
-test("in a tournament round, a rocket put down at the end of the porch is aimed at the house next door, and bursting over it scores", async () => {
-  const context = await browser.newContext(phone)
-  await context.addInitScript(settings => {
-    localStorage.setItem("diwali-audio", JSON.stringify(settings))
-    localStorage.setItem("diwali-house", "deepaNiwas")
-    localStorage.setItem("diwali-introduced-tools", JSON.stringify(["tour", "fireworks"]))
-  }, muted)
-  const round = await context.newPage()
-  round.on("pageerror", error => console.error("Page error:", error.message))
-  try {
-    // Zoomed all the way out, to see the whole of the porch, to its ends. The neighbours
-    // stay still, so Sai Krupa hangs no kandil to shield the hit, and none of their rockets
-    // slow a slow machine down further
-    await round.goto(`http://localhost:${port}/?guests=off&camera&round=120&neighbours=still`)
-    await round.getByRole("button", {name: "English"}).tap()
-    for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
-      await round.getByText(text).waitFor({timeout: 60000})
-      await round.waitForTimeout(900)
-      await round.touchscreen.tap(screen.width / 2, screen.height / 2)
-    }
-    const menu = round.getByRole("dialog", {name: "How will you celebrate?"})
-    await menu.waitFor({timeout: 10000})
-    await round.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='How will you celebrate?']")).opacity === "1")
-    await menu.getByRole("button", {name: "Tournament"}).tap()
-    await round.getByText("Go!").waitFor({timeout: 30000})
-    // Every line said under the round's pill, kept, as each is soon said over
-    await round.evaluate(() => {
-      window.feedLines = []
-      const feed = document.querySelector("[aria-live=polite]")
-      new MutationObserver(() => window.feedLines.push(feed.textContent)).observe(feed, {childList: true, characterData: true, subtree: true})
-    })
-    await round.touchscreen.tap(52, rail.fireworks)
-    // Its bar slid all the way in, which on a slow machine drawing a few frames a second
-    // takes a good deal longer than it looks
-    await round.waitForTimeout(2500)
-    // Near the right-hand end of the porch, with Sai Krupa next door that side
-    const spot = await round.evaluate(() => {
-      const {left, right, bottom} = window.diwaliCamera.house()
-      return window.diwaliCamera.toScreen({x: left + (right - left) * 0.86, y: bottom - 40})
-    })
-    await round.mouse.move(slot(4).x, slot(4).y)
-    await round.mouse.down()
-    await round.mouse.move(spot.x, spot.y, {steps: 12})
-    // Let go once it's got there, which can take a moment on a slow machine
-    await round.waitForTimeout(300)
-    await round.mouse.up()
-    await round.waitForTimeout(300)
-    // Lit with the match, taken in hand with a tap and put to it with another, as the
-    // tests that light things do, which a slow machine manages
-    await round.touchscreen.tap(slot(6).x, slot(6).y)
-    await round.waitForTimeout(500)
-    await round.touchscreen.tap(spot.x, spot.y - 6)
-    await round.waitForFunction(() => /You 15/.test(document.querySelector("[role=status]")?.textContent ?? ""), undefined, {timeout: 20000})
-    // Its fuse burns down, it flies across and bursts over Sai Krupa, a hit
-    await round.waitForFunction(() => window.feedLines.includes("Your rocket burst over Sai Krupa +25"), undefined, {timeout: 60000})
-    // 15 for lighting it and 25 for the hit, in the pill, or in the results, if the round's
-    // over by now on a slow machine
-    await round.waitForFunction(() => Number(/You (\d+)/.exec(document.querySelector("[role=status]")?.textContent ?? "")?.[1]
-      ?? /\(You\)\s*(\d+)/.exec(document.querySelector("[aria-label=Results]")?.textContent ?? "")?.[1]) === 40,
-      undefined, {timeout: 15000})
   } finally {
     await context.close()
   }

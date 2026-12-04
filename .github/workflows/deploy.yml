@@ -58,18 +58,41 @@ jobs:
         # With the website's home page, which the apps don't have
         run: npm run build:web
 
-      - name: Configure AWS Credentials OIDC login
+      # The same website goes to three sites, each with a bucket and a deploy role of its
+      # own: diwali.tanay.tech, christmas.tanay.tech (xmas.tanay.tech redirects to it) and
+      # celebrations.tanay.tech. Each role's credentials go in an AWS profile named after
+      # its site, so one doesn't replace another
+      - name: Log in to AWS for diwali.tanay.tech
         uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: 'arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-actions-for-diwali'
           aws-region: us-east-1
+          aws-profile: diwali
 
+      - name: Log in to AWS for christmas.tanay.tech
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: 'arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-actions-for-christmas'
+          aws-region: us-east-1
+          aws-profile: christmas
+
+      - name: Log in to AWS for celebrations.tanay.tech
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: 'arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-actions-for-celebrations'
+          aws-region: us-east-1
+          aws-profile: celebrations
+
+      # One step for every site, as notify.mjs reports the website by this step's name
       - name: Deploy to S3
         run: |
-          aws s3 cp dist/ s3://diwali.tanay.tech/ --recursive --exclude index.html --exclude home.html
-          # CloudFront serves the bucket as it is, without S3's website hosting, so each page's
-          # address is a key of its own: the home page at /, the game at /play, and the
-          # privacy policy at /privacy. The game's index.html is only its name in the build
-          aws s3 cp dist/home.html s3://diwali.tanay.tech/index.html --content-type "text/html; charset=utf-8"
-          aws s3 cp dist/index.html s3://diwali.tanay.tech/play --content-type "text/html; charset=utf-8"
-          aws s3 cp dist/privacy.html s3://diwali.tanay.tech/privacy --content-type "text/html; charset=utf-8"
+          for site in diwali christmas celebrations; do
+            bucket="s3://$site.tanay.tech"
+            aws --profile "$site" s3 cp dist/ "$bucket/" --recursive --exclude index.html --exclude home.html
+            # CloudFront serves the bucket as it is, without S3's website hosting, so each page's
+            # address is a key of its own: the home page at /, the game at /play, and the
+            # privacy policy at /privacy. The game's index.html is only its name in the build
+            aws --profile "$site" s3 cp dist/home.html "$bucket/index.html" --content-type "text/html; charset=utf-8"
+            aws --profile "$site" s3 cp dist/index.html "$bucket/play" --content-type "text/html; charset=utf-8"
+            aws --profile "$site" s3 cp dist/privacy.html "$bucket/privacy" --content-type "text/html; charset=utf-8"
+          done

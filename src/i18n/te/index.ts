@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Telugu
 const te = {
-	title: "దీపావళి సంబరాలు",
+	title: "సంబరాలు",
+	diwaliTitle: "దీపావళి సంబరాలు",
 	loading: "లోడ్ అవుతోంది…",
+	festivals: {
+		heading: "మీరు ఏ పండుగ జరుపుకుంటున్నారు?",
+		diwali: "దీపావళి",
+		diwaliAbout: "ప్రమిదలు వెలిగించండి, టపాసులు కాల్చండి, ముగ్గులు వేయండి",
+		christmas: "క్రిస్మస్",
+		christmasAbout: "చెట్టు పెట్టండి, బంతులు వేలాడదీయండి, దీపాలు అలంకరించండి",
+	},
+	christmas: {
+		decorations: "క్రిస్మస్ చెట్టు",
+		tree: "క్రిస్మస్ చెట్టు",
+		treeHint: "అక్కడ పెట్టడానికి వరండాపై ట్యాప్ చేయండి",
+		star: "నక్షత్రం",
+		starHint: "పైన పెట్టడానికి ఒక చెట్టుపై ట్యాప్ చేయండి",
+		bauble: "అలంకరణ బంతి",
+		baubleHint: "వేలాడదీయడానికి ఒక చెట్టుపై ట్యాప్ చేయండి",
+		gift: "బహుమతి",
+		giftHint: "అక్కడ పెట్టడానికి వరండాపై ట్యాప్ చేయండి",
+		housePickerHint: "క్రిస్మస్‌కి దాన్ని అలంకరించండి. మీ పొరుగువారు ఇప్పటికే తమ చెట్లు, దీపాలు పెట్టేశారు, మంచు కురుస్తోంది.",
+	},
 	tools: {
 		diyas: "ప్రమిదలు",
 		fireworks: "టపాసులు",
@@ -84,8 +104,6 @@ const te = {
 		heading: "మీరు ఎలా జరుపుకుంటారు?",
 		freePlay: "స్వేచ్ఛా ఆట",
 		freePlayAbout: "మీ ఇంటిని మీ వేగంలో అలంకరించండి",
-		tournament: "పోటీ",
-		tournamentAbout: "అత్యంత అందమైన ఇంటి కోసం పొరుగువారితో పోటీ పడండి",
 		greeting: "శుభాకాంక్ష",
 		greetingAbout: "పంపడానికి వీడియో శుభాకాంక్షను రికార్డ్ చేయండి",
 	},
@@ -104,34 +122,6 @@ const te = {
 		wish: "దీపావళి శుభాకాంక్షలు, {to}!",
 		signed: "ప్రేమతో, {from}",
 		shareText: "దీపావళి శుభాకాంక్షలు, {to}! {from} నుండి దీపావళి శుభాకాంక్ష, {url} లో తయారైంది",
-	},
-	tournament: {
-		you: "మీరు",
-		go: "మొదలు!",
-		results: "ఫలితాలు",
-		youWin: "మీరు గెలిచారు!",
-		houseWins: "{house} గెలిచింది!",
-		playAgain: "మళ్ళీ ఆడండి",
-		street: "మొత్తం వీధిని చూపించు",
-		streetLeft: "ఎడమ వైపు ఇళ్ళు",
-		streetRight: "కుడి వైపు ఇళ్ళు",
-		feed: {
-			lights: "{house} దీపాల తోరణాలు వేలాడదీసింది",
-			kandil: "{house} ఆకాశదీపం వేలాడదీసింది",
-			rangoli: "{house} ముగ్గు వేసింది",
-			hit: "{house} రాకెట్ {target} పైన పేలింది",
-			hitYou: "{house} రాకెట్ మీ ఇంటి పైన పేలింది",
-			youHit: "మీ రాకెట్ {house} పైన పేలింది",
-			shielded: "{house} ఆకాశదీపం అడ్డుకుంది",
-			youShielded: "మీ ఆకాశదీపం అడ్డుకుంది",
-		},
-		challenge: {
-			kandil: "అందరికంటే ముందు ఆకాశదీపం వేలాడదీయండి",
-			lights: "అందరికంటే ముందు దీపాల తోరణం వేలాడదీయండి",
-			rangoli: "అందరికంటే ముందు ముగ్గు వేయండి",
-			won: "{house} పందెం గెలిచింది",
-			youWon: "మీరు పందెం గెలిచారు!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

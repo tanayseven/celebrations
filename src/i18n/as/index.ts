@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Assamese, in Assamese script
 const asm = {
-	title: "দীপাৱলী উৎসৱ",
+	title: "উৎসৱ",
+	diwaliTitle: "দীপাৱলী উৎসৱ",
 	loading: "লোড হৈ আছে…",
+	festivals: {
+		heading: "আপুনি কি উদযাপন কৰিছে?",
+		diwali: "দীপাৱলী",
+		diwaliAbout: "চাকি জ্বলাওক, আতছবাজী ফুটাওক আৰু ৰংগোলী আঁকক",
+		christmas: "বৰদিন",
+		christmasAbout: "গছ সজাওক, বল ওলোমাওক আৰু লাইট লগাওক",
+	},
+	christmas: {
+		decorations: "খ্ৰীষ্টমাছ গছ",
+		tree: "খ্ৰীষ্টমাছ গছ",
+		treeHint: "তাত ৰাখিবলৈ বাৰান্দাত টেপ কৰক",
+		star: "তৰা",
+		starHint: "ওপৰত বহুৱাবলৈ এজোপা গছত টেপ কৰক",
+		bauble: "সজোৱা বল",
+		baubleHint: "ওলোমাবলৈ এজোপা গছত টেপ কৰক",
+		gift: "উপহাৰ",
+		giftHint: "তাত ৰাখিবলৈ বাৰান্দাত টেপ কৰক",
+		housePickerHint: "বৰদিনৰ বাবে ইয়াক সজাওক। আপোনাৰ চুবুৰীয়াসকলে নিজৰ গছ আৰু লাইট আগতেই লগাই থৈছে, আৰু বৰফ পৰিছে।",
+	},
 	tools: {
 		diyas: "চাকি",
 		fireworks: "আতচবাজী",
@@ -84,8 +104,6 @@ const asm = {
 		heading: "আপুনি কেনেকৈ উদযাপন কৰিব?",
 		freePlay: "মুক্ত খেল",
 		freePlayAbout: "নিজৰ গতিত আপোনাৰ ঘৰ সজাওক",
-		tournament: "প্ৰতিযোগিতা",
-		tournamentAbout: "আটাইতকৈ ধুনীয়া ঘৰৰ বাবে ওচৰ-চুবুৰীয়াৰ সৈতে প্ৰতিযোগিতা কৰক",
 		greeting: "শুভেচ্ছা",
 		greetingAbout: "পঠিয়াবলৈ ভিডিঅ' শুভেচ্ছা ৰেকৰ্ড কৰক",
 	},
@@ -104,34 +122,6 @@ const asm = {
 		wish: "দীপাৱলীৰ শুভেচ্ছা, {to}!",
 		signed: "অশেষ মৰমেৰে, {from}",
 		shareText: "দীপাৱলীৰ শুভেচ্ছা, {to}! {from}ৰ তৰফৰ পৰা দীপাৱলীৰ শুভেচ্ছা, {url}ত বনোৱা",
-	},
-	tournament: {
-		you: "আপুনি",
-		go: "আৰম্ভ!",
-		results: "ফলাফল",
-		youWin: "আপুনি জিকিলে!",
-		houseWins: "{house} জিকিলে!",
-		playAgain: "পুনৰ খেলক",
-		street: "গোটেই পথটো দেখুৱাওক",
-		streetLeft: "বাওঁফালৰ ঘৰ",
-		streetRight: "সোঁফালৰ ঘৰ",
-		feed: {
-			lights: "{house}এ চাকি ওলমাইছে",
-			kandil: "{house}এ আকাশবন্তি ওলমাইছে",
-			rangoli: "{house}এ ৰংগোলী আঁকিছে",
-			hit: "{house}ৰ ৰকেট {target}ৰ ওপৰত ফুটিল",
-			hitYou: "{house}ৰ ৰকেট আপোনাৰ ঘৰৰ ওপৰত ফুটিল",
-			youHit: "আপোনাৰ ৰকেট {house}ৰ ওপৰত ফুটিল",
-			shielded: "{house}ৰ আকাশবন্তিয়ে ৰক্ষা কৰিলে",
-			youShielded: "আপোনাৰ আকাশবন্তিয়ে ৰক্ষা কৰিলে",
-		},
-		challenge: {
-			kandil: "সকলোৰে আগতে আকাশবন্তি ওলমাওক",
-			lights: "সকলোৰে আগতে চাকিৰ মালা ওলমাওক",
-			rangoli: "সকলোৰে আগতে ৰংগোলী আঁকক",
-			won: "{house}এ প্ৰতিযোগিতা জিকিলে",
-			youWon: "আপুনি প্ৰতিযোগিতা জিকিলে!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

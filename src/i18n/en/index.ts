@@ -3,8 +3,33 @@ import type {BaseTranslation} from "../i18n-types"
 // English, the base locale. Every other locale translates these same keys; run
 // `npm run i18n` after changing them to regenerate the types
 const en = {
-	title: "Diwali Celebration",
+	// The app's name, for every festival it celebrates
+	title: "Celebrations",
+	// Diwali's own name for it, as a greeting sent from it is titled
+	diwaliTitle: "Diwali Celebration",
 	loading: "Loading…",
+	// The menu at the start, after the splashes, of which festival to celebrate
+	festivals: {
+		heading: "What are you celebrating?",
+		diwali: "Diwali",
+		diwaliAbout: "Light diyas, set off fireworks and draw rangoli",
+		christmas: "Christmas",
+		christmasAbout: "Put up a tree, hang baubles and string up lights",
+	},
+	// Christmas: its tool of decorations for the tree, each with a line on how it's used, and
+	// the line under the house picker
+	christmas: {
+		decorations: "Christmas Tree",
+		tree: "Christmas tree",
+		treeHint: "Tap the porch to put it there",
+		star: "Star",
+		starHint: "Tap a tree to put it on top",
+		bauble: "Bauble",
+		baubleHint: "Tap a tree to hang it there",
+		gift: "Present",
+		giftHint: "Tap the porch to put it there",
+		housePickerHint: "Decorate it for Christmas. Your neighbours have put up their trees and lights already, and it's snowing.",
+	},
 	// The side rail's tools, each with its own bar of things to use
 	tools: {
 		diyas: "Diyas",
@@ -89,13 +114,11 @@ const en = {
 		heading: "Pick your house",
 		hint: "Decorate it for Diwali. Your neighbours have decorated theirs already, and their families are out celebrating.",
 	},
-	// The menu at the start, after the splashes, to play freely or in a tournament
+	// The menu at the start, after the splashes, to play freely or record a greeting
 	modeMenu: {
 		heading: "How will you celebrate?",
 		freePlay: "Free play",
 		freePlayAbout: "Decorate your house at your own pace",
-		tournament: "Tournament",
-		tournamentAbout: "Compete with the neighbours for the best house",
 		greeting: "Greeting",
 		greetingAbout: "Record a video greeting to send",
 	},
@@ -117,35 +140,6 @@ const en = {
 		signed: "With love, from {from}",
 		// Sent with the video when it's shared
 		shareText: "Happy Diwali, {to}! A Diwali greeting from {from}, made at {url}",
-	},
-	// A round of the tournament: the player, the countdown's last word, and the results
-	tournament: {
-		you: "You",
-		go: "Go!",
-		results: "Results",
-		youWin: "You win!",
-		houseWins: "{house:string} wins!",
-		playAgain: "Play again",
-		street: "Show the whole street",
-		streetLeft: "Houses to the left",
-		streetRight: "Houses to the right",
-		feed: {
-			lights: "{house:string} hung lights",
-			kandil: "{house:string} hung a kandil",
-			rangoli: "{house:string} drew a rangoli",
-			hit: "{house:string}'s rocket burst over {target:string}",
-			hitYou: "{house:string}'s rocket burst over your house",
-			youHit: "Your rocket burst over {house:string}",
-			shielded: "{house:string}'s kandil shielded it",
-			youShielded: "Your kandil shielded it",
-		},
-		challenge: {
-			kandil: "First to hang a kandil",
-			lights: "First to hang a string of lights",
-			rangoli: "First to put down a rangoli",
-			won: "{house:string} won the race",
-			youWon: "You won the race!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

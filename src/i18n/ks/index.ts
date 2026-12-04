@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Kashmiri, in the Perso-Arabic Kashmiri alphabet
 const ks = {
-	title: "دیوالی ہُند جشن",
+	title: "جشن",
+	diwaliTitle: "دیوالی ہُند جشن",
 	loading: "لوڈ سپدان…",
+	festivals: {
+		heading: "توٚہی کیاہ چھِو مناوان؟",
+		diwali: "دیوالی",
+		diwaliAbout: "ژونٛگ زالِو، پٹاخہٕ چلٲوِو تہٕ رنٛگولی بناوِو",
+		christmas: "کرسمس",
+		christmasAbout: "کُل تھٲوِو، گیندٕ ہٲرِو تہٕ لائٹ لٲگِو",
+	},
+	christmas: {
+		decorations: "کرسمس کُل",
+		tree: "کرسمس کُل",
+		treeHint: "تَتھ تھاونہٕ خٲطرٕ برانڈس پیٹھ ٹیپ کٔرِو",
+		star: "تارٕکھ",
+		starHint: "پٮ۪ٹھ تھاونہٕ خٲطرٕ کُنہِ کُلس پیٹھ ٹیپ کٔرِو",
+		bauble: "سجاوٹی گیند",
+		baubleHint: "ہٲرنہٕ خٲطرٕ کُنہِ کُلس پیٹھ ٹیپ کٔرِو",
+		gift: "تحفہٕ",
+		giftHint: "تَتھ تھاونہٕ خٲطرٕ برانڈس پیٹھ ٹیپ کٔرِو",
+		housePickerHint: "یہِ سجٲوِو کرسمس خٲطرٕ۔ توٚہی ہٕندۍ ہمسایہٕ چھِ پنٕنۍ کُل تہٕ لائٹ گۄڈٕے لٲگِتھ، تہٕ شیٖن چھُ پیوان۔",
+	},
 	tools: {
 		diyas: "ژونٛگ",
 		fireworks: "پٹاخہٕ",
@@ -84,8 +104,6 @@ const ks = {
 		heading: "توٚہۍ کِتھ پٲٹھۍ مَناوِو؟",
 		freePlay: "آزاد گِندُن",
 		freePlayAbout: "پنُن گرٕ پننِس رفتارس پٮ۪ٹھ سجٲوِو",
-		tournament: "مُقابلہٕ",
-		tournamentAbout: "سارِوٕے کھۄتہٕ خوبصورت گرٕ خٲطرٕ کٔرِو ہمسایَن سۭتۍ مُقابلہٕ",
 		greeting: "مبارکباد",
 		greetingAbout: "سوزنہٕ خٲطرٕ ویڈیو مبارکباد ریکارڈ کٔرِو",
 	},
@@ -104,34 +122,6 @@ const ks = {
 		wish: "دیوالی مبارک، {to}!",
 		signed: "واریاہ مایہِ سان، {from}",
 		shareText: "دیوالی مبارک، {to}! {from} سٕنٛز طرفہٕ دیوالی ہٕنز مبارکباد، {url} پیٹھ بناونہٕ آمٕژ",
-	},
-	tournament: {
-		you: "توٚہۍ",
-		go: "شروٗع!",
-		results: "نَتیجہٕ",
-		youWin: "توٚہۍ ژیٚنِو!",
-		houseWins: "{house} ژیوٚن!",
-		playAgain: "بیٚیہِ گِندِو",
-		street: "پوٗرٕ کوچہٕ ہاوِو",
-		streetLeft: "کھوَر طرفٕچ گرٕ",
-		streetRight: "دَچھِن طرفٕچ گرٕ",
-		feed: {
-			lights: "{house} لۄگ گاش",
-			kandil: "{house} لۄگ قندیل",
-			rangoli: "{house} بنوٚو رنگولی",
-			hit: "{house} ہُند راکٹ پھٹ {target} پٮ۪ٹھ",
-			hitYou: "{house} ہُند راکٹ پھٹ توٚہی ہٕندِس گرس پٮ۪ٹھ",
-			youHit: "توٚہی ہُند راکٹ پھٹ {house} پٮ۪ٹھ",
-			shielded: "{house} چہِ قندیلہٕ بچوو",
-			youShielded: "توٚہی ہٕنزِ قندیلہٕ بچوو",
-		},
-		challenge: {
-			kandil: "گۄڈٕ قندیل لۄگِو",
-			lights: "گۄڈٕ گاشہٕ لڑ لۄگِو",
-			rangoli: "گۄڈٕ رنگولی بنٲوِو",
-			won: "{house} ژیوٚن دوڑ",
-			youWon: "توٚہۍ ژیٚنِو دوڑ!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

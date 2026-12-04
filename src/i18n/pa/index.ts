@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Punjabi, in Gurmukhi
 const pa = {
-	title: "ਦੀਵਾਲੀ ਦਾ ਜਸ਼ਨ",
+	title: "ਜਸ਼ਨ",
+	diwaliTitle: "ਦੀਵਾਲੀ ਦਾ ਜਸ਼ਨ",
 	loading: "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
+	festivals: {
+		heading: "ਤੁਸੀਂ ਕੀ ਮਨਾ ਰਹੇ ਹੋ?",
+		diwali: "ਦੀਵਾਲੀ",
+		diwaliAbout: "ਦੀਵੇ ਜਗਾਓ, ਪਟਾਕੇ ਚਲਾਓ ਅਤੇ ਰੰਗੋਲੀ ਬਣਾਓ",
+		christmas: "ਕ੍ਰਿਸਮਸ",
+		christmasAbout: "ਰੁੱਖ ਲਗਾਓ, ਸਜਾਵਟੀ ਗੇਂਦਾਂ ਟੰਗੋ ਅਤੇ ਲਾਈਟਾਂ ਲਗਾਓ",
+	},
+	christmas: {
+		decorations: "ਕ੍ਰਿਸਮਸ ਟ੍ਰੀ",
+		tree: "ਕ੍ਰਿਸਮਸ ਟ੍ਰੀ",
+		treeHint: "ਉੱਥੇ ਰੱਖਣ ਲਈ ਬਰਾਂਡੇ 'ਤੇ ਟੈਪ ਕਰੋ",
+		star: "ਤਾਰਾ",
+		starHint: "ਉੱਪਰ ਲਗਾਉਣ ਲਈ ਕਿਸੇ ਰੁੱਖ 'ਤੇ ਟੈਪ ਕਰੋ",
+		bauble: "ਸਜਾਵਟੀ ਗੇਂਦ",
+		baubleHint: "ਟੰਗਣ ਲਈ ਕਿਸੇ ਰੁੱਖ 'ਤੇ ਟੈਪ ਕਰੋ",
+		gift: "ਤੋਹਫ਼ਾ",
+		giftHint: "ਉੱਥੇ ਰੱਖਣ ਲਈ ਬਰਾਂਡੇ 'ਤੇ ਟੈਪ ਕਰੋ",
+		housePickerHint: "ਇਸ ਨੂੰ ਕ੍ਰਿਸਮਸ ਲਈ ਸਜਾਓ। ਤੁਹਾਡੇ ਗੁਆਂਢੀ ਆਪਣੇ ਰੁੱਖ ਅਤੇ ਲਾਈਟਾਂ ਪਹਿਲਾਂ ਹੀ ਲਗਾ ਚੁੱਕੇ ਹਨ, ਅਤੇ ਬਰਫ਼ ਪੈ ਰਹੀ ਹੈ।",
+	},
 	tools: {
 		diyas: "ਦੀਵੇ",
 		fireworks: "ਪਟਾਕੇ",
@@ -84,8 +104,6 @@ const pa = {
 		heading: "ਤੁਸੀਂ ਕਿਵੇਂ ਮਨਾਓਗੇ?",
 		freePlay: "ਖੁੱਲ੍ਹੀ ਖੇਡ",
 		freePlayAbout: "ਆਪਣੇ ਘਰ ਨੂੰ ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ ਸਜਾਓ",
-		tournament: "ਮੁਕਾਬਲਾ",
-		tournamentAbout: "ਸਭ ਤੋਂ ਸੋਹਣੇ ਘਰ ਲਈ ਗੁਆਂਢੀਆਂ ਨਾਲ ਮੁਕਾਬਲਾ ਕਰੋ",
 		greeting: "ਵਧਾਈ",
 		greetingAbout: "ਭੇਜਣ ਲਈ ਵੀਡੀਓ ਵਧਾਈ ਰਿਕਾਰਡ ਕਰੋ",
 	},
@@ -104,34 +122,6 @@ const pa = {
 		wish: "ਦੀਵਾਲੀ ਦੀਆਂ ਵਧਾਈਆਂ, {to}!",
 		signed: "ਬਹੁਤ ਪਿਆਰ ਨਾਲ, {from}",
 		shareText: "ਦੀਵਾਲੀ ਦੀਆਂ ਵਧਾਈਆਂ, {to}! {from} ਵੱਲੋਂ ਦੀਵਾਲੀ ਦੀ ਵਧਾਈ, {url} ਉੱਤੇ ਬਣਾਈ",
-	},
-	tournament: {
-		you: "ਤੁਸੀਂ",
-		go: "ਸ਼ੁਰੂ!",
-		results: "ਨਤੀਜੇ",
-		youWin: "ਤੁਸੀਂ ਜਿੱਤ ਗਏ!",
-		houseWins: "{house} ਜਿੱਤਿਆ!",
-		playAgain: "ਫਿਰ ਖੇਡੋ",
-		street: "ਪੂਰੀ ਗਲੀ ਦਿਖਾਓ",
-		streetLeft: "ਖੱਬੇ ਪਾਸੇ ਦੇ ਘਰ",
-		streetRight: "ਸੱਜੇ ਪਾਸੇ ਦੇ ਘਰ",
-		feed: {
-			lights: "{house} ਨੇ ਲਾਈਟਾਂ ਲਗਾਈਆਂ",
-			kandil: "{house} ਨੇ ਕੰਦੀਲ ਟੰਗੀ",
-			rangoli: "{house} ਨੇ ਰੰਗੋਲੀ ਬਣਾਈ",
-			hit: "{house} ਦਾ ਰਾਕੇਟ {target} ਉੱਤੇ ਫਟਿਆ",
-			hitYou: "{house} ਦਾ ਰਾਕੇਟ ਤੁਹਾਡੇ ਘਰ ਉੱਤੇ ਫਟਿਆ",
-			youHit: "ਤੁਹਾਡਾ ਰਾਕੇਟ {house} ਉੱਤੇ ਫਟਿਆ",
-			shielded: "{house} ਦੀ ਕੰਦੀਲ ਨੇ ਬਚਾ ਲਿਆ",
-			youShielded: "ਤੁਹਾਡੀ ਕੰਦੀਲ ਨੇ ਬਚਾ ਲਿਆ",
-		},
-		challenge: {
-			kandil: "ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਕੰਦੀਲ ਟੰਗੋ",
-			lights: "ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਲਾਈਟਾਂ ਦੀ ਲੜੀ ਲਗਾਓ",
-			rangoli: "ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਰੰਗੋਲੀ ਬਣਾਓ",
-			won: "{house} ਨੇ ਦੌੜ ਜਿੱਤੀ",
-			youWon: "ਤੁਸੀਂ ਦੌੜ ਜਿੱਤੀ!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

@@ -50,5 +50,5 @@ await render(`${root}assets/splash-dark.png`, 2732, 0.36, background)
 // The store's icon, the same as the launcher's before Android 8, and the banner over
 // the app's page
 await render(`${store}/icon.png`, 512, 1.05, background)
-await render(`${store}/featureGraphic.png`, 500, 0.7, background, {width: 1024, name: "Diwali Celebration"})
+await render(`${store}/featureGraphic.png`, 500, 0.7, background, {width: 1024, name: "Celebrations"})
 await browser.close()

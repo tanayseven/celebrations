@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Kannada
 const kn = {
-	title: "ದೀಪಾವಳಿ ಸಂಭ್ರಮ",
+	title: "ಸಂಭ್ರಮ",
+	diwaliTitle: "ದೀಪಾವಳಿ ಸಂಭ್ರಮ",
 	loading: "ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+	festivals: {
+		heading: "ನೀವು ಏನನ್ನು ಆಚರಿಸುತ್ತಿದ್ದೀರಿ?",
+		diwali: "ದೀಪಾವಳಿ",
+		diwaliAbout: "ಹಣತೆ ಹಚ್ಚಿ, ಪಟಾಕಿ ಹೊಡೆಯಿರಿ ಮತ್ತು ರಂಗೋಲಿ ಬಿಡಿಸಿ",
+		christmas: "ಕ್ರಿಸ್‌ಮಸ್",
+		christmasAbout: "ಮರ ಇಡಿ, ಚೆಂಡುಗಳನ್ನು ತೂಗುಹಾಕಿ ಮತ್ತು ದೀಪಗಳನ್ನು ಹಾಕಿ",
+	},
+	christmas: {
+		decorations: "ಕ್ರಿಸ್‌ಮಸ್ ಮರ",
+		tree: "ಕ್ರಿಸ್‌ಮಸ್ ಮರ",
+		treeHint: "ಅಲ್ಲಿ ಇಡಲು ಜಗುಲಿಯ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ",
+		star: "ನಕ್ಷತ್ರ",
+		starHint: "ಮೇಲೆ ಇಡಲು ಒಂದು ಮರದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ",
+		bauble: "ಅಲಂಕಾರದ ಚೆಂಡು",
+		baubleHint: "ತೂಗುಹಾಕಲು ಒಂದು ಮರದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ",
+		gift: "ಉಡುಗೊರೆ",
+		giftHint: "ಅಲ್ಲಿ ಇಡಲು ಜಗುಲಿಯ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ",
+		housePickerHint: "ಕ್ರಿಸ್‌ಮಸ್‌ಗೆ ಅದನ್ನು ಅಲಂಕರಿಸಿ. ನಿಮ್ಮ ನೆರೆಹೊರೆಯವರು ಈಗಾಗಲೇ ತಮ್ಮ ಮರಗಳು ಮತ್ತು ದೀಪಗಳನ್ನು ಹಾಕಿದ್ದಾರೆ, ಮತ್ತು ಹಿಮ ಬೀಳುತ್ತಿದೆ.",
+	},
 	tools: {
 		diyas: "ಹಣತೆಗಳು",
 		fireworks: "ಪಟಾಕಿಗಳು",
@@ -84,8 +104,6 @@ const kn = {
 		heading: "ನೀವು ಹೇಗೆ ಆಚರಿಸುತ್ತೀರಿ?",
 		freePlay: "ಮುಕ್ತ ಆಟ",
 		freePlayAbout: "ನಿಮ್ಮ ಮನೆಯನ್ನು ನಿಮ್ಮದೇ ವೇಗದಲ್ಲಿ ಅಲಂಕರಿಸಿ",
-		tournament: "ಸ್ಪರ್ಧೆ",
-		tournamentAbout: "ಅತ್ಯಂತ ಸುಂದರ ಮನೆಗಾಗಿ ನೆರೆಹೊರೆಯವರೊಂದಿಗೆ ಸ್ಪರ್ಧಿಸಿ",
 		greeting: "ಶುಭಾಶಯ",
 		greetingAbout: "ಕಳುಹಿಸಲು ವೀಡಿಯೊ ಶುಭಾಶಯ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
 	},
@@ -104,34 +122,6 @@ const kn = {
 		wish: "ದೀಪಾವಳಿಯ ಶುಭಾಶಯಗಳು, {to}!",
 		signed: "ಪ್ರೀತಿಯಿಂದ, {from}",
 		shareText: "ದೀಪಾವಳಿಯ ಶುಭಾಶಯಗಳು, {to}! {from} ಅವರಿಂದ ದೀಪಾವಳಿ ಶುಭಾಶಯ, {url} ನಲ್ಲಿ ಮಾಡಿದ್ದು",
-	},
-	tournament: {
-		you: "ನೀವು",
-		go: "ಶುರು!",
-		results: "ಫಲಿತಾಂಶ",
-		youWin: "ನೀವು ಗೆದ್ದಿರಿ!",
-		houseWins: "{house} ಗೆದ್ದಿತು!",
-		playAgain: "ಮತ್ತೆ ಆಡಿ",
-		street: "ಇಡೀ ಬೀದಿಯನ್ನು ತೋರಿಸಿ",
-		streetLeft: "ಎಡಭಾಗದ ಮನೆಗಳು",
-		streetRight: "ಬಲಭಾಗದ ಮನೆಗಳು",
-		feed: {
-			lights: "{house} ದೀಪಗಳನ್ನು ತೂಗುಹಾಕಿತು",
-			kandil: "{house} ಆಕಾಶಬುಟ್ಟಿ ತೂಗುಹಾಕಿತು",
-			rangoli: "{house} ರಂಗೋಲಿ ಹಾಕಿತು",
-			hit: "{house} ರಾಕೆಟ್ {target} ಮೇಲೆ ಸಿಡಿಯಿತು",
-			hitYou: "{house} ರಾಕೆಟ್ ನಿಮ್ಮ ಮನೆಯ ಮೇಲೆ ಸಿಡಿಯಿತು",
-			youHit: "ನಿಮ್ಮ ರಾಕೆಟ್ {house} ಮೇಲೆ ಸಿಡಿಯಿತು",
-			shielded: "{house} ಆಕಾಶಬುಟ್ಟಿ ತಡೆಯಿತು",
-			youShielded: "ನಿಮ್ಮ ಆಕಾಶಬುಟ್ಟಿ ತಡೆಯಿತು",
-		},
-		challenge: {
-			kandil: "ಎಲ್ಲರಿಗಿಂತ ಮೊದಲು ಆಕಾಶಬುಟ್ಟಿ ತೂಗುಹಾಕಿ",
-			lights: "ಎಲ್ಲರಿಗಿಂತ ಮೊದಲು ದೀಪದ ಸರ ತೂಗುಹಾಕಿ",
-			rangoli: "ಎಲ್ಲರಿಗಿಂತ ಮೊದಲು ರಂಗೋಲಿ ಹಾಕಿ",
-			won: "{house} ಸ್ಪರ್ಧೆ ಗೆದ್ದಿತು",
-			youWon: "ನೀವು ಸ್ಪರ್ಧೆ ಗೆದ್ದಿರಿ!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

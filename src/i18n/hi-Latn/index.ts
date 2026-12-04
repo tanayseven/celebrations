@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Hinglish: Hindi written in the Latin alphabet, with English words where people use them
 const hiLatn = {
-	title: "Diwali Celebration",
+	title: "Celebrations",
+	diwaliTitle: "Diwali Celebration",
 	loading: "Load ho raha hai…",
+	festivals: {
+		heading: "Kya celebrate kar rahe ho?",
+		diwali: "Diwali",
+		diwaliAbout: "Diye jalao, patakhe chalao aur rangoli banao",
+		christmas: "Christmas",
+		christmasAbout: "Tree lagao, baubles taango aur lights lagao",
+	},
+	christmas: {
+		decorations: "Christmas Tree",
+		tree: "Christmas tree",
+		treeHint: "Wahan rakhne ke liye porch pe tap karo",
+		star: "Star",
+		starHint: "Upar lagane ke liye kisi tree pe tap karo",
+		bauble: "Bauble",
+		baubleHint: "Taangne ke liye kisi tree pe tap karo",
+		gift: "Gift",
+		giftHint: "Wahan rakhne ke liye porch pe tap karo",
+		housePickerHint: "Ise Christmas ke liye sajao. Tumhare padosi apne tree aur lights pehle hi laga chuke hain, aur barf gir rahi hai.",
+	},
 	tools: {
 		diyas: "Diye",
 		fireworks: "Patakhe",
@@ -84,8 +104,6 @@ const hiLatn = {
 		heading: "Tum kaise manaoge?",
 		freePlay: "Mukt khel",
 		freePlayAbout: "Apna ghar apni raftaar se sajao",
-		tournament: "Tournament",
-		tournamentAbout: "Sabse sundar ghar ke liye padosiyon se muqabla karo",
 		greeting: "Greeting",
 		greetingAbout: "Bhejne ke liye video greeting record karein",
 	},
@@ -104,34 +122,6 @@ const hiLatn = {
 		wish: "Happy Diwali, {to}!",
 		signed: "Dher saare pyaar ke saath, {from}",
 		shareText: "Happy Diwali, {to}! {from} ki taraf se Diwali greeting, {url} pe banayi gayi",
-	},
-	tournament: {
-		you: "Tum",
-		go: "Shuru!",
-		results: "Nateeje",
-		youWin: "Tum jeet gaye!",
-		houseWins: "{house} jeeta!",
-		playAgain: "Phir se khelo",
-		street: "Poori gali dikhao",
-		streetLeft: "Baayi taraf ke ghar",
-		streetRight: "Daayi taraf ke ghar",
-		feed: {
-			lights: "{house} ne lights lagayi",
-			kandil: "{house} ne kandil taanga",
-			rangoli: "{house} ne rangoli banayi",
-			hit: "{house} ka rocket {target} ke upar phata",
-			hitYou: "{house} ka rocket tumhare ghar ke upar phata",
-			youHit: "Tumhara rocket {house} ke upar phata",
-			shielded: "{house} ke kandil ne bacha liya",
-			youShielded: "Tumhare kandil ne bacha liya",
-		},
-		challenge: {
-			kandil: "Sabse pehle kandil taango",
-			lights: "Sabse pehle lights ki ladi lagao",
-			rangoli: "Sabse pehle rangoli banao",
-			won: "{house} ne race jeeti",
-			youWon: "Tumne race jeeti!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

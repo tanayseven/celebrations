@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Sindhi, in the Perso-Arabic Sindhi alphabet
 const sd = {
-	title: "ڏياري جو جشن",
+	title: "جشن",
+	diwaliTitle: "ڏياري جو جشن",
 	loading: "لوڊ ٿي رهيو آهي…",
+	festivals: {
+		heading: "توهان ڇا ملهائي رهيا آهيو؟",
+		diwali: "ڏياري",
+		diwaliAbout: "ڏيئا ٻاريو، پٽاخا هلايو ۽ رنگولي ٺاهيو",
+		christmas: "ڪرسمس",
+		christmasAbout: "وڻ رکو، گولا ٽنگيو ۽ بتيون لڳايو",
+	},
+	christmas: {
+		decorations: "ڪرسمس وڻ",
+		tree: "ڪرسمس وڻ",
+		treeHint: "اتي رکڻ لاءِ ورانڊي تي ٽيپ ڪريو",
+		star: "تارو",
+		starHint: "مٿي لڳائڻ لاءِ ڪنهن وڻ تي ٽيپ ڪريو",
+		bauble: "سينگار جو گولو",
+		baubleHint: "ٽنگڻ لاءِ ڪنهن وڻ تي ٽيپ ڪريو",
+		gift: "تحفو",
+		giftHint: "اتي رکڻ لاءِ ورانڊي تي ٽيپ ڪريو",
+		housePickerHint: "ان کي ڪرسمس لاءِ سينگاريو. توهان جي پاڙيسرين پنهنجا وڻ ۽ بتيون اڳ ۾ ئي لڳائي ڇڏيا آهن، ۽ برف پئجي رهي آهي.",
+	},
 	tools: {
 		diyas: "ڏيئا",
 		fireworks: "ڦٽاڪا",
@@ -84,8 +104,6 @@ const sd = {
 		heading: "توهان ڪيئن ملهائيندا؟",
 		freePlay: "آزاد راند",
 		freePlayAbout: "پنهنجي گهر کي پنهنجي رفتار سان سينگاريو",
-		tournament: "مقابلو",
-		tournamentAbout: "سڀ کان سهڻي گهر لاءِ پاڙيسرين سان مقابلو ڪريو",
 		greeting: "مبارڪباد",
 		greetingAbout: "موڪلڻ لاءِ وڊيو مبارڪباد رڪارڊ ڪريو",
 	},
@@ -104,34 +122,6 @@ const sd = {
 		wish: "ڏياري مبارڪ، {to}!",
 		signed: "گهڻي پيار سان، {from}",
 		shareText: "ڏياري مبارڪ، {to}! {from} پاران ڏياري جي مبارڪباد، {url} تي ٺاهيل",
-	},
-	tournament: {
-		you: "توهان",
-		go: "شروع!",
-		results: "نتيجا",
-		youWin: "توهان کٽي ويا!",
-		houseWins: "{house} کٽي ويو!",
-		playAgain: "ٻيهر کيڏو",
-		street: "سڄي گهٽي ڏيکاريو",
-		streetLeft: "کاٻي پاسي وارا گهر",
-		streetRight: "ساڄي پاسي وارا گهر",
-		feed: {
-			lights: "{house} بتيون لڳايون",
-			kandil: "{house} قنديل لٽڪائي",
-			rangoli: "{house} رنگولي ٺاهي",
-			hit: "{house} جو راڪيٽ {target} مٿان ڦاٽو",
-			hitYou: "{house} جو راڪيٽ توهان جي گهر مٿان ڦاٽو",
-			youHit: "توهان جو راڪيٽ {house} مٿان ڦاٽو",
-			shielded: "{house} جي قنديل بچائي ورتو",
-			youShielded: "توهان جي قنديل بچائي ورتو",
-		},
-		challenge: {
-			kandil: "سڀ کان پهرين قنديل لٽڪايو",
-			lights: "سڀ کان پهرين بتين جي لڙي لڳايو",
-			rangoli: "سڀ کان پهرين رنگولي ٺاهيو",
-			won: "{house} ڊوڙ کٽي",
-			youWon: "توهان ڊوڙ کٽي!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

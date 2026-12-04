@@ -5,7 +5,7 @@
 // its pot, the plants by the steps) is a drawing of its own, cropped close round it,
 // as one drawing the size of the house would take as much memory again as the house:
 // public/sprites/house-pots/<n>.svg, with where each is in house.svg's units in
-// src/housePots.json.
+// src/core/housePots.json.
 //
 //   node scripts/art/house-pots.mjs
 //
@@ -20,7 +20,7 @@ import {chromium} from "playwright-core"
 const root = new URL("../../", import.meta.url).pathname
 const from = `${root}public/sprites/house.svg`
 const out = `${root}public/sprites/house-pots`
-const listed = `${root}src/housePots.json`
+const listed = `${root}src/core/housePots.json`
 const first = "bnTZo"
 const after = "fQ2yz"
 // Room left round each clump, in house.svg's units, so its edges aren't cut off

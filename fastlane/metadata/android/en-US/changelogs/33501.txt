@@ -1,0 +1,3 @@
+• Update dependency @types/node to v26.6.10 (#114)
+• Revert Wails 3, and check every pull request builds what each part of the release builds
+• Keep the neighbours still, or the races off, in the tournament tests they made flaky

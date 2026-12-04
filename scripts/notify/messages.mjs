@@ -28,7 +28,7 @@ export const settings = {
   // The name and picture the messages are posted under
   username: "Diwali CI",
   // The app's icon, as F-Droid shows it
-  avatarUrl: "https://raw.githubusercontent.com/tanayseven/diwali/main/fastlane/metadata/android/en-US/images/icon.png",
+  avatarUrl: "https://raw.githubusercontent.com/tanayseven/celebrations/main/fastlane/metadata/android/en-US/images/icon.png",
   // Whether to post when everything worked, or only when something didn't
   postSuccess: true,
   // Whether to post when the nightly found nothing new, so made no release
@@ -99,7 +99,7 @@ const describeTarget = ({key, status, parts = [], failedAt, reason}, summary) =>
     return "Browser game and every download pushed"
   }
   if (key === "s3") {
-    return summary.kind === "release" ? `Download links now point to ${summary.tag}` : "diwali.tanay.tech is up to date"
+    return summary.kind === "release" ? `Download links now point to ${summary.tag}` : "diwali.tanay.tech, christmas.tanay.tech and celebrations.tanay.tech are up to date"
   }
   return "Done"
 }

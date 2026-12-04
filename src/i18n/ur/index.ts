@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Urdu, in Perso-Arabic (Nastaliq) script
 const ur = {
-	title: "دیوالی کا جشن",
+	title: "جشن",
+	diwaliTitle: "دیوالی کا جشن",
 	loading: "لوڈ ہو رہا ہے…",
+	festivals: {
+		heading: "آپ کیا منا رہے ہیں؟",
+		diwali: "دیوالی",
+		diwaliAbout: "دیے جلائیں، پٹاخے چلائیں اور رنگولی بنائیں",
+		christmas: "کرسمس",
+		christmasAbout: "درخت لگائیں، سجاوٹی گیندیں لٹکائیں اور روشنیاں لگائیں",
+	},
+	christmas: {
+		decorations: "کرسمس ٹری",
+		tree: "کرسمس ٹری",
+		treeHint: "وہاں رکھنے کے لیے برآمدے پر ٹیپ کریں",
+		star: "ستارہ",
+		starHint: "اوپر لگانے کے لیے کسی درخت پر ٹیپ کریں",
+		bauble: "سجاوٹی گیند",
+		baubleHint: "لٹکانے کے لیے کسی درخت پر ٹیپ کریں",
+		gift: "تحفہ",
+		giftHint: "وہاں رکھنے کے لیے برآمدے پر ٹیپ کریں",
+		housePickerHint: "اسے کرسمس کے لیے سجائیں۔ آپ کے پڑوسی اپنے درخت اور روشنیاں پہلے ہی لگا چکے ہیں، اور برف گر رہی ہے۔",
+	},
 	tools: {
 		diyas: "دیے",
 		fireworks: "پٹاخے",
@@ -84,8 +104,6 @@ const ur = {
 		heading: "آپ کیسے منائیں گے؟",
 		freePlay: "آزاد کھیل",
 		freePlayAbout: "اپنے گھر کو اپنی رفتار سے سجائیں",
-		tournament: "مقابلہ",
-		tournamentAbout: "سب سے خوبصورت گھر کے لیے پڑوسیوں سے مقابلہ کریں",
 		greeting: "مبارکباد",
 		greetingAbout: "بھیجنے کے لیے ویڈیو مبارکباد ریکارڈ کریں",
 	},
@@ -104,34 +122,6 @@ const ur = {
 		wish: "دیوالی مبارک، {to}!",
 		signed: "ڈھیر سارے پیار کے ساتھ، {from}",
 		shareText: "دیوالی مبارک، {to}! {from} کی طرف سے دیوالی کی مبارکباد، {url} پر بنائی گئی",
-	},
-	tournament: {
-		you: "آپ",
-		go: "شروع!",
-		results: "نتائج",
-		youWin: "آپ جیت گئے!",
-		houseWins: "{house} جیت گیا!",
-		playAgain: "دوبارہ کھیلیں",
-		street: "پوری گلی دکھائیں",
-		streetLeft: "بائیں طرف کے گھر",
-		streetRight: "دائیں طرف کے گھر",
-		feed: {
-			lights: "{house} نے روشنیاں لگائیں",
-			kandil: "{house} نے قندیل لٹکائی",
-			rangoli: "{house} نے رنگولی بنائی",
-			hit: "{house} کا راکٹ {target} کے اوپر پھٹا",
-			hitYou: "{house} کا راکٹ آپ کے گھر کے اوپر پھٹا",
-			youHit: "آپ کا راکٹ {house} کے اوپر پھٹا",
-			shielded: "{house} کی قندیل نے بچا لیا",
-			youShielded: "آپ کی قندیل نے بچا لیا",
-		},
-		challenge: {
-			kandil: "سب سے پہلے قندیل لٹکائیں",
-			lights: "سب سے پہلے روشنیوں کی لڑی لگائیں",
-			rangoli: "سب سے پہلے رنگولی بنائیں",
-			won: "{house} نے دوڑ جیت لی",
-			youWon: "آپ نے دوڑ جیت لی!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

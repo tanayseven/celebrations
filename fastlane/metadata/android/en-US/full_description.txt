@@ -1,4 +1,6 @@
-Celebrate Diwali on the porch of a house at night, lit only by what you light on it, while fireworks burst over the city behind it.
+Celebrate Diwali or Christmas on the porch of a house at night, lit only by what you light on it. Pick the festival each time you start.
+
+On Diwali, fireworks burst over the city behind it:
 
 <b>Diyas</b>: drag oil lamps onto the porch, put a wick and oil in each, and light them with a matchstick held to the wick. Tap a lit diya to turn it.
 
@@ -9,6 +11,8 @@ Celebrate Diwali on the porch of a house at night, lit only by what you light on
 <b>Decorate House</b>: hang strings of fairy lights across the house, in one colour or mixed, and watch them twinkle.
 
 <b>Draw Rangoli</b>: make a rangoli from ready-made designs, mixing a centre, a ring and a border in coloured powder, and lay it on the porch floor.
+
+<b>Christmas</b>: snow falls on the street while you put up a tree on the porch, lit with twinkling bulbs, with a star on top, baubles in red, gold and blue, and presents round it, and string fairy lights along the house. The neighbours have put up their trees already.
 
 <b>Photos</b>: take a photo of your porch and share it.
 

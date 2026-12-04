@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Santali, in Ol Chiki
 const sat = {
-	title: "ᱫᱤᱣᱟᱞᱤ ᱯᱚᱨᱚᱵ",
+	title: "ᱯᱚᱨᱚᱵ ᱠᱚ",
+	diwaliTitle: "ᱫᱤᱣᱟᱞᱤ ᱯᱚᱨᱚᱵ",
 	loading: "ᱞᱳᱰ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ…",
+	festivals: {
+		heading: "ᱟᱢ ᱪᱮᱫ ᱯᱚᱨᱚᱵ ᱢᱟᱱᱟᱣᱮᱫᱟ?",
+		diwali: "ᱫᱤᱣᱟᱞᱤ",
+		diwaliAbout: "ᱫᱤᱭᱟ ᱥᱮᱸᱜᱮᱞ ᱢᱮ, ᱯᱟᱴᱟᱠᱷᱟ ᱚᱛᱟᱭ ᱢᱮ ᱟᱨ ᱨᱚᱝᱜᱚᱞᱤ ᱛᱮᱭᱟᱨ ᱢᱮ",
+		christmas: "ᱠᱨᱤᱥᱢᱟᱥ",
+		christmasAbout: "ᱫᱟᱨᱮ ᱫᱚᱦᱚ ᱢᱮ, ᱵᱚᱞ ᱚᱞᱚᱝ ᱢᱮ ᱟᱨ ᱢᱟᱨᱥᱟᱞ ᱞᱟᱜᱟᱣ ᱢᱮ",
+	},
+	christmas: {
+		decorations: "ᱠᱨᱤᱥᱢᱟᱥ ᱫᱟᱨᱮ",
+		tree: "ᱠᱨᱤᱥᱢᱟᱥ ᱫᱟᱨᱮ",
+		treeHint: "ᱩᱱᱤ ᱴᱷᱟᱶ ᱫᱚᱦᱚ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱨᱟᱱᱰᱟ ᱨᱮ ᱴᱮᱯ ᱢᱮ",
+		star: "ᱤᱯᱤᱞ",
+		starHint: "ᱪᱮᱛᱟᱱ ᱨᱮ ᱫᱚᱦᱚ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱫᱟᱨᱮ ᱨᱮ ᱴᱮᱯ ᱢᱮ",
+		bauble: "ᱥᱟᱡᱟᱣ ᱵᱚᱞ",
+		baubleHint: "ᱚᱞᱚᱝ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱫᱟᱨᱮ ᱨᱮ ᱴᱮᱯ ᱢᱮ",
+		gift: "ᱩᱯᱦᱟᱨ",
+		giftHint: "ᱩᱱᱤ ᱴᱷᱟᱶ ᱫᱚᱦᱚ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱨᱟᱱᱰᱟ ᱨᱮ ᱴᱮᱯ ᱢᱮ",
+		housePickerHint: "ᱠᱨᱤᱥᱢᱟᱥ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱶᱟ ᱥᱟᱡᱟᱣ ᱢᱮ᱾ ᱟᱢᱟᱜ ᱯᱟᱲᱚᱥᱤ ᱠᱚ ᱫᱚ ᱟᱡᱟᱜ ᱫᱟᱨᱮ ᱟᱨ ᱢᱟᱨᱥᱟᱞ ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱜᱮ ᱞᱟᱜᱟᱣ ᱠᱮᱫᱟ ᱠᱚᱣᱟ, ᱟᱨ ᱦᱤᱢ ᱧᱩᱨᱩᱜ ᱠᱟᱱᱟ᱾",
+	},
 	tools: {
 		diyas: "ᱫᱤᱭᱟ",
 		fireworks: "ᱯᱟᱴᱟᱠᱟ",
@@ -84,8 +104,6 @@ const sat = {
 		heading: "ᱟᱢ ᱫᱚ ᱪᱮᱫ ᱞᱮᱠᱟᱛᱮ ᱢᱟᱱᱟᱣᱟᱢ?",
 		freePlay: "ᱢᱩᱠᱛᱤ ᱮᱱᱮᱡ",
 		freePlayAbout: "ᱟᱢᱟᱜ ᱚᱲᱟᱜ ᱟᱢᱟᱜ ᱛᱮᱡᱤ ᱛᱮ ᱥᱟᱡᱟᱣ ᱢᱮ",
-		tournament: "ᱴᱩᱨᱱᱟᱢᱮᱱᱴ",
-		tournamentAbout: "ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱥᱩᱱᱫᱟᱨ ᱚᱲᱟᱜ ᱞᱟᱹᱜᱤᱫ ᱯᱟᱲᱚᱥᱤ ᱠᱚ ᱥᱟᱶ ᱯᱮᱨᱮᱡ ᱢᱮ",
 		greeting: "ᱡᱚᱦᱟᱨ",
 		greetingAbout: "ᱠᱩᱞ ᱞᱟᱹᱜᱤᱫ ᱵᱷᱤᱰᱤᱭᱳ ᱡᱚᱦᱟᱨ ᱨᱮᱠᱚᱨᱰ ᱢᱮ",
 	},
@@ -104,34 +122,6 @@ const sat = {
 		wish: "ᱫᱤᱣᱟᱞᱤ ᱡᱚᱦᱟᱨ, {to}!",
 		signed: "ᱫᱩᱞᱟᱹᱲ ᱥᱟᱶ, {from}",
 		shareText: "ᱫᱤᱣᱟᱞᱤ ᱡᱚᱦᱟᱨ, {to}! {from} ᱴᱷᱮᱱ ᱠᱷᱚᱱ ᱫᱤᱣᱟᱞᱤ ᱡᱚᱦᱟᱨ, {url} ᱨᱮ ᱛᱮᱭᱟᱨ",
-	},
-	tournament: {
-		you: "ᱟᱢ",
-		go: "ᱮᱦᱚᱵ!",
-		results: "ᱚᱨᱡᱚ",
-		youWin: "ᱟᱢ ᱡᱤᱛᱠᱟᱫᱟᱢ!",
-		houseWins: "{house} ᱡᱤᱛᱠᱟᱫᱟ!",
-		playAgain: "ᱫᱚᱦᱲᱟ ᱮᱱᱮᱡ ᱢᱮ",
-		street: "ᱡᱚᱛᱚ ᱥᱚᱲᱚᱠ ᱩᱫᱩᱜ ᱢᱮ",
-		streetLeft: "ᱞᱮᱸᱜᱟ ᱥᱮᱫ ᱚᱲᱟᱜ ᱠᱚ",
-		streetRight: "ᱡᱚᱡᱚᱢ ᱥᱮᱫ ᱚᱲᱟᱜ ᱠᱚ",
-		feed: {
-			lights: "{house} ᱫᱤᱭᱟ ᱠᱚ ᱚᱞᱚᱝ ᱠᱮᱫᱟ",
-			kandil: "{house} ᱠᱚᱱᱰᱤᱞ ᱚᱞᱚᱝ ᱠᱮᱫᱟ",
-			rangoli: "{house} ᱨᱚᱝᱜᱚᱞᱤ ᱚᱞ ᱠᱮᱫᱟ",
-			hit: "{house} ᱨᱮᱭᱟᱜ ᱨᱚᱠᱮᱴ {target} ᱪᱮᱛᱟᱱ ᱨᱮ ᱯᱚᱴᱠᱟ",
-			hitYou: "{house} ᱨᱮᱭᱟᱜ ᱨᱚᱠᱮᱴ ᱟᱢᱟᱜ ᱚᱲᱟᱜ ᱪᱮᱛᱟᱱ ᱨᱮ ᱯᱚᱴᱠᱟ",
-			youHit: "ᱟᱢᱟᱜ ᱨᱚᱠᱮᱴ {house} ᱪᱮᱛᱟᱱ ᱨᱮ ᱯᱚᱴᱠᱟ",
-			shielded: "{house} ᱨᱮᱭᱟᱜ ᱠᱚᱱᱰᱤᱞ ᱵᱟᱧᱪᱟᱣ ᱠᱮᱫᱟ",
-			youShielded: "ᱟᱢᱟᱜ ᱠᱚᱱᱰᱤᱞ ᱵᱟᱧᱪᱟᱣ ᱠᱮᱫᱟ",
-		},
-		challenge: {
-			kandil: "ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱟᱜᱮ ᱠᱚᱱᱰᱤᱞ ᱚᱞᱚᱝ ᱢᱮ",
-			lights: "ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱟᱜᱮ ᱫᱤᱭᱟ ᱟᱨᱤ ᱚᱞᱚᱝ ᱢᱮ",
-			rangoli: "ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱟᱜᱮ ᱨᱚᱝᱜᱚᱞᱤ ᱚᱞ ᱢᱮ",
-			won: "{house} ᱫᱟᱲ ᱡᱤᱛᱠᱟᱫᱟ",
-			youWon: "ᱟᱢ ᱫᱟᱲ ᱡᱤᱛᱠᱟᱫᱟᱢ!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

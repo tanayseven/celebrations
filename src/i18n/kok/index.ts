@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Konkani (Goan), in Devanagari
 const kok = {
-	title: "दिवाळी उत्सव",
+	title: "उत्सव",
+	diwaliTitle: "दिवाळी उत्सव",
 	loading: "लोड जायत आसा…",
+	festivals: {
+		heading: "तुमी कितें मनयतात?",
+		diwali: "दिवाळी",
+		diwaliAbout: "पणत्यो पेटयात, फटाके उडयात आनी रांगोळी काडात",
+		christmas: "नाताळ",
+		christmasAbout: "झाड दवरात, गोळे लोंबकळायात आनी दिवे लायात",
+	},
+	christmas: {
+		decorations: "नाताळाचें झाड",
+		tree: "नाताळाचें झाड",
+		treeHint: "थंय दवरपाक सोप्यार टॅप करात",
+		star: "नखेत्र",
+		starHint: "वयर दवरपाक एका झाडार टॅप करात",
+		bauble: "सजावटीचो गोळो",
+		baubleHint: "लोंबकळावपाक एका झाडार टॅप करात",
+		gift: "भेट",
+		giftHint: "थंय दवरपाक सोप्यार टॅप करात",
+		housePickerHint: "नाताळाखातीर तें सजयात. तुमच्या शेजाऱ्यांनी आपलीं झाडां आनी दिवे आदींच लायल्यात, आनी बर्फ पडटा.",
+	},
 	tools: {
 		diyas: "पणट्यो",
 		fireworks: "फटाके",
@@ -84,8 +104,6 @@ const kok = {
 		heading: "तुमी कसो मनयतले?",
 		freePlay: "मुक्त खेळ",
 		freePlayAbout: "तुमचें घर तुमच्या वेगान सजयात",
-		tournament: "स्पर्धा",
-		tournamentAbout: "सगळ्यांत सोबीत घरा खातीर शेजाऱ्यां कडेन स्पर्धा करात",
 		greeting: "शुभेछा",
 		greetingAbout: "धाडपाक व्हिडिओ शुभेछा रेकॉर्ड करात",
 	},
@@ -104,34 +122,6 @@ const kok = {
 		wish: "दिवाळेच्यो परबी, {to}!",
 		signed: "खूब मोगान, {from}",
 		shareText: "दिवाळेच्यो परबी, {to}! {from} कडल्यान दिवाळेच्यो शुभेछा, {url} चेर केल्ल्यो",
-	},
-	tournament: {
-		you: "तुमी",
-		go: "सुरू!",
-		results: "निकाल",
-		youWin: "तुमी जिखले!",
-		houseWins: "{house} जिखलें!",
-		playAgain: "परत खेळात",
-		street: "पुराय रस्तो दाखयात",
-		streetLeft: "दाव्यान आशिल्लीं घरां",
-		streetRight: "उजव्यान आशिल्लीं घरां",
-		feed: {
-			lights: "{house} न दिव्यांच्यो माळो लायल्यो",
-			kandil: "{house} न आकाशकंदील लायलो",
-			rangoli: "{house} न रांगोळी काडली",
-			hit: "{house} चो रॉकेट {target} वयर फुटलो",
-			hitYou: "{house} चो रॉकेट तुमच्या घरा वयर फुटलो",
-			youHit: "तुमचो रॉकेट {house} वयर फुटलो",
-			shielded: "{house} च्या आकाशकंदिलान राखलें",
-			youShielded: "तुमच्या आकाशकंदिलान राखलें",
-		},
-		challenge: {
-			kandil: "सगळ्यांत आदीं आकाशकंदील लायात",
-			lights: "सगळ्यांत आदीं दिव्यांची माळ लायात",
-			rangoli: "सगळ्यांत आदीं रांगोळी काडात",
-			won: "{house} न शर्यत जिखली",
-			youWon: "तुमी शर्यत जिखली!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

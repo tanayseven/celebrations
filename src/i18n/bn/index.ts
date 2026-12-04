@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Bengali, in Bengali script
 const bn = {
-	title: "দীপাবলি উৎসব",
+	title: "উৎসব",
+	diwaliTitle: "দীপাবলি উৎসব",
 	loading: "লোড হচ্ছে…",
+	festivals: {
+		heading: "আপনি কী উদযাপন করছেন?",
+		diwali: "দীপাবলি",
+		diwaliAbout: "প্রদীপ জ্বালান, বাজি পোড়ান আর রঙ্গোলি আঁকুন",
+		christmas: "বড়দিন",
+		christmasAbout: "গাছ সাজান, বল ঝোলান আর আলো লাগান",
+	},
+	christmas: {
+		decorations: "ক্রিসমাস ট্রি",
+		tree: "ক্রিসমাস ট্রি",
+		treeHint: "ওখানে রাখতে বারান্দায় ট্যাপ করুন",
+		star: "তারা",
+		starHint: "ওপরে বসাতে একটা গাছে ট্যাপ করুন",
+		bauble: "সাজানোর বল",
+		baubleHint: "ঝোলাতে একটা গাছে ট্যাপ করুন",
+		gift: "উপহার",
+		giftHint: "ওখানে রাখতে বারান্দায় ট্যাপ করুন",
+		housePickerHint: "বড়দিনের জন্য এটি সাজান। আপনার প্রতিবেশীরা তাঁদের গাছ আর আলো আগেই লাগিয়ে ফেলেছেন, আর বরফ পড়ছে।",
+	},
 	tools: {
 		diyas: "প্রদীপ",
 		fireworks: "বাজি",
@@ -84,8 +104,6 @@ const bn = {
 		heading: "আপনি কীভাবে উদযাপন করবেন?",
 		freePlay: "মুক্ত খেলা",
 		freePlayAbout: "নিজের গতিতে আপনার বাড়ি সাজান",
-		tournament: "প্রতিযোগিতা",
-		tournamentAbout: "সবচেয়ে সুন্দর বাড়ির জন্য প্রতিবেশীদের সঙ্গে প্রতিযোগিতা করুন",
 		greeting: "শুভেচ্ছা",
 		greetingAbout: "পাঠানোর জন্য ভিডিও শুভেচ্ছা রেকর্ড করুন",
 	},
@@ -104,34 +122,6 @@ const bn = {
 		wish: "শুভ দীপাবলি, {to}!",
 		signed: "অনেক ভালোবাসা সহ, {from}",
 		shareText: "শুভ দীপাবলি, {to}! {from}-এর পক্ষ থেকে দীপাবলির শুভেচ্ছা, {url}-এ তৈরি",
-	},
-	tournament: {
-		you: "আপনি",
-		go: "শুরু!",
-		results: "ফলাফল",
-		youWin: "আপনি জিতেছেন!",
-		houseWins: "{house} জিতেছে!",
-		playAgain: "আবার খেলুন",
-		street: "পুরো রাস্তা দেখান",
-		streetLeft: "বাঁ দিকের বাড়ি",
-		streetRight: "ডান দিকের বাড়ি",
-		feed: {
-			lights: "{house} আলো ঝুলিয়েছে",
-			kandil: "{house} আকাশপ্রদীপ ঝুলিয়েছে",
-			rangoli: "{house} আলপনা এঁকেছে",
-			hit: "{house}-এর রকেট {target}-এর উপরে ফাটল",
-			hitYou: "{house}-এর রকেট আপনার বাড়ির উপরে ফাটল",
-			youHit: "আপনার রকেট {house}-এর উপরে ফাটল",
-			shielded: "{house}-এর আকাশপ্রদীপ আটকে দিল",
-			youShielded: "আপনার আকাশপ্রদীপ আটকে দিল",
-		},
-		challenge: {
-			kandil: "সবার আগে আকাশপ্রদীপ ঝোলান",
-			lights: "সবার আগে আলোর মালা ঝোলান",
-			rangoli: "সবার আগে আলপনা আঁকুন",
-			won: "{house} দৌড়ে জিতেছে",
-			youWon: "আপনি দৌড়ে জিতেছেন!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

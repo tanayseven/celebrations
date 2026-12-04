@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Marathi
 const mr = {
-	title: "दिवाळी उत्सव",
+	title: "उत्सव",
+	diwaliTitle: "दिवाळी उत्सव",
 	loading: "लोड होत आहे…",
+	festivals: {
+		heading: "तुम्ही काय साजरं करत आहात?",
+		diwali: "दिवाळी",
+		diwaliAbout: "पणत्या लावा, फटाके फोडा आणि रांगोळी काढा",
+		christmas: "नाताळ",
+		christmasAbout: "झाड लावा, गोळे टांगा आणि दिवे लावा",
+	},
+	christmas: {
+		decorations: "नाताळचं झाड",
+		tree: "नाताळचं झाड",
+		treeHint: "तिथे ठेवण्यासाठी ओसरीवर टॅप करा",
+		star: "तारा",
+		starHint: "वर लावण्यासाठी एखाद्या झाडावर टॅप करा",
+		bauble: "सजावटीचा गोळा",
+		baubleHint: "टांगण्यासाठी एखाद्या झाडावर टॅप करा",
+		gift: "भेटवस्तू",
+		giftHint: "तिथे ठेवण्यासाठी ओसरीवर टॅप करा",
+		housePickerHint: "नाताळसाठी ते सजवा. तुमच्या शेजाऱ्यांनी आपली झाडं आणि दिवे आधीच लावले आहेत, आणि बर्फ पडतोय.",
+	},
 	tools: {
 		diyas: "पणत्या",
 		fireworks: "फटाके",
@@ -84,8 +104,6 @@ const mr = {
 		heading: "तुम्ही कसा साजरा कराल?",
 		freePlay: "मुक्त खेळ",
 		freePlayAbout: "तुमचे घर तुमच्या वेगाने सजवा",
-		tournament: "स्पर्धा",
-		tournamentAbout: "सर्वात सुंदर घरासाठी शेजाऱ्यांशी स्पर्धा करा",
 		greeting: "शुभेच्छा",
 		greetingAbout: "पाठवण्यासाठी व्हिडिओ शुभेच्छा रेकॉर्ड करा",
 	},
@@ -104,34 +122,6 @@ const mr = {
 		wish: "दिवाळीच्या हार्दिक शुभेच्छा, {to}!",
 		signed: "खूप प्रेमाने, {from}",
 		shareText: "दिवाळीच्या हार्दिक शुभेच्छा, {to}! {from} कडून दिवाळीच्या शुभेच्छा, {url} वर बनवलेल्या",
-	},
-	tournament: {
-		you: "तुम्ही",
-		go: "सुरू!",
-		results: "निकाल",
-		youWin: "तुम्ही जिंकलात!",
-		houseWins: "{house} जिंकले!",
-		playAgain: "पुन्हा खेळा",
-		street: "संपूर्ण गल्ली दाखवा",
-		streetLeft: "डावीकडची घरे",
-		streetRight: "उजवीकडची घरे",
-		feed: {
-			lights: "{house} ने दिव्यांच्या माळा लावल्या",
-			kandil: "{house} ने कंदील लावला",
-			rangoli: "{house} ने रांगोळी काढली",
-			hit: "{house} चा रॉकेट {target} वर फुटला",
-			hitYou: "{house} चा रॉकेट तुमच्या घरावर फुटला",
-			youHit: "तुमचा रॉकेट {house} वर फुटला",
-			shielded: "{house} च्या कंदिलाने वाचवले",
-			youShielded: "तुमच्या कंदिलाने वाचवले",
-		},
-		challenge: {
-			kandil: "सर्वात आधी कंदील लावा",
-			lights: "सर्वात आधी दिव्यांची माळ लावा",
-			rangoli: "सर्वात आधी रांगोळी काढा",
-			won: "{house} ने शर्यत जिंकली",
-			youWon: "तुम्ही शर्यत जिंकलात!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

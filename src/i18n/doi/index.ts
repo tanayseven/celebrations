@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Dogri, in Devanagari
 const doi = {
-	title: "दीवाली उत्सव",
+	title: "उत्सव",
+	diwaliTitle: "दीवाली उत्सव",
 	loading: "लोड होआ करदा ऐ…",
+	festivals: {
+		heading: "तुस केह् मनाऽ करदे ओ?",
+		diwali: "दीवाली",
+		diwaliAbout: "दीये बालो, पटाखे चलाओ ते रंगोली बनाओ",
+		christmas: "क्रिसमस",
+		christmasAbout: "बूह्टा लाओ, सजावटी गेंदां टंगो ते लाइटां लाओ",
+	},
+	christmas: {
+		decorations: "क्रिसमस ट्री",
+		tree: "क्रिसमस ट्री",
+		treeHint: "उत्थें रक्खने आस्तै बरांडे पर टैप करो",
+		star: "तारा",
+		starHint: "उप्पर लाने आस्तै कुसै बूह्टे पर टैप करो",
+		bauble: "सजावटी गेंद",
+		baubleHint: "टंगने आस्तै कुसै बूह्टे पर टैप करो",
+		gift: "तोह्फा",
+		giftHint: "उत्थें रक्खने आस्तै बरांडे पर टैप करो",
+		housePickerHint: "इसगी क्रिसमस आस्तै सजाओ। तुंदे गुआंढियें अपने बूह्टे ते लाइटां पैह्लें गै लाई लैतियां न, ते बर्फ पवा करदी ऐ।",
+	},
 	tools: {
 		diyas: "दीये",
 		fireworks: "पटाखे",
@@ -84,8 +104,6 @@ const doi = {
 		heading: "तुस कियां मनागे?",
 		freePlay: "खुल्ली खेढ",
 		freePlayAbout: "अपने घरै गी अपनी रफ्तारा कन्नै सजाओ",
-		tournament: "मुकाबला",
-		tournamentAbout: "सारें शा सोहने घरै आस्तै गुआंढियें कन्नै मुकाबला करो",
 		greeting: "बधाई",
 		greetingAbout: "भेजने आस्तै वीडियो बधाई रिकार्ड करो",
 	},
@@ -104,34 +122,6 @@ const doi = {
 		wish: "दीवाली दियां बधाइयां, {to}!",
 		signed: "मता सारा प्यार, {from}",
 		shareText: "दीवाली दियां बधाइयां, {to}! {from} पासेआ दीवाली दी बधाई, {url} पर बनाई दी",
-	},
-	tournament: {
-		you: "तुस",
-		go: "शुरू!",
-		results: "नतीजे",
-		youWin: "तुस जित्ती गे!",
-		houseWins: "{house} जित्ती गेआ!",
-		playAgain: "फ्ही खेढो",
-		street: "पूरी गली दस्सो",
-		streetLeft: "खब्बे पास्से दे घर",
-		streetRight: "सज्जे पास्से दे घर",
-		feed: {
-			lights: "{house} नै बत्तियां लाइयां",
-			kandil: "{house} नै कंदील टंगी",
-			rangoli: "{house} नै रंगोली बनाई",
-			hit: "{house} दा रॉकेट {target} उप्पर फटेआ",
-			hitYou: "{house} दा रॉकेट तुंदे घरै उप्पर फटेआ",
-			youHit: "तुंदा रॉकेट {house} उप्पर फटेआ",
-			shielded: "{house} दी कंदील नै बचाई लेआ",
-			youShielded: "तुंदी कंदील नै बचाई लेआ",
-		},
-		challenge: {
-			kandil: "सारें शा पैह्लें कंदील टंगो",
-			lights: "सारें शा पैह्लें बत्तियें दी लड़ी लाओ",
-			rangoli: "सारें शा पैह्लें रंगोली बनाओ",
-			won: "{house} नै दौड़ जित्ती",
-			youWon: "तुसें दौड़ जित्ती!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

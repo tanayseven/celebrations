@@ -96,7 +96,7 @@ const describeTarget = ({key, status, parts = [], failedAt, reason}, summary) =>
     return "Browser game and every download pushed"
   }
   if (key === "s3") {
-    return summary.kind === "release" ? `Download links now point to ${summary.tag}` : "diwali.tanay.tech is up to date"
+    return summary.kind === "release" ? `Download links now point to ${summary.tag}` : "diwali.tanay.tech, christmas.tanay.tech and celebrations.tanay.tech are up to date"
   }
   return "Done"
 }

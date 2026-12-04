@@ -38,7 +38,7 @@ const androidSteps = [
 const buildSteps = ["Checkout the tag, or the branch it's run on", "Setup tools with mise", "Install dependencies", "Build and package the app", "Keep the packages for the release"]
 const releaseSteps = ["Gather every platform's packages", "Attach the packages to a release for the tag"]
 const itchSteps = ["Without an itch.io API key, there's nothing to do", "Checkout the tag", "Build the game for itch.io", "Download the release's files", "Install butler", "Push it to itch.io"]
-const deploySteps = ["Checkout code", "Setup tools with mise", "Install dependencies", "Find the newest release", "Build project", "Configure AWS Credentials OIDC login", "Deploy to S3"]
+const deploySteps = ["Checkout code", "Setup tools with mise", "Install dependencies", "Find the newest release", "Build project", "Log in to AWS for diwali.tanay.tech", "Log in to AWS for christmas.tanay.tech", "Log in to AWS for celebrations.tanay.tech", "Deploy to S3"]
 
 const nightly = ({android = {}, windows = {}, itch = {"Without an itch.io API key, there's nothing to do": "skipped"}, deploy = {}} = {}) => [
   job("tag", ["Checkout code with its tags", "Tag main with the date, if the app's changed"]),

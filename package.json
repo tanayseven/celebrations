@@ -23,7 +23,7 @@
 		"@capacitor/assets": "^4.0.0",
 		"@capacitor/cli": "^8.0.0",
 		"@types/matter-js": "0.20.2",
-		"@types/node": "26.6.10",
+		"@types/node": "26.6.11",
 		"playwright-core": "1.65.1",
 		"source-map-js": "1.2.4",
 		"typescript": "^7.0.0",

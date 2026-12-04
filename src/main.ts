@@ -17,18 +17,17 @@ import type {Lightable} from "./matchstick"
 import {isLanguagePickerOpen, showLanguagePicker} from "./languagePicker"
 import {LL, loadLocale, preferredLocale, savedLocale} from "./locale"
 import {showGreeting} from "./greeting"
-import {freePlayUrl, greetingUrl, Mode, showModeMenu, trophyUrl} from "./modeMenu"
+import {freePlayUrl, greetingUrl, showModeMenu} from "./modeMenu"
 import {createPortraitWarning} from "./portraitWarning"
 import {createRangoli} from "./rangoli"
 import {forgetHouse, savedHouse, showHousePicker} from "./housePicker"
-import {Decoration, decorateNeighbours, neighbourDecorations} from "./neighbours"
+import {decorateNeighbours} from "./neighbours"
 import {createBins} from "./bins"
 import {houses as street} from "./background"
 import {createRoad} from "./road"
 import {createScreenshotButton} from "./screenshot"
 import {createSettings, isSettingsOpen, textButton} from "./settings"
 import {runTour} from "./tour"
-import {runTournamentRound} from "./tournament"
 import {createRating} from "./rating"
 import {RailItem, createSideRail} from "./sideRail"
 import {createSkyFireworks} from "./skyFireworks"
@@ -90,20 +89,6 @@ const introduceFor = 5000
 const toolNameShown = 1500
 // How long after a tool's picked the first time to show how it's used, once its bar's in
 const demonstrateAfter = 700
-// Set when another tournament round's asked for, which starts the game again, to go
-// straight to it rather than ask again from the menu
-const nextModeKey = "diwali-next-mode"
-// A game played in the scene, which a greeting, on a screen of its own, isn't
-type Game = Exclude<Mode, "greeting">
-const takeNextMode = (): Game | undefined => {
-  try {
-    const next = sessionStorage.getItem(nextModeKey)
-    sessionStorage.removeItem(nextModeKey)
-    return next === "tournament" ? next : undefined
-  } catch {
-    return undefined
-  }
-}
 
 const main = async () => {
   const app = await createApp()
@@ -134,7 +119,7 @@ const main = async () => {
       ...backgroundAssets, ...fairyLightAssets, ...diyaAssets, ...fireworksAssets, ...kandilAssets,
       ...handAssets, ...tools.map(tool => tool.icon),
     ],
-    images: [...diyaImages, "sprites/caution-mark.svg", "sprites/caution-flasher.svg", "sprites/headphones.svg", freePlayUrl, trophyUrl, greetingUrl, "sprites/icons/street.svg"],
+    images: [...diyaImages, "sprites/caution-mark.svg", "sprites/caution-flasher.svg", "sprites/headphones.svg", freePlayUrl, greetingUrl],
     // Enough of the first track to start the music without a wait
     others: [{url: audio.firstTrack, load: audio.ready}],
   }, progress => loader.setProgress(progress))
@@ -146,19 +131,11 @@ const main = async () => {
   await showSoundSplash()
   // Fading away as the scene comes in, without holding it up
   void footer.remove()
-  // Free play, or a tournament against the neighbours, picked every time, unless another
-  // round's been asked for. A video greeting's recorded and sent on a screen of its own,
-  // and then it's back to the menu
-  const pickGame = async (): Promise<Game> => {
-    for (;;) {
-      const picked = await showModeMenu()
-      if (picked !== "greeting") {
-        return picked
-      }
-      await showGreeting(audio)
-    }
+  // Free play, or a video greeting, picked every time. A greeting's recorded and sent on a
+  // screen of its own, and then it's back to the menu
+  while (await showModeMenu() === "greeting") {
+    await showGreeting(audio)
   }
-  const mode = takeNextMode() ?? await pickGame()
   // The player's own house on the street, to decorate, picked the first time, and after
   // that, kept, until another's picked from the settings
   const homeName = savedHouse() ?? await showHousePicker()
@@ -223,22 +200,8 @@ const main = async () => {
   }
   const rangoli = createRangoli(app, background, lighting)
   controls.rangoli = rangoli
-  // Every other house on the street, decorated already by its family, or in a
-  // tournament, decorated by them as the round goes on, each thing only once
-  const neighbours: Decoration[][] = mode === "tournament"
-    ? neighbourDecorations(background, {lights, kandils, rangoli}).map(decorations => decorations.map(decoration => {
-      let put = false
-      return {...decoration, put: () => {
-        if (!put) {
-          put = true
-          decoration.put()
-        }
-      }}
-    }))
-    : []
-  if (mode !== "tournament") {
-    decorateNeighbours(background, {lights, kandils, rangoli})
-  }
+  // Every other house on the street, decorated already by its family
+  decorateNeighbours(background, {lights, kandils, rangoli})
   // Each house's name, over its door
   createNameplates(background, lighting)
   // A family out on each house's porch to celebrate, unless asked not to be, as the
@@ -260,10 +223,8 @@ const main = async () => {
   const available = tools.filter(tool => controls[tool.name] && loaded([tool.icon]))
   let selected = available[0].name
   // Only the picked tool's bar shows, unless the bars have been hidden with the eye
-  // and none while the whole street's shown, which the bar would cover
-  let streetShown = false
   const showBars = () => Object.entries(controls).forEach(([name, control]) =>
-    control.setHudShown(name === selected && hudToggle.isShown() && !streetShown))
+    control.setHudShown(name === selected && hudToggle.isShown()))
   const select = (tool: Tool, picked = true, introducing = true) => {
     selected = tool
     showBars()
@@ -334,13 +295,6 @@ const main = async () => {
   const zoomControls = createZoomControls(app, background, [camera])
   const rail = createSideRail(app, available, select)
   const hudToggle = createHudToggle(app, showBars)
-  // The street shown wide has the rail, the zoom buttons and the eye put away too, so
-  // nothing covers the houses at its ends
-  background.onStreet(shown => {
-    streetShown = shown
-    showBars()
-    rail.container.visible = zoomControls.container.visible = hudToggle.container.visible = !shown
-  })
   app.stage.addChild(zoomControls.container, rail.container, hudToggle.container)
   screens.push(zoomControls, rail, hudToggle)
   // Above the rail and zoom buttons, so whatever's dragged from a bar is never hidden
@@ -408,31 +362,10 @@ const main = async () => {
   settings.addRow(LL.tour.title(), replay)
   // In the Android app, rating it in its store, from the settings, and now and then asked
   createRating(settings)
-  const startFreePlay = () => {
-    if (!introduced.has("zoom")) {
-      showZoomTutorialOnceSeen()
-    } else {
-      firstRun()
-    }
-  }
-  if (mode === "tournament") {
-    // A round against the neighbours, then another, which starts the game again, or free
-    // play from where it got to, with the neighbours' houses finished off
-    void runTournamentRound(background, neighbours, fireworks).then(outcome => {
-      if (outcome === "again") {
-        try {
-          sessionStorage.setItem(nextModeKey, "tournament")
-        } catch {
-          // Asked again from the menu, then
-        }
-        window.location.reload()
-        return
-      }
-      neighbours.forEach(decorations => decorations.forEach(({put}) => put()))
-      startFreePlay()
-    })
+  if (!introduced.has("zoom")) {
+    showZoomTutorialOnceSeen()
   } else {
-    startFreePlay()
+    firstRun()
   }
 
   window.addEventListener("keydown", e => {

@@ -226,7 +226,7 @@ for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
   await wait(1500)
   await tap({x: screen.width / 2, y: screen.height / 2})
 }
-step("Free play or a tournament")
+step("Free play or a greeting")
 const freePlay = page.getByRole("button", {name: "Free play"})
 await freePlay.waitFor({timeout: 10000})
 await wait(1500)

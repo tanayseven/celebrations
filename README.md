@@ -2,7 +2,7 @@
 
 A small [PixiJS](https://pixijs.com) web app about celebrating festivals on the porch of a house at night: Diwali, and Christmas. It used to be Diwali Celebration, and its Android app ID (`tech.tanay.diwali`), website (diwali.tanay.tech), itch.io page and release file names keep that name, as installs, updates and links depend on them.
 
-Live at: https://diwali.tanay.tech/, and the game itself at https://diwali.tanay.tech/play
+Live at: https://diwali.tanay.tech/, https://christmas.tanay.tech/ (or https://xmas.tanay.tech/) and https://celebrations.tanay.tech/, the same site at each, with the game itself at `/play`
 
 [![PixiJS](https://img.shields.io/badge/PixiJS-8.22-E91E63?style=flat)](https://pixijs.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -279,7 +279,7 @@ $ gh secret set BUTLER_API_KEY
 
 ## Deployment
 
-Every push to `main` runs the [Deploy to S3](.github/workflows/deploy.yml) GitHub Actions workflow, and so does the nightly release, once its apps are built, so the home page's downloads link to them. It builds the website (`npm run build:web`: the game, with the home page) and copies `dist/` to the `diwali.tanay.tech` S3 bucket, which serves the home page at https://diwali.tanay.tech/, the game at `/play` and the privacy policy at `/privacy`.
+Every push to `main` runs the [Deploy to S3](.github/workflows/deploy.yml) GitHub Actions workflow, and so does the nightly release, once its apps are built, so the home page's downloads link to them. It builds the website (`npm run build:web`: the game, with the home page) and copies `dist/` to three S3 buckets, `diwali.tanay.tech`, `christmas.tanay.tech` and `celebrations.tanay.tech`, each logging in with its own deploy role (`github-actions-for-<site>`). Each serves the home page at `/`, the game at `/play` and the privacy policy at `/privacy`; xmas.tanay.tech redirects to christmas.tanay.tech. The buckets, roles and redirect are managed in [personal-cloud](https://github.com/tanayseven/personal-cloud).
 
 Releases are tagged with the date they're made, as `YYYY.MM.DD`, and not with semantic versions. A second release on the same day adds its number, as `YYYY.MM.DD.2`, then `.3` and so on.
 

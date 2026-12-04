@@ -89,13 +89,11 @@ const en = {
 		heading: "Pick your house",
 		hint: "Decorate it for Diwali. Your neighbours have decorated theirs already, and their families are out celebrating.",
 	},
-	// The menu at the start, after the splashes, to play freely or in a tournament
+	// The menu at the start, after the splashes, to play freely or record a greeting
 	modeMenu: {
 		heading: "How will you celebrate?",
 		freePlay: "Free play",
 		freePlayAbout: "Decorate your house at your own pace",
-		tournament: "Tournament",
-		tournamentAbout: "Compete with the neighbours for the best house",
 		greeting: "Greeting",
 		greetingAbout: "Record a video greeting to send",
 	},
@@ -117,35 +115,6 @@ const en = {
 		signed: "With love, from {from}",
 		// Sent with the video when it's shared
 		shareText: "Happy Diwali, {to}! A Diwali greeting from {from}, made at {url}",
-	},
-	// A round of the tournament: the player, the countdown's last word, and the results
-	tournament: {
-		you: "You",
-		go: "Go!",
-		results: "Results",
-		youWin: "You win!",
-		houseWins: "{house:string} wins!",
-		playAgain: "Play again",
-		street: "Show the whole street",
-		streetLeft: "Houses to the left",
-		streetRight: "Houses to the right",
-		feed: {
-			lights: "{house:string} hung lights",
-			kandil: "{house:string} hung a kandil",
-			rangoli: "{house:string} drew a rangoli",
-			hit: "{house:string}'s rocket burst over {target:string}",
-			hitYou: "{house:string}'s rocket burst over your house",
-			youHit: "Your rocket burst over {house:string}",
-			shielded: "{house:string}'s kandil shielded it",
-			youShielded: "Your kandil shielded it",
-		},
-		challenge: {
-			kandil: "First to hang a kandil",
-			lights: "First to hang a string of lights",
-			rangoli: "First to put down a rangoli",
-			won: "{house:string} won the race",
-			youWon: "You won the race!",
-		},
 	},
 	// The settings panel, opened with the gear button in the top right corner
 	settings: {

@@ -1,18 +1,16 @@
 import {fontFamily} from "./app"
 import {LL} from "./locale"
 
-// How the game's played: decorating freely, or competing against the neighbours, or
-// recording a video greeting to send someone
-type Mode = "free" | "tournament" | "greeting"
+// How the game's played: decorating freely, or recording a video greeting to send someone
+type Mode = "free" | "greeting"
 
 const highlight = "#ffd700"
 const fadeDuration = 400
-const trophyUrl = "sprites/icons/trophy.svg"
 const freePlayUrl = "sprites/icons/diya.svg"
 const greetingUrl = "sprites/icons/greeting.svg"
 
-// Shown at the start, every time, after the splashes: free play, or a tournament against
-// the neighbours, behind the trophy, or a video greeting. Resolves with the one picked
+// Shown at the start, every time, after the splashes: free play, or a video greeting.
+// Resolves with the one picked
 const showModeMenu = () => new Promise<Mode>(resolve => {
   const overlay = document.createElement("div")
   overlay.setAttribute("role", "dialog")
@@ -101,9 +99,8 @@ const showModeMenu = () => new Promise<Mode>(resolve => {
   }
 
   const freePlay = choice("free", freePlayUrl, LL.modeMenu.freePlay(), LL.modeMenu.freePlayAbout())
-  const tournament = choice("tournament", trophyUrl, LL.modeMenu.tournament(), LL.modeMenu.tournamentAbout())
   const greeting = choice("greeting", greetingUrl, LL.modeMenu.greeting(), LL.modeMenu.greetingAbout())
-  row.append(freePlay, tournament, greeting)
+  row.append(freePlay, greeting)
   // Taps only count once it's had time to fade in, timed from now
   const readyAt = performance.now() + fadeDuration
   overlay.append(heading, row)
@@ -114,5 +111,5 @@ const showModeMenu = () => new Promise<Mode>(resolve => {
   }))
 })
 
-export {freePlayUrl, greetingUrl, showModeMenu, trophyUrl}
+export {freePlayUrl, greetingUrl, showModeMenu}
 export type {Mode}

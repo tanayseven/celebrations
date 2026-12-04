@@ -265,14 +265,6 @@ type RootTranslation = {
 		 */
 		freePlayAbout: string
 		/**
-		 * T​o​u​r​n​a​m​e​n​t
-		 */
-		tournament: string
-		/**
-		 * C​o​m​p​e​t​e​ ​w​i​t​h​ ​t​h​e​ ​n​e​i​g​h​b​o​u​r​s​ ​f​o​r​ ​t​h​e​ ​b​e​s​t​ ​h​o​u​s​e
-		 */
-		tournamentAbout: string
-		/**
 		 * G​r​e​e​t​i​n​g
 		 */
 		greeting: string
@@ -341,110 +333,6 @@ type RootTranslation = {
 		 * @param {unknown} url
 		 */
 		shareText: RequiredParams<'from' | 'to' | 'url'>
-	}
-	tournament: {
-		/**
-		 * Y​o​u
-		 */
-		you: string
-		/**
-		 * G​o​!
-		 */
-		go: string
-		/**
-		 * R​e​s​u​l​t​s
-		 */
-		results: string
-		/**
-		 * Y​o​u​ ​w​i​n​!
-		 */
-		youWin: string
-		/**
-		 * {​h​o​u​s​e​}​ ​w​i​n​s​!
-		 * @param {string} house
-		 */
-		houseWins: RequiredParams<'house'>
-		/**
-		 * P​l​a​y​ ​a​g​a​i​n
-		 */
-		playAgain: string
-		/**
-		 * S​h​o​w​ ​t​h​e​ ​w​h​o​l​e​ ​s​t​r​e​e​t
-		 */
-		street: string
-		/**
-		 * H​o​u​s​e​s​ ​t​o​ ​t​h​e​ ​l​e​f​t
-		 */
-		streetLeft: string
-		/**
-		 * H​o​u​s​e​s​ ​t​o​ ​t​h​e​ ​r​i​g​h​t
-		 */
-		streetRight: string
-		feed: {
-			/**
-			 * {​h​o​u​s​e​}​ ​h​u​n​g​ ​l​i​g​h​t​s
-			 * @param {string} house
-			 */
-			lights: RequiredParams<'house'>
-			/**
-			 * {​h​o​u​s​e​}​ ​h​u​n​g​ ​a​ ​k​a​n​d​i​l
-			 * @param {string} house
-			 */
-			kandil: RequiredParams<'house'>
-			/**
-			 * {​h​o​u​s​e​}​ ​d​r​e​w​ ​a​ ​r​a​n​g​o​l​i
-			 * @param {string} house
-			 */
-			rangoli: RequiredParams<'house'>
-			/**
-			 * {​h​o​u​s​e​}​'​s​ ​r​o​c​k​e​t​ ​b​u​r​s​t​ ​o​v​e​r​ ​{​t​a​r​g​e​t​}
-			 * @param {string} house
-			 * @param {string} target
-			 */
-			hit: RequiredParams<'house' | 'target'>
-			/**
-			 * {​h​o​u​s​e​}​'​s​ ​r​o​c​k​e​t​ ​b​u​r​s​t​ ​o​v​e​r​ ​y​o​u​r​ ​h​o​u​s​e
-			 * @param {string} house
-			 */
-			hitYou: RequiredParams<'house'>
-			/**
-			 * Y​o​u​r​ ​r​o​c​k​e​t​ ​b​u​r​s​t​ ​o​v​e​r​ ​{​h​o​u​s​e​}
-			 * @param {string} house
-			 */
-			youHit: RequiredParams<'house'>
-			/**
-			 * {​h​o​u​s​e​}​'​s​ ​k​a​n​d​i​l​ ​s​h​i​e​l​d​e​d​ ​i​t
-			 * @param {string} house
-			 */
-			shielded: RequiredParams<'house'>
-			/**
-			 * Y​o​u​r​ ​k​a​n​d​i​l​ ​s​h​i​e​l​d​e​d​ ​i​t
-			 */
-			youShielded: string
-		}
-		challenge: {
-			/**
-			 * F​i​r​s​t​ ​t​o​ ​h​a​n​g​ ​a​ ​k​a​n​d​i​l
-			 */
-			kandil: string
-			/**
-			 * F​i​r​s​t​ ​t​o​ ​h​a​n​g​ ​a​ ​s​t​r​i​n​g​ ​o​f​ ​l​i​g​h​t​s
-			 */
-			lights: string
-			/**
-			 * F​i​r​s​t​ ​t​o​ ​p​u​t​ ​d​o​w​n​ ​a​ ​r​a​n​g​o​l​i
-			 */
-			rangoli: string
-			/**
-			 * {​h​o​u​s​e​}​ ​w​o​n​ ​t​h​e​ ​r​a​c​e
-			 * @param {string} house
-			 */
-			won: RequiredParams<'house'>
-			/**
-			 * Y​o​u​ ​w​o​n​ ​t​h​e​ ​r​a​c​e​!
-			 */
-			youWon: string
-		}
 	}
 	settings: {
 		/**
@@ -1055,14 +943,6 @@ export type TranslationFunctions = {
 		 */
 		freePlayAbout: () => LocalizedString
 		/**
-		 * Tournament
-		 */
-		tournament: () => LocalizedString
-		/**
-		 * Compete with the neighbours for the best house
-		 */
-		tournamentAbout: () => LocalizedString
-		/**
 		 * Greeting
 		 */
 		greeting: () => LocalizedString
@@ -1124,100 +1004,6 @@ export type TranslationFunctions = {
 		 * Happy Diwali, {to}! A Diwali greeting from {from}, made at {url}
 		 */
 		shareText: (arg: { from: unknown, to: unknown, url: unknown }) => LocalizedString
-	}
-	tournament: {
-		/**
-		 * You
-		 */
-		you: () => LocalizedString
-		/**
-		 * Go!
-		 */
-		go: () => LocalizedString
-		/**
-		 * Results
-		 */
-		results: () => LocalizedString
-		/**
-		 * You win!
-		 */
-		youWin: () => LocalizedString
-		/**
-		 * {house} wins!
-		 */
-		houseWins: (arg: { house: string }) => LocalizedString
-		/**
-		 * Play again
-		 */
-		playAgain: () => LocalizedString
-		/**
-		 * Show the whole street
-		 */
-		street: () => LocalizedString
-		/**
-		 * Houses to the left
-		 */
-		streetLeft: () => LocalizedString
-		/**
-		 * Houses to the right
-		 */
-		streetRight: () => LocalizedString
-		feed: {
-			/**
-			 * {house} hung lights
-			 */
-			lights: (arg: { house: string }) => LocalizedString
-			/**
-			 * {house} hung a kandil
-			 */
-			kandil: (arg: { house: string }) => LocalizedString
-			/**
-			 * {house} drew a rangoli
-			 */
-			rangoli: (arg: { house: string }) => LocalizedString
-			/**
-			 * {house}'s rocket burst over {target}
-			 */
-			hit: (arg: { house: string, target: string }) => LocalizedString
-			/**
-			 * {house}'s rocket burst over your house
-			 */
-			hitYou: (arg: { house: string }) => LocalizedString
-			/**
-			 * Your rocket burst over {house}
-			 */
-			youHit: (arg: { house: string }) => LocalizedString
-			/**
-			 * {house}'s kandil shielded it
-			 */
-			shielded: (arg: { house: string }) => LocalizedString
-			/**
-			 * Your kandil shielded it
-			 */
-			youShielded: () => LocalizedString
-		}
-		challenge: {
-			/**
-			 * First to hang a kandil
-			 */
-			kandil: () => LocalizedString
-			/**
-			 * First to hang a string of lights
-			 */
-			lights: () => LocalizedString
-			/**
-			 * First to put down a rangoli
-			 */
-			rangoli: () => LocalizedString
-			/**
-			 * {house} won the race
-			 */
-			won: (arg: { house: string }) => LocalizedString
-			/**
-			 * You won the race!
-			 */
-			youWon: () => LocalizedString
-		}
 	}
 	settings: {
 		/**

@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Assamese, in Assamese script
 const asm = {
-	title: "দীপাৱলী উৎসৱ",
+	title: "উৎসৱ",
+	diwaliTitle: "দীপাৱলী উৎসৱ",
 	loading: "লোড হৈ আছে…",
+	festivals: {
+		heading: "আপুনি কি উদযাপন কৰিছে?",
+		diwali: "দীপাৱলী",
+		diwaliAbout: "চাকি জ্বলাওক, আতছবাজী ফুটাওক আৰু ৰংগোলী আঁকক",
+		christmas: "বৰদিন",
+		christmasAbout: "গছ সজাওক, বল ওলোমাওক আৰু লাইট লগাওক",
+	},
+	christmas: {
+		decorations: "খ্ৰীষ্টমাছ গছ",
+		tree: "খ্ৰীষ্টমাছ গছ",
+		treeHint: "তাত ৰাখিবলৈ বাৰান্দাত টেপ কৰক",
+		star: "তৰা",
+		starHint: "ওপৰত বহুৱাবলৈ এজোপা গছত টেপ কৰক",
+		bauble: "সজোৱা বল",
+		baubleHint: "ওলোমাবলৈ এজোপা গছত টেপ কৰক",
+		gift: "উপহাৰ",
+		giftHint: "তাত ৰাখিবলৈ বাৰান্দাত টেপ কৰক",
+		housePickerHint: "বৰদিনৰ বাবে ইয়াক সজাওক। আপোনাৰ চুবুৰীয়াসকলে নিজৰ গছ আৰু লাইট আগতেই লগাই থৈছে, আৰু বৰফ পৰিছে।",
+	},
 	tools: {
 		diyas: "চাকি",
 		fireworks: "আতচবাজী",

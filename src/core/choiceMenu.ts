@@ -1,21 +1,21 @@
 import {fontFamily} from "./app"
-import {LL} from "./locale"
-
-// How the game's played: decorating freely, or recording a video greeting to send someone
-type Mode = "free" | "greeting"
 
 const highlight = "#ffd700"
 const fadeDuration = 400
-const freePlayUrl = "sprites/icons/diya.svg"
-const greetingUrl = "sprites/icons/greeting.svg"
 
-// Shown at the start, every time, after the splashes: free play, or a video greeting.
-// Resolves with the one picked
-const showModeMenu = () => new Promise<Mode>(resolve => {
+// One of a menu's big buttons: what it resolves with, a picture, a name and a line on what
+// it is
+type Choice<Key extends string> = {key: Key, icon: string, name: string, about: string}
+
+// A menu of a few big buttons over the night, under a heading, such as which festival to
+// celebrate, or how. It fades in, and taps only count once it has, as a tap meant for the
+// screen before, to skip it, can land on it as it does. Resolves with the one picked,
+// once it's faded out
+const showChoiceMenu = <Key extends string>(heading: string, choices: Choice<Key>[]) => new Promise<Key>(resolve => {
   const overlay = document.createElement("div")
   overlay.setAttribute("role", "dialog")
   overlay.setAttribute("aria-modal", "true")
-  overlay.setAttribute("aria-label", LL.modeMenu.heading())
+  overlay.setAttribute("aria-label", heading)
   Object.assign(overlay.style, {
     position: "fixed",
     inset: "0",
@@ -34,23 +34,23 @@ const showModeMenu = () => new Promise<Mode>(resolve => {
     opacity: "0",
     transition: `opacity ${fadeDuration}ms ease-in-out`,
   })
-  const heading = document.createElement("h1")
-  heading.textContent = LL.modeMenu.heading()
-  Object.assign(heading.style, {margin: "0", fontSize: "min(48px, 9vh)", fontWeight: "normal", lineHeight: "1.1", color: highlight})
+  const title = document.createElement("h1")
+  title.textContent = heading
+  Object.assign(title.style, {margin: "0", fontSize: "min(48px, 9vh)", fontWeight: "normal", lineHeight: "1.1", color: highlight})
   const row = document.createElement("div")
   Object.assign(row.style, {
     display: "grid",
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    gridTemplateColumns: `repeat(${Math.max(2, choices.length)}, minmax(0, 1fr))`,
     gap: "min(20px, 3vw)",
-    width: "min(900px, 100%)",
+    width: `min(${Math.max(2, choices.length) * 300}px, 100%)`,
   })
 
   // A big button with a picture, a name and a line on what it is
-  const choice = (mode: Mode, icon: string, name: string, about: string) => {
-    const card = document.createElement("button")
-    card.type = "button"
-    card.setAttribute("aria-label", name)
-    Object.assign(card.style, {
+  const card = ({key, icon, name, about}: Choice<Key>) => {
+    const button = document.createElement("button")
+    button.type = "button"
+    button.setAttribute("aria-label", name)
+    Object.assign(button.style, {
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
@@ -74,42 +74,41 @@ const showModeMenu = () => new Promise<Mode>(resolve => {
     const line = document.createElement("span")
     line.textContent = about
     Object.assign(line.style, {fontSize: "min(16px, 3.6vh)", lineHeight: "1.3", opacity: "0.85"})
-    card.append(picture, label, line)
+    button.append(picture, label, line)
     const lightUp = (on: boolean) => {
-      card.style.borderColor = on ? highlight : "#555555"
+      button.style.borderColor = on ? highlight : "#555555"
       label.style.color = on ? highlight : "#ffffff"
     }
-    card.addEventListener("pointerenter", () => lightUp(true))
-    card.addEventListener("pointerleave", () => lightUp(false))
-    card.addEventListener("focus", () => lightUp(true))
-    card.addEventListener("blur", () => lightUp(false))
-    card.addEventListener("click", () => {
-      // Not a tap meant for the splash before, to skip it, landing here as it fades in
+    button.addEventListener("pointerenter", () => lightUp(true))
+    button.addEventListener("pointerleave", () => lightUp(false))
+    button.addEventListener("focus", () => lightUp(true))
+    button.addEventListener("blur", () => lightUp(false))
+    button.addEventListener("click", () => {
+      // Not a tap meant for the screen before, to skip it, landing here as it fades in
       if (performance.now() < readyAt) {
         return
       }
-      card.disabled = true
+      button.disabled = true
       overlay.style.opacity = "0"
       setTimeout(() => {
         overlay.remove()
-        resolve(mode)
+        resolve(key)
       }, fadeDuration)
     })
-    return card
+    return button
   }
 
-  const freePlay = choice("free", freePlayUrl, LL.modeMenu.freePlay(), LL.modeMenu.freePlayAbout())
-  const greeting = choice("greeting", greetingUrl, LL.modeMenu.greeting(), LL.modeMenu.greetingAbout())
-  row.append(freePlay, greeting)
+  const buttons = choices.map(card)
+  row.append(...buttons)
   // Taps only count once it's had time to fade in, timed from now
   const readyAt = performance.now() + fadeDuration
-  overlay.append(heading, row)
+  overlay.append(title, row)
   document.body.appendChild(overlay)
   requestAnimationFrame(() => requestAnimationFrame(() => {
     overlay.style.opacity = "1"
-    freePlay.focus()
+    buttons[0]?.focus()
   }))
 })
 
-export {freePlayUrl, greetingUrl, showModeMenu}
-export type {Mode}
+export {showChoiceMenu}
+export type {Choice}

@@ -1,9 +1,9 @@
 import {Application, Graphics, Particle, ParticleContainer} from "pixi.js"
-import {quality} from "./app"
-import type {Background} from "./background"
-import type {Lighting} from "./lighting"
-import {createShownParticles} from "./shownParticles"
-import type {Wind} from "./wind"
+import {quality} from "../../core/app"
+import type {Background} from "../../core/background"
+import type {Lighting} from "../../core/lighting"
+import {createShownParticles} from "../../core/shownParticles"
+import type {Wind} from "../../core/wind"
 
 // Leaves, and petals off the marigold and rose garlands, carried past the house on the
 // wind: a few in a breeze, more in a gust. They're all one almond shape, tinted, and

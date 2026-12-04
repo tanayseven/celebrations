@@ -1,6 +1,6 @@
-# Diwali Celebration
+# Celebrations
 
-A small [PixiJS](https://pixijs.com) web app about celebrating Diwali.
+A small [PixiJS](https://pixijs.com) web app about celebrating festivals on the porch of a house at night: Diwali, and Christmas. It used to be Diwali Celebration, and its Android app ID (`tech.tanay.diwali`), website (diwali.tanay.tech), itch.io page and release file names keep that name, as installs, updates and links depend on them.
 
 Live at: https://diwali.tanay.tech/, and the game itself at https://diwali.tanay.tech/play
 
@@ -10,21 +10,21 @@ Live at: https://diwali.tanay.tech/, and the game itself at https://diwali.tanay
 [![Node.js](https://img.shields.io/badge/Node.js-26.13.1-5FA04E?style=flat&logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![mise](https://img.shields.io/badge/mise-managed-1E1E2E?style=flat)](https://mise.jdx.dev)
 [![Amazon S3](https://img.shields.io/badge/Amazon%20S3-FF9900?style=flat)](https://aws.amazon.com/s3/)
-[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white)](https://github.com/tanayseven/diwali/actions/workflows/deploy.yml)
+[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white)](https://github.com/tanayseven/celebrations/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat)](LICENSE.txt)
 [![Website](https://img.shields.io/website?style=flat&url=https%3A%2F%2Fdiwali.tanay.tech&up_message=online&down_message=offline)](https://diwali.tanay.tech)
-[![Deploy to S3](https://github.com/tanayseven/diwali/actions/workflows/deploy.yml/badge.svg)](https://github.com/tanayseven/diwali/actions/workflows/deploy.yml)
-[![Tests](https://github.com/tanayseven/diwali/actions/workflows/test.yml/badge.svg)](https://github.com/tanayseven/diwali/actions/workflows/test.yml)
-[![Nightly release tag](https://github.com/tanayseven/diwali/actions/workflows/nightly-tag.yml/badge.svg)](https://github.com/tanayseven/diwali/actions/workflows/nightly-tag.yml)
+[![Deploy to S3](https://github.com/tanayseven/celebrations/actions/workflows/deploy.yml/badge.svg)](https://github.com/tanayseven/celebrations/actions/workflows/deploy.yml)
+[![Tests](https://github.com/tanayseven/celebrations/actions/workflows/test.yml/badge.svg)](https://github.com/tanayseven/celebrations/actions/workflows/test.yml)
+[![Nightly release tag](https://github.com/tanayseven/celebrations/actions/workflows/nightly-tag.yml/badge.svg)](https://github.com/tanayseven/celebrations/actions/workflows/nightly-tag.yml)
 
-[![Latest release](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2Ftanayseven%2Fdiwali%2Freleases%2Flatest&query=%24.tag_name&label=latest%20release&color=FFD700&style=flat&logo=github)](https://github.com/tanayseven/diwali/releases/latest)
+[![Latest release](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2Ftanayseven%2Fcelebrations%2Freleases%2Flatest&query=%24.tag_name&label=latest%20release&color=FFD700&style=flat&logo=github)](https://github.com/tanayseven/celebrations/releases/latest)
 [![itch.io](https://img.shields.io/badge/itch.io-play%20in%20browser-FA5C5C?style=flat&logo=itchdotio&logoColor=white)](https://tanayseven.itch.io/diwali-celebration)
-[![Last commit](https://img.shields.io/github/last-commit/tanayseven/diwali?style=flat)](https://github.com/tanayseven/diwali/commits/main)
+[![Last commit](https://img.shields.io/github/last-commit/tanayseven/celebrations?style=flat)](https://github.com/tanayseven/celebrations/commits/main)
 
-[![Android](https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white)](https://github.com/tanayseven/diwali/releases/latest)
-[![Windows](https://img.shields.io/badge/Windows-0078D4?style=flat)](https://github.com/tanayseven/diwali/releases/latest)
-[![macOS](https://img.shields.io/badge/macOS-000000?style=flat&logo=apple&logoColor=white)](https://github.com/tanayseven/diwali/releases/latest)
-[![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)](https://github.com/tanayseven/diwali/releases/latest)
+[![Android](https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white)](https://github.com/tanayseven/celebrations/releases/latest)
+[![Windows](https://img.shields.io/badge/Windows-0078D4?style=flat)](https://github.com/tanayseven/celebrations/releases/latest)
+[![macOS](https://img.shields.io/badge/macOS-000000?style=flat&logo=apple&logoColor=white)](https://github.com/tanayseven/celebrations/releases/latest)
+[![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)](https://github.com/tanayseven/celebrations/releases/latest)
 [![Web](https://img.shields.io/badge/Web-browser-4285F4?style=flat)](https://diwali.tanay.tech/play)
 
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?style=flat&logo=capacitor&logoColor=white)](https://capacitorjs.com)
@@ -39,11 +39,13 @@ Live at: https://diwali.tanay.tech/, and the game itself at https://diwali.tanay
 - **Loading screen:** a progress bar while the images and the start of the music load.
 - **Photosensitivity warning:** the app has flashing and twinkling lights, so it opens with a warning for people with photosensitive epilepsy. It fades out after a few seconds, or straight away on a tap or key press.
 - **Sound:** then a pair of headphones and a note to use headphones or a stereo sound system, as every sound is heard from where it is in the scene, to the left or right. A firework going off out of sight, off screen along the street, is heard muffled and quieter, as if from round a corner, more so the further off it is, and clearer as it's panned back into view. It fades out the same way.
-- **One night scene:** after the warning it goes straight to a house on Diwali night, its porch lit only by what's lit on it, seen whole, zoomed all the way out, with the road in front of it. Drag the scenery to pan around, and zoom with the + and − buttons, the `+` and `-` keys, a trackpad pinch (or Ctrl and the wheel), or a two-finger pinch on touch screens.
+- **One night scene:** after the menus it goes straight to a house at night, its porch lit only by what's lit on it, seen whole, zoomed all the way out, with the road in front of it. Drag the scenery to pan around, and zoom with the + and − buttons, the `+` and `-` keys, a trackpad pinch (or Ctrl and the wheel), or a two-finger pinch on touch screens.
 - **The street:** the house, Deepa Niwas, stands in a street of six, one after another, each with its name on a wooden plaque over its door, written in the language picked. To its left are Lakshmi Sadan, two storeys over a row of shops, and Thulasi Mana, a Kerala house under sloping roofs of red tiles; to its right Sai Krupa, a modern duplex with a slatted panel and a car porch, Ganesh Kunj, a white house with an arched verandah, and Anand Villa, a modern house with a sloping roof and wooden windows. Pan along the street to see them all. A wide road runs along the front of them all, joining them up: a paved footpath right below their porch steps, kerbs, and a dashed line down its middle, with tall street lamps on the footpath between the houses, each with a bright bulb under its hood, a beam of warm light spreading down from it onto the road, and a pool of light on the road below, lighting it and the porches beside them. The night's lit only by what's lit, all along it.
-- **Free play or a greeting:** every time, after the splashes, a menu asks how to celebrate: Free play, to decorate the house at your own pace, or Greeting, behind a video camera, to record a video greeting to send.
+- **Diwali or Christmas:** every time, after the splashes, a menu asks what you're celebrating: Diwali, behind a diya, or Christmas, behind a Christmas tree. Both are on the same street at night, with the same house picked as your own.
+- **Free play or a greeting, for Diwali:** every time Diwali's picked, a menu asks how to celebrate: Free play, to decorate the house at your own pace, or Greeting, behind a video camera, to record a video greeting to send.
 - **Video greetings:** Greeting, on the menu, opens a screen to record one on. Your name and the name of who it's for are typed in beside the front camera's picture, shown in a gold frame, with sparkles twinkling along it, fireworks bursting in its top corners and a lit diya in each bottom one, "Happy Diwali, …!" written across the top and "With love, from …" across the bottom, in the language picked. Record takes 10 to 20 seconds of it, with the microphone: it can't be stopped before 10 and stops itself at 20, with the time shown as it goes. The frame and the names are part of the video. It's played back, to record again or send: in the Android app, and where the browser can share files, as on most phones, Send opens the share sheet to send it to any app, with a line saying who it's for and who from; in the desktop apps it's saved where it's picked in a save dialog; otherwise it downloads. It's MP4 where the device can record it, as more apps take it, or else WebM. The music's paused while the screen's open, so it isn't heard in the greeting, and Back, or `Esc`, goes back to the menu. Nothing recorded leaves the device until it's sent.
 - **Your house:** the first time, after the menu, every house on the street is shown, drawn and named, to pick the player's own, which the camera then starts on. It's the only one they can decorate: diyas, fireworks and rangoli only go on its porch, kandils on its porch or hung from its eaves, and fairy lights on it, and nothing on the other houses can be picked up, lit or moved. The others are the neighbours', already decorated for Diwali: a string of fairy lights along each of their eaves, all of a colour or mixed, a lit kandil or two hung from the longest, and a rangoli in the middle of their porch, made up for each, the same every time. The house picked is remembered, and the settings have Your house, which starts the game again to pick another.
+- **Christmas:** the same street on Christmas night, with snow falling all night, drifting on the breeze. The first time, the house picker says to decorate your house for Christmas. The side rail has two tools: Christmas Tree, and Decorate House, the same fairy lights as on Diwali. The Christmas Tree bar has a tree, a star, baubles in red, gold and blue, and a present: with one picked, a tap on your porch puts a tree or a present there, a tap on one of your trees puts the star on top of it (one each) or hangs a bauble where it's tapped (up to 30 a tree). Each tree is lit with bulbs twinkling in mixed colours, and lights up the porch round it a little, and its star more. While a press is held, a faint copy of what's picked shows where it'll go. The neighbours have put up their own, already decorated: a tree with a star, baubles and a present or two on each porch, and fairy lights along their eaves. It plays the same music as Diwali for now.
 - **Fireworks over the city:** every few seconds shells rise from between the skyline's buildings and burst just above them, in violet, gold, red, green, blue or pink, shedding gold glitter as they fade. Each is heard a second later as a soft, muffled bang.
 - **Lights on the skyline:** every one of the city's buildings is strung with tiny fairy lights, as curtains down their fronts, outlines or swags along their tops, fading on and off in chases, cascades and twinkles.
 - **Wind:** a light breeze blows over the porch, now and then picking up into a gentle gust that sweeps across from one side and dies away, and sometimes turning round. Leaves and marigold, rose and jasmine petals drift past the house on it, a few at a time and more in a gust. It carries the porch fireworks' smoke and scraps of paper along and their sparks a little, swings the fairy lights' strings and tilts their bulbs, and leans the hung kandils over.
@@ -131,6 +133,10 @@ $ npm run demo
 ```
 
 will play through the whole game in a Chromium window, as a phone held sideways with touch, so the hand holding whatever's dragged can be seen. Everything's laid out symmetrically about the front door, at a zoom to suit it: zoomed right in, ten diyas along the back of the porch, filled, lit one after another with the matchstick, and turned to face forward, left or right; zoomed out, five kandils hung on short strings just under the eaves in three colourings, fairy lights along both wings' eaves, and a pair of rangolis, alike, either side of the porch; in a little, four of each firework in two rows, lit a kind at a time, each rocket and sky shot followed up to its burst by the camera; then the whole house, the city zoomed out to, the volume slider and a photo. Each finger on the screen shows as a glowing ring while it's down. Its sound is on, quietly. It takes a few minutes, and closes its window 30 seconds after it's done. `SLOW` sets how slowly it goes (1.25 by default, about as quickly as a person would, and 1 as fast as it can), `HEADLESS=1` plays it without a window, and `npm run demo -- <dir>` saves a screenshot of each step there. It fails if the game logs an error. It's in `scripts/demo/play.mjs`, and needs Chromium as the tests do.
+
+### Festivals
+
+The code shared by every festival is in `src/core/`: the street and its lighting, the bars, the side rail and the tools' first steps (`scene.ts`), the menus, settings, tooltips and the rest. Each festival is in `src/festivals/<name>/`, with an `index.ts` giving what it needs loaded and how it's played, which `src/main.ts` offers on its menu after the splashes. Diwali's diyas, fireworks, kandils, rangoli, families and greetings are in `src/festivals/diwali/`, and Christmas's tree, decorations and snow in `src/festivals/christmas/`. To add a festival, add a folder with its own `index.ts`, its name and a line on it under `festivals` in the translations, and it to `festivals` in `src/main.ts`, with its icon.
 
 ## Build
 
@@ -237,7 +243,7 @@ Building on Linux needs GTK 3 and WebKitGTK 4.1 (`libgtk-3-dev` and `libwebkit2g
 | `APPLE_TEAM_ID` | The membership's ten-character Team ID |
 | `APPLE_APP_PASSWORD` | An [app-specific password](https://support.apple.com/102654) for that Apple Account |
 
-`desktop/package.sh` takes the last four from the environment too, with the certificate in the login keychain. Without them, the app's signed ad hoc, which macOS doesn't trust, so the first time it's opened macOS blocks it: open it once, then in System Settings → Privacy & Security, choose Open Anyway. Or take it out of quarantine with `xattr -dr com.apple.quarantine "/Applications/Diwali Celebration.app"`.
+`desktop/package.sh` takes the last four from the environment too, with the certificate in the login keychain. Without them, the app's signed ad hoc, which macOS doesn't trust, so the first time it's opened macOS blocks it: open it once, then in System Settings → Privacy & Security, choose Open Anyway. Or take it out of quarantine with `xattr -dr com.apple.quarantine "/Applications/Celebrations.app"`.
 
 ## itch.io
 
@@ -304,7 +310,7 @@ $ CI_NOTIFY_WEBHOOK=https://discord.com/api/webhooks/... node scripts/notify/not
 or print what it'd post about a real run, by its id, without posting:
 
 ```sh
-$ GH_TOKEN=$(gh auth token) GITHUB_REPOSITORY=tanayseven/diwali node scripts/notify/notify.mjs --dry-run 45320407614
+$ GH_TOKEN=$(gh auth token) GITHUB_REPOSITORY=tanayseven/celebrations node scripts/notify/notify.mjs --dry-run 45320407614
 ```
 
 The webhook's set once, from where it's copied:

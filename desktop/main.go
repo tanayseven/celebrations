@@ -26,7 +26,7 @@ var icon []byte
 func main() {
 	app := newApp()
 	err := wails.Run(&options.App{
-		Title: "Diwali Celebration",
+		Title: "Celebrations",
 		// Landscape, as the game only plays that way, and no smaller than it can be
 		// played at
 		Width:     1280,
@@ -46,8 +46,8 @@ func main() {
 		Mac: &mac.Options{
 			Appearance: mac.NSAppearanceNameDarkAqua,
 			About: &mac.AboutInfo{
-				Title:   "Diwali Celebration",
-				Message: "Light diyas, set off fireworks, hang kandils and draw rangoli on Diwali night.\nhttps://diwali.tanay.tech",
+				Title:   "Celebrations",
+				Message: "Celebrate Diwali or Christmas on a house's porch at night.\nhttps://diwali.tanay.tech",
 				Icon:    icon,
 			},
 		},

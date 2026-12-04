@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Marathi
 const mr = {
-	title: "दिवाळी उत्सव",
+	title: "उत्सव",
+	diwaliTitle: "दिवाळी उत्सव",
 	loading: "लोड होत आहे…",
+	festivals: {
+		heading: "तुम्ही काय साजरं करत आहात?",
+		diwali: "दिवाळी",
+		diwaliAbout: "पणत्या लावा, फटाके फोडा आणि रांगोळी काढा",
+		christmas: "नाताळ",
+		christmasAbout: "झाड लावा, गोळे टांगा आणि दिवे लावा",
+	},
+	christmas: {
+		decorations: "नाताळचं झाड",
+		tree: "नाताळचं झाड",
+		treeHint: "तिथे ठेवण्यासाठी ओसरीवर टॅप करा",
+		star: "तारा",
+		starHint: "वर लावण्यासाठी एखाद्या झाडावर टॅप करा",
+		bauble: "सजावटीचा गोळा",
+		baubleHint: "टांगण्यासाठी एखाद्या झाडावर टॅप करा",
+		gift: "भेटवस्तू",
+		giftHint: "तिथे ठेवण्यासाठी ओसरीवर टॅप करा",
+		housePickerHint: "नाताळसाठी ते सजवा. तुमच्या शेजाऱ्यांनी आपली झाडं आणि दिवे आधीच लावले आहेत, आणि बर्फ पडतोय.",
+	},
 	tools: {
 		diyas: "पणत्या",
 		fireworks: "फटाके",

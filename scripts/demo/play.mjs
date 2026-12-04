@@ -16,7 +16,7 @@
 // Playwright's Chromium (npx playwright-core install chromium), or another one in
 // PLAYWRIGHT_CHROMIUM.
 //
-// Where things go is given in the scene's own units, as in src/background.ts, with the
+// Where things go is given in the scene's own units, as in src/core/background.ts, with the
 // door at x 640, and put on screen wherever the camera's got to by asking the game, which
 // says where a point in the scene is on screen when it's opened with ?camera. The rail's
 // buttons and the bar's slots are where they are on that screen, in CSS pixels, as in
@@ -43,7 +43,7 @@ const speaker = {x: 793, y: 52}
 const zoomOut = {x: 793, y: 174}
 const camera = {x: 793, y: 240}
 // What's dragged by touch is shown this far up and to the left of the finger, as in
-// src/touchMarker.ts, and is put down there
+// src/core/touchMarker.ts, and is put down there
 const lift = 64
 
 if (out) {
@@ -226,6 +226,12 @@ for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
   await wait(1500)
   await tap({x: screen.width / 2, y: screen.height / 2})
 }
+step("Diwali or Christmas")
+const diwali = page.getByRole("button", {name: "Diwali"})
+await diwali.waitFor({timeout: 10000})
+await wait(1500)
+const festival = await diwali.boundingBox()
+await tap({x: festival.x + festival.width / 2, y: festival.y + festival.height / 2})
 step("Free play or a greeting")
 const freePlay = page.getByRole("button", {name: "Free play"})
 await freePlay.waitFor({timeout: 10000})

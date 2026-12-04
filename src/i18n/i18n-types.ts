@@ -35,13 +35,81 @@ export type Translations = RootTranslation
 
 type RootTranslation = {
 	/**
-	 * D​i​w​a​l​i​ ​C​e​l​e​b​r​a​t​i​o​n
+	 * C​e​l​e​b​r​a​t​i​o​n​s
 	 */
 	title: string
+	/**
+	 * D​i​w​a​l​i​ ​C​e​l​e​b​r​a​t​i​o​n
+	 */
+	diwaliTitle: string
 	/**
 	 * L​o​a​d​i​n​g​…
 	 */
 	loading: string
+	festivals: {
+		/**
+		 * W​h​a​t​ ​a​r​e​ ​y​o​u​ ​c​e​l​e​b​r​a​t​i​n​g​?
+		 */
+		heading: string
+		/**
+		 * D​i​w​a​l​i
+		 */
+		diwali: string
+		/**
+		 * L​i​g​h​t​ ​d​i​y​a​s​,​ ​s​e​t​ ​o​f​f​ ​f​i​r​e​w​o​r​k​s​ ​a​n​d​ ​d​r​a​w​ ​r​a​n​g​o​l​i
+		 */
+		diwaliAbout: string
+		/**
+		 * C​h​r​i​s​t​m​a​s
+		 */
+		christmas: string
+		/**
+		 * P​u​t​ ​u​p​ ​a​ ​t​r​e​e​,​ ​h​a​n​g​ ​b​a​u​b​l​e​s​ ​a​n​d​ ​s​t​r​i​n​g​ ​u​p​ ​l​i​g​h​t​s
+		 */
+		christmasAbout: string
+	}
+	christmas: {
+		/**
+		 * C​h​r​i​s​t​m​a​s​ ​T​r​e​e
+		 */
+		decorations: string
+		/**
+		 * C​h​r​i​s​t​m​a​s​ ​t​r​e​e
+		 */
+		tree: string
+		/**
+		 * T​a​p​ ​t​h​e​ ​p​o​r​c​h​ ​t​o​ ​p​u​t​ ​i​t​ ​t​h​e​r​e
+		 */
+		treeHint: string
+		/**
+		 * S​t​a​r
+		 */
+		star: string
+		/**
+		 * T​a​p​ ​a​ ​t​r​e​e​ ​t​o​ ​p​u​t​ ​i​t​ ​o​n​ ​t​o​p
+		 */
+		starHint: string
+		/**
+		 * B​a​u​b​l​e
+		 */
+		bauble: string
+		/**
+		 * T​a​p​ ​a​ ​t​r​e​e​ ​t​o​ ​h​a​n​g​ ​i​t​ ​t​h​e​r​e
+		 */
+		baubleHint: string
+		/**
+		 * P​r​e​s​e​n​t
+		 */
+		gift: string
+		/**
+		 * T​a​p​ ​t​h​e​ ​p​o​r​c​h​ ​t​o​ ​p​u​t​ ​i​t​ ​t​h​e​r​e
+		 */
+		giftHint: string
+		/**
+		 * D​e​c​o​r​a​t​e​ ​i​t​ ​f​o​r​ ​C​h​r​i​s​t​m​a​s​.​ ​Y​o​u​r​ ​n​e​i​g​h​b​o​u​r​s​ ​h​a​v​e​ ​p​u​t​ ​u​p​ ​t​h​e​i​r​ ​t​r​e​e​s​ ​a​n​d​ ​l​i​g​h​t​s​ ​a​l​r​e​a​d​y​,​ ​a​n​d​ ​i​t​'​s​ ​s​n​o​w​i​n​g​.
+		 */
+		housePickerHint: string
+	}
 	tools: {
 		/**
 		 * D​i​y​a​s
@@ -716,13 +784,81 @@ type RootTranslation = {
 
 export type TranslationFunctions = {
 	/**
-	 * Diwali Celebration
+	 * Celebrations
 	 */
 	title: () => LocalizedString
+	/**
+	 * Diwali Celebration
+	 */
+	diwaliTitle: () => LocalizedString
 	/**
 	 * Loading…
 	 */
 	loading: () => LocalizedString
+	festivals: {
+		/**
+		 * What are you celebrating?
+		 */
+		heading: () => LocalizedString
+		/**
+		 * Diwali
+		 */
+		diwali: () => LocalizedString
+		/**
+		 * Light diyas, set off fireworks and draw rangoli
+		 */
+		diwaliAbout: () => LocalizedString
+		/**
+		 * Christmas
+		 */
+		christmas: () => LocalizedString
+		/**
+		 * Put up a tree, hang baubles and string up lights
+		 */
+		christmasAbout: () => LocalizedString
+	}
+	christmas: {
+		/**
+		 * Christmas Tree
+		 */
+		decorations: () => LocalizedString
+		/**
+		 * Christmas tree
+		 */
+		tree: () => LocalizedString
+		/**
+		 * Tap the porch to put it there
+		 */
+		treeHint: () => LocalizedString
+		/**
+		 * Star
+		 */
+		star: () => LocalizedString
+		/**
+		 * Tap a tree to put it on top
+		 */
+		starHint: () => LocalizedString
+		/**
+		 * Bauble
+		 */
+		bauble: () => LocalizedString
+		/**
+		 * Tap a tree to hang it there
+		 */
+		baubleHint: () => LocalizedString
+		/**
+		 * Present
+		 */
+		gift: () => LocalizedString
+		/**
+		 * Tap the porch to put it there
+		 */
+		giftHint: () => LocalizedString
+		/**
+		 * Decorate it for Christmas. Your neighbours have put up their trees and lights already, and it's snowing.
+		 */
+		housePickerHint: () => LocalizedString
+	}
 	tools: {
 		/**
 		 * Diyas

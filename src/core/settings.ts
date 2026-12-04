@@ -1,6 +1,6 @@
 import {fontFamily} from "./app"
 import type {AudioControl} from "./audioControl"
-import type {Locales} from "./i18n/i18n-types"
+import type {Locales} from "../i18n/i18n-types"
 import {onReduceFlashing, reduceFlashing, setReduceFlashing} from "./flashing"
 import {createLanguageButton, pickLanguage} from "./languageButton"
 import {languageName} from "./languagePicker"

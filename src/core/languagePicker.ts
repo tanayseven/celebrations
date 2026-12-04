@@ -1,5 +1,5 @@
 import {fontFamily} from "./app"
-import type {Locales} from "./i18n/i18n-types"
+import type {Locales} from "../i18n/i18n-types"
 
 const fadeDuration = 800
 

@@ -1,12 +1,12 @@
 import {Application, Container, Graphics, PointData, Sprite} from "pixi.js"
-import {doorway, porchFloor, porchPots} from "./background"
-import type {Background} from "./background"
+import {doorway, porchFloor, porchPots} from "../../core/background"
+import type {Background} from "../../core/background"
 import {createFigure, looks, makeLook} from "./guestFigures"
 import type {Action, Figure, Look, Role} from "./guestFigures"
 import type {FireworkKind} from "./fireworks"
-import {onHappening} from "./happenings"
-import type {Happening} from "./happenings"
-import type {Light, Lighting} from "./lighting"
+import {onHappening} from "../../core/happenings"
+import type {Happening} from "../../core/happenings"
+import type {Light, Lighting} from "../../core/lighting"
 
 // The family and friends celebrating on the porch. They come out of the house's front
 // door now and then, wander about, chat, admire what's lit, and go back in. They turn

@@ -1,10 +1,10 @@
 import {Application, Container, PointData, Sprite} from "pixi.js"
-import {fontFamily} from "./app"
-import type {Background} from "./background"
-import {LL} from "./locale"
-import {setOutline} from "./outline"
-import {onProgress, Progress} from "./progress"
-import {createTouchMarker} from "./touchMarker"
+import {fontFamily} from "../../core/app"
+import type {Background} from "../../core/background"
+import {LL} from "../../core/locale"
+import {setOutline} from "../../core/outline"
+import {onProgress, Progress} from "../../core/progress"
+import {createTouchMarker} from "../../core/touchMarker"
 
 const highlight = "#ffd700"
 // The hand shows each step: fading in on what to take, dragging it to where it goes,

@@ -15,9 +15,10 @@ vendor: Tanay PrabhuDesai
 homepage: https://diwali.tanay.tech
 license: MIT
 description: |-
-  Celebrate Diwali on a house's porch at night.
-  Light diyas, set off fireworks, craft and hang akash kandils, string fairy lights
-  and draw rangoli, while fireworks go off over the city.
+  Celebrate Diwali or Christmas on a house's porch at night.
+  For Diwali, light diyas, set off fireworks, craft and hang akash kandils, string fairy
+  lights and draw rangoli, while fireworks go off over the city. For Christmas, put up a
+  tree with a star and baubles, presents and fairy lights, while the snow falls.
 
 contents:
   - src: desktop/build/bin/diwali-celebration

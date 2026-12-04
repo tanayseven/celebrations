@@ -5,7 +5,6 @@ import {LL} from "./locale"
 import {onProgress} from "./progress"
 import type {SettingsPanel} from "./settings"
 import {textButton} from "./settings"
-import {isTourRunning} from "./tour"
 
 const highlight = "#ffd700"
 // The app's page in whichever store's installed: Google Play's or F-Droid's app opens it.
@@ -55,7 +54,8 @@ const openStore = () => {
 // kandil's been lit or a rangoli design put down, and only once nothing's been pressed
 // for a moment after, so it never gets in the way. Rate opens the store's page, Not now
 // asks again a few sessions later, and Don't ask again doesn't
-const createRating = (settings: SettingsPanel) => {
+// Not while something says it's busy, such as a guided first run going on
+const createRating = (settings: SettingsPanel, isBusy: () => boolean = () => false) => {
   if (!canRate()) {
     return
   }
@@ -80,7 +80,7 @@ const createRating = (settings: SettingsPanel) => {
   }
   window.addEventListener("pointerdown", onPress, true)
   const stop = onProgress(done => {
-    if (done === "kandilLit" || done === "rangoliPlaced") {
+    if (done === "kandilLit" || done === "rangoliPlaced" || done === "ornamentHung") {
       made = true
       wait()
     }
@@ -89,7 +89,7 @@ const createRating = (settings: SettingsPanel) => {
   const wait = () => {
     window.clearTimeout(timer)
     timer = window.setTimeout(() => {
-      const busy = isTourRunning() || document.querySelector("[role=dialog][aria-modal=true]:not([style*='display: none'])")
+      const busy = isBusy() || document.querySelector("[role=dialog][aria-modal=true]:not([style*='display: none'])")
       if (made && !busy && performance.now() - lastPress >= pauseFor) {
         ask()
       } else {

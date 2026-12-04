@@ -51,6 +51,11 @@ before(async () => {
     await page.waitForTimeout(900)
     await page.touchscreen.tap(screen.width / 2, screen.height / 2)
   }
+  // Diwali, whose menu has the greeting
+  const festivals = page.getByRole("dialog", {name: "What are you celebrating?"})
+  await festivals.waitFor({timeout: 10000})
+  await page.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='What are you celebrating?']")).opacity === "1")
+  await festivals.getByRole("button", {name: "Diwali"}).tap()
 })
 
 after(async () => {

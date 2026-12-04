@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Santali, in Ol Chiki
 const sat = {
-	title: "ᱫᱤᱣᱟᱞᱤ ᱯᱚᱨᱚᱵ",
+	title: "ᱯᱚᱨᱚᱵ ᱠᱚ",
+	diwaliTitle: "ᱫᱤᱣᱟᱞᱤ ᱯᱚᱨᱚᱵ",
 	loading: "ᱞᱳᱰ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ…",
+	festivals: {
+		heading: "ᱟᱢ ᱪᱮᱫ ᱯᱚᱨᱚᱵ ᱢᱟᱱᱟᱣᱮᱫᱟ?",
+		diwali: "ᱫᱤᱣᱟᱞᱤ",
+		diwaliAbout: "ᱫᱤᱭᱟ ᱥᱮᱸᱜᱮᱞ ᱢᱮ, ᱯᱟᱴᱟᱠᱷᱟ ᱚᱛᱟᱭ ᱢᱮ ᱟᱨ ᱨᱚᱝᱜᱚᱞᱤ ᱛᱮᱭᱟᱨ ᱢᱮ",
+		christmas: "ᱠᱨᱤᱥᱢᱟᱥ",
+		christmasAbout: "ᱫᱟᱨᱮ ᱫᱚᱦᱚ ᱢᱮ, ᱵᱚᱞ ᱚᱞᱚᱝ ᱢᱮ ᱟᱨ ᱢᱟᱨᱥᱟᱞ ᱞᱟᱜᱟᱣ ᱢᱮ",
+	},
+	christmas: {
+		decorations: "ᱠᱨᱤᱥᱢᱟᱥ ᱫᱟᱨᱮ",
+		tree: "ᱠᱨᱤᱥᱢᱟᱥ ᱫᱟᱨᱮ",
+		treeHint: "ᱩᱱᱤ ᱴᱷᱟᱶ ᱫᱚᱦᱚ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱨᱟᱱᱰᱟ ᱨᱮ ᱴᱮᱯ ᱢᱮ",
+		star: "ᱤᱯᱤᱞ",
+		starHint: "ᱪᱮᱛᱟᱱ ᱨᱮ ᱫᱚᱦᱚ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱫᱟᱨᱮ ᱨᱮ ᱴᱮᱯ ᱢᱮ",
+		bauble: "ᱥᱟᱡᱟᱣ ᱵᱚᱞ",
+		baubleHint: "ᱚᱞᱚᱝ ᱞᱟᱹᱜᱤᱫ ᱢᱤᱫᱴᱟᱝ ᱫᱟᱨᱮ ᱨᱮ ᱴᱮᱯ ᱢᱮ",
+		gift: "ᱩᱯᱦᱟᱨ",
+		giftHint: "ᱩᱱᱤ ᱴᱷᱟᱶ ᱫᱚᱦᱚ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱨᱟᱱᱰᱟ ᱨᱮ ᱴᱮᱯ ᱢᱮ",
+		housePickerHint: "ᱠᱨᱤᱥᱢᱟᱥ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱶᱟ ᱥᱟᱡᱟᱣ ᱢᱮ᱾ ᱟᱢᱟᱜ ᱯᱟᱲᱚᱥᱤ ᱠᱚ ᱫᱚ ᱟᱡᱟᱜ ᱫᱟᱨᱮ ᱟᱨ ᱢᱟᱨᱥᱟᱞ ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱜᱮ ᱞᱟᱜᱟᱣ ᱠᱮᱫᱟ ᱠᱚᱣᱟ, ᱟᱨ ᱦᱤᱢ ᱧᱩᱨᱩᱜ ᱠᱟᱱᱟ᱾",
+	},
 	tools: {
 		diyas: "ᱫᱤᱭᱟ",
 		fireworks: "ᱯᱟᱴᱟᱠᱟ",

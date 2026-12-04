@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Urdu, in Perso-Arabic (Nastaliq) script
 const ur = {
-	title: "دیوالی کا جشن",
+	title: "جشن",
+	diwaliTitle: "دیوالی کا جشن",
 	loading: "لوڈ ہو رہا ہے…",
+	festivals: {
+		heading: "آپ کیا منا رہے ہیں؟",
+		diwali: "دیوالی",
+		diwaliAbout: "دیے جلائیں، پٹاخے چلائیں اور رنگولی بنائیں",
+		christmas: "کرسمس",
+		christmasAbout: "درخت لگائیں، سجاوٹی گیندیں لٹکائیں اور روشنیاں لگائیں",
+	},
+	christmas: {
+		decorations: "کرسمس ٹری",
+		tree: "کرسمس ٹری",
+		treeHint: "وہاں رکھنے کے لیے برآمدے پر ٹیپ کریں",
+		star: "ستارہ",
+		starHint: "اوپر لگانے کے لیے کسی درخت پر ٹیپ کریں",
+		bauble: "سجاوٹی گیند",
+		baubleHint: "لٹکانے کے لیے کسی درخت پر ٹیپ کریں",
+		gift: "تحفہ",
+		giftHint: "وہاں رکھنے کے لیے برآمدے پر ٹیپ کریں",
+		housePickerHint: "اسے کرسمس کے لیے سجائیں۔ آپ کے پڑوسی اپنے درخت اور روشنیاں پہلے ہی لگا چکے ہیں، اور برف گر رہی ہے۔",
+	},
 	tools: {
 		diyas: "دیے",
 		fireworks: "پٹاخے",

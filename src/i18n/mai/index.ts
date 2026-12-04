@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Maithili, in Devanagari
 const mai = {
-	title: "दिवाली उत्सव",
+	title: "उत्सव",
+	diwaliTitle: "दिवाली उत्सव",
 	loading: "लोड भ' रहल अछि…",
+	festivals: {
+		heading: "अहाँ की मना रहल छी?",
+		diwali: "दिवाली",
+		diwaliAbout: "दीया जराउ, फटाका छोड़ू आ रंगोली बनाउ",
+		christmas: "क्रिसमस",
+		christmasAbout: "गाछ लगाउ, सजावटी गेंद टाँगू आ लाइट लगाउ",
+	},
+	christmas: {
+		decorations: "क्रिसमस गाछ",
+		tree: "क्रिसमस गाछ",
+		treeHint: "ओतए रखबाक लेल ओसारा पर टैप करू",
+		star: "तारा",
+		starHint: "ऊपर लगेबाक लेल कोनो गाछ पर टैप करू",
+		bauble: "सजावटी गेंद",
+		baubleHint: "टाँगबाक लेल कोनो गाछ पर टैप करू",
+		gift: "उपहार",
+		giftHint: "ओतए रखबाक लेल ओसारा पर टैप करू",
+		housePickerHint: "एकरा क्रिसमस लेल सजाउ। अहाँक पड़ोसी अपन गाछ आ लाइट पहिनहि लगा लेने छथि, आ बर्फ खसि रहल अछि।",
+	},
 	tools: {
 		diyas: "दीया",
 		fireworks: "पटाखा",

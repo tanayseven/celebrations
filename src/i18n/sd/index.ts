@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Sindhi, in the Perso-Arabic Sindhi alphabet
 const sd = {
-	title: "ڏياري جو جشن",
+	title: "جشن",
+	diwaliTitle: "ڏياري جو جشن",
 	loading: "لوڊ ٿي رهيو آهي…",
+	festivals: {
+		heading: "توهان ڇا ملهائي رهيا آهيو؟",
+		diwali: "ڏياري",
+		diwaliAbout: "ڏيئا ٻاريو، پٽاخا هلايو ۽ رنگولي ٺاهيو",
+		christmas: "ڪرسمس",
+		christmasAbout: "وڻ رکو، گولا ٽنگيو ۽ بتيون لڳايو",
+	},
+	christmas: {
+		decorations: "ڪرسمس وڻ",
+		tree: "ڪرسمس وڻ",
+		treeHint: "اتي رکڻ لاءِ ورانڊي تي ٽيپ ڪريو",
+		star: "تارو",
+		starHint: "مٿي لڳائڻ لاءِ ڪنهن وڻ تي ٽيپ ڪريو",
+		bauble: "سينگار جو گولو",
+		baubleHint: "ٽنگڻ لاءِ ڪنهن وڻ تي ٽيپ ڪريو",
+		gift: "تحفو",
+		giftHint: "اتي رکڻ لاءِ ورانڊي تي ٽيپ ڪريو",
+		housePickerHint: "ان کي ڪرسمس لاءِ سينگاريو. توهان جي پاڙيسرين پنهنجا وڻ ۽ بتيون اڳ ۾ ئي لڳائي ڇڏيا آهن، ۽ برف پئجي رهي آهي.",
+	},
 	tools: {
 		diyas: "ڏيئا",
 		fireworks: "ڦٽاڪا",

@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Odia, in Odia script
 const or = {
-	title: "ଦୀପାବଳି ଉତ୍ସବ",
+	title: "ଉତ୍ସବ",
+	diwaliTitle: "ଦୀପାବଳି ଉତ୍ସବ",
 	loading: "ଲୋଡ୍ ହେଉଛି…",
+	festivals: {
+		heading: "ଆପଣ କ'ଣ ପାଳନ କରୁଛନ୍ତି?",
+		diwali: "ଦୀପାବଳି",
+		diwaliAbout: "ଦୀପ ଜାଳନ୍ତୁ, ବାଣ ଫୁଟାନ୍ତୁ ଏବଂ ରଙ୍ଗୋଲି ଆଙ୍କନ୍ତୁ",
+		christmas: "ଖ୍ରୀଷ୍ଟମାସ",
+		christmasAbout: "ଗଛ ରଖନ୍ତୁ, ବଲ୍ ଝୁଲାନ୍ତୁ ଏବଂ ଆଲୋକ ଲଗାନ୍ତୁ",
+	},
+	christmas: {
+		decorations: "ଖ୍ରୀଷ୍ଟମାସ ଗଛ",
+		tree: "ଖ୍ରୀଷ୍ଟମାସ ଗଛ",
+		treeHint: "ସେଠାରେ ରଖିବାକୁ ପିଣ୍ଡାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ",
+		star: "ତାରା",
+		starHint: "ଉପରେ ଲଗାଇବାକୁ ଗୋଟିଏ ଗଛରେ ଟ୍ୟାପ୍ କରନ୍ତୁ",
+		bauble: "ସଜ୍ଜା ବଲ୍",
+		baubleHint: "ଝୁଲାଇବାକୁ ଗୋଟିଏ ଗଛରେ ଟ୍ୟାପ୍ କରନ୍ତୁ",
+		gift: "ଉପହାର",
+		giftHint: "ସେଠାରେ ରଖିବାକୁ ପିଣ୍ଡାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ",
+		housePickerHint: "ଖ୍ରୀଷ୍ଟମାସ ପାଇଁ ଏହାକୁ ସଜାନ୍ତୁ। ଆପଣଙ୍କ ପଡ଼ୋଶୀମାନେ ସେମାନଙ୍କ ଗଛ ଓ ଆଲୋକ ଆଗରୁ ଲଗାଇ ସାରିଛନ୍ତି, ଏବଂ ବରଫ ପଡ଼ୁଛି।",
+	},
 	tools: {
 		diyas: "ଦୀପ",
 		fireworks: "ବାଣ",

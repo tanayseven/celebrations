@@ -2,7 +2,7 @@
 // `node scripts/notify/notify.mjs --preview` to post one of each kind of message, and for
 // scripts/test/notify.test.mjs to check what's made of them
 
-const runUrl = "https://github.com/tanayseven/diwali/actions/runs/1"
+const runUrl = "https://github.com/tanayseven/celebrations/actions/runs/1"
 
 const run = (name, conclusion, extra = {}) => ({
   name,
@@ -14,7 +14,7 @@ const run = (name, conclusion, extra = {}) => ({
   head_commit: {message: "Merge pull request #66 from tanayseven/greeting-mode\n\nGreeting mode", author: {name: "Tanay PrabhuDesai"}},
   run_started_at: "2026-11-27T18:00:05Z",
   updated_at: "2026-11-27T18:24:40Z",
-  repository: {full_name: "tanayseven/diwali"},
+  repository: {full_name: "tanayseven/celebrations"},
   ...extra,
 })
 

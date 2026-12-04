@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diwali Celebration</title>
-<meta name="description" content="Celebrate Diwali night on a house's porch: light diyas, set off fireworks, hang fairy lights and kandils, and lay a rangoli. Free, in 22 languages, in your browser or on Android, Windows, macOS and Linux.">
+<title>Celebrations</title>
+<meta name="description" content="Celebrate Diwali or Christmas on a house's porch at night: light diyas, set off fireworks, hang kandils and lay a rangoli, or put up a tree with a star, baubles and presents in the snow. Free, in 22 languages, in your browser or on Android, Windows, macOS and Linux.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -172,8 +172,10 @@
     margin-bottom: 0.75rem;
   }
   .file {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.6rem;
+    align-items: center;
     padding: 0.55rem 0.8rem;
     border: 1px solid var(--rule);
     border-radius: 0.6rem;
@@ -185,6 +187,17 @@
   .file:hover, .file:focus-visible {
     border-color: var(--highlight);
     background: rgba(255, 215, 0, 0.08);
+  }
+  /* What sort of file it is, drawn beside its name and details */
+  .file .icon {
+    grid-row: span 2;
+    width: 1.6rem;
+    height: 1.6rem;
+    fill: none;
+    stroke: var(--highlight);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .file .kind {
     font-weight: 600;
@@ -250,8 +263,8 @@
 <body>
 <header>
   <img src="/favicon.svg" alt="">
-  <h1>Diwali Celebration</h1>
-  <p class="tagline">A house's porch on Diwali night, lit only by what you light on it. Light diyas, set off fireworks, hang fairy lights and kandils, and lay a rangoli.</p>
+  <h1>Celebrations</h1>
+  <p class="tagline">A house's porch at night, lit only by what you light on it. On Diwali, light diyas, set off fireworks, hang fairy lights and kandils, and lay a rangoli. At Christmas, put up a tree with a star, baubles and presents while the snow falls.</p>
   <div class="actions">
     <a class="button primary" href="/play">Play in your browser</a>
     <a class="button" id="download-button" href="#download">Download the app</a>
@@ -314,15 +327,26 @@
     <a class="button primary big" id="recommended-link" href="#download">Download</a>
     <p class="note" id="recommended-note"></p>
   </div>
+  <!-- The icons beside each download, by what sort of file it is -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-installer" viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="icon-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol>
+    <symbol id="icon-disk" viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5.5 13 8 5h8l2.5 8M7 16.5h.01M11 16.5h6"/></symbol>
+    <symbol id="icon-app" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="icon-package" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3ZM4 7.5 12 12l8-4.5M12 12v9M8 5.25l8 4.5"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z"/></symbol>
+    <symbol id="icon-gamepad" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.8 6.3l-.8 3a2.5 2.5 0 0 1-4.3 1L15 15.5H9l-1.7 1.8a2.5 2.5 0 0 1-4.3-1l-.8-3A5 5 0 0 1 7 7ZM7 10v3M5.5 11.5h3M15.5 11h.01M17.5 13h.01"/></symbol>
+  </svg>
   <div class="platforms">
     <section class="platform" id="windows" aria-labelledby="windows-heading">
       <h3 id="windows-heading">Windows</h3>
       <p>Windows 10 or later.</p>
       <div class="files">
-        <a class="file" data-asset="windows-x64-setup" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">Installer</span><span class="detail">x64 · .exe · <span data-size="windows-x64-setup"></span></span></a>
-        <a class="file" data-asset="windows-arm64-setup" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">Installer</span><span class="detail">Arm · .exe · <span data-size="windows-arm64-setup"></span></span></a>
-        <a class="file" data-asset="windows-x64-zip" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">Portable</span><span class="detail">x64 · .zip · <span data-size="windows-x64-zip"></span></span></a>
-        <a class="file" data-asset="windows-arm64-zip" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">Portable</span><span class="detail">Arm · .zip · <span data-size="windows-arm64-zip"></span></span></a>
+        <a class="file" data-asset="windows-x64-setup" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-installer"/></svg><span class="kind">Installer</span><span class="detail">x64 · .exe · <span data-size="windows-x64-setup"></span></span></a>
+        <a class="file" data-asset="windows-arm64-setup" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-installer"/></svg><span class="kind">Installer</span><span class="detail">Arm · .exe · <span data-size="windows-arm64-setup"></span></span></a>
+        <a class="file" data-asset="windows-x64-zip" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg><span class="kind">Portable</span><span class="detail">x64 · .zip · <span data-size="windows-x64-zip"></span></span></a>
+        <a class="file" data-asset="windows-arm64-zip" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg><span class="kind">Portable</span><span class="detail">Arm · .zip · <span data-size="windows-arm64-zip"></span></span></a>
       </div>
       <p class="hint">Most PCs are x64; Arm is for Windows on Arm, such as laptops with Snapdragon chips. The portable one runs from its folder, without installing.</p>
     </section>
@@ -330,19 +354,19 @@
       <h3 id="macos-heading">macOS</h3>
       <p>One app for Macs with Apple silicon and with Intel.</p>
       <div class="files">
-        <a class="file" data-asset="macos-dmg" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">Disk image</span><span class="detail">.dmg · <span data-size="macos-dmg"></span></span></a>
-        <a class="file" data-asset="macos-zip" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">App</span><span class="detail">.zip · <span data-size="macos-zip"></span></span></a>
+        <a class="file" data-asset="macos-dmg" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-disk"/></svg><span class="kind">Disk image</span><span class="detail">.dmg · <span data-size="macos-dmg"></span></span></a>
+        <a class="file" data-asset="macos-zip" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-app"/></svg><span class="kind">App</span><span class="detail">.zip · <span data-size="macos-zip"></span></span></a>
       </div>
-      <p class="hint">Open the disk image and drag Diwali Celebration into Applications.</p>
+      <p class="hint">Open the disk image and drag Celebrations into Applications.</p>
     </section>
     <section class="platform" id="linux" aria-labelledby="linux-heading">
       <h3 id="linux-heading">Linux</h3>
       <p>For 64-bit PCs (x86-64).</p>
       <div class="files">
-        <a class="file" data-asset="linux-deb" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">Debian, Ubuntu</span><span class="detail">.deb · <span data-size="linux-deb"></span></span></a>
-        <a class="file" data-asset="linux-rpm" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">Fedora, openSUSE</span><span class="detail">.rpm · <span data-size="linux-rpm"></span></span></a>
-        <a class="file" data-asset="linux-arch" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">Arch Linux</span><span class="detail">.pkg.tar.zst · <span data-size="linux-arch"></span></span></a>
-        <a class="file" data-asset="linux-tar" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">Any other</span><span class="detail">.tar.gz · <span data-size="linux-tar"></span></span></a>
+        <a class="file" data-asset="linux-deb" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-package"/></svg><span class="kind">Debian, Ubuntu</span><span class="detail">.deb · <span data-size="linux-deb"></span></span></a>
+        <a class="file" data-asset="linux-rpm" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-package"/></svg><span class="kind">Fedora, openSUSE</span><span class="detail">.rpm · <span data-size="linux-rpm"></span></span></a>
+        <a class="file" data-asset="linux-arch" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-package"/></svg><span class="kind">Arch Linux</span><span class="detail">.pkg.tar.zst · <span data-size="linux-arch"></span></span></a>
+        <a class="file" data-asset="linux-tar" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-archive"/></svg><span class="kind">Any other</span><span class="detail">.tar.gz · <span data-size="linux-tar"></span></span></a>
       </div>
       <p class="hint">Install the .deb with <code>sudo apt install ./</code> and its name, the .rpm with <code>sudo dnf install ./</code>, or the Arch package with <code>sudo pacman -U</code>.</p>
     </section>
@@ -350,7 +374,7 @@
       <h3 id="android-heading">Android</h3>
       <p>Android 7.0 or newer.</p>
       <div class="files">
-        <a class="file" data-asset="android-apk" href="https://github.com/tanayseven/diwali/releases/latest"><span class="kind">App</span><span class="detail">.apk · <span data-size="android-apk"></span></span></a>
+        <a class="file" data-asset="android-apk" href="https://github.com/tanayseven/celebrations/releases/latest"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg><span class="kind">App</span><span class="detail">.apk · <span data-size="android-apk"></span></span></a>
       </div>
       <p class="hint">Open it once it's downloaded to install it, letting your browser install apps if it asks.</p>
     </section>
@@ -358,18 +382,18 @@
       <h3 id="browser-heading">Browser</h3>
       <p>Nothing to install, on any computer, or a phone or tablet held sideways, iPhones and iPads too.</p>
       <div class="files">
-        <a class="file" href="/play"><span class="kind">Play now</span><span class="detail">Here, on this site</span></a>
-        <a class="file" href="https://tanayseven.itch.io/diwali-celebration"><span class="kind">itch.io</span><span class="detail">Also there, with every app</span></a>
+        <a class="file" href="/play"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg><span class="kind">Play now</span><span class="detail">Here, on this site</span></a>
+        <a class="file" href="https://tanayseven.itch.io/diwali-celebration"><svg class="icon" aria-hidden="true"><use href="#icon-gamepad"/></svg><span class="kind">itch.io</span><span class="detail">Also there, with every app</span></a>
       </div>
     </section>
   </div>
-  <p class="more">Older versions, and the source code, are on <a href="https://github.com/tanayseven/diwali/releases">GitHub</a>.</p>
+  <p class="more">Older versions, and the source code, are on <a href="https://github.com/tanayseven/celebrations/releases">GitHub</a>.</p>
 </main>
 
 <footer>
   <nav>
     <a href="/privacy">Privacy policy</a>
-    <a href="https://github.com/tanayseven/diwali">Source code</a>
+    <a href="https://github.com/tanayseven/celebrations">Source code</a>
     <a href="https://blog.tanay.tech">Tanay PrabhuDesai</a>
   </nav>
   <p>Happy Diwali! 🪔</p>

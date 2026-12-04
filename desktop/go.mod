@@ -1,4 +1,4 @@
-module github.com/tanayseven/diwali/desktop
+module github.com/tanayseven/celebrations/desktop
 
 go 1.27.3
 

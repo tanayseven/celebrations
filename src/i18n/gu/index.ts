@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Gujarati
 const gu = {
-	title: "દિવાળી ઉત્સવ",
+	title: "ઉત્સવ",
+	diwaliTitle: "દિવાળી ઉત્સવ",
 	loading: "લોડ થઈ રહ્યું છે…",
+	festivals: {
+		heading: "તમે શું ઉજવી રહ્યા છો?",
+		diwali: "દિવાળી",
+		diwaliAbout: "કોડિયાં પ્રગટાવો, ફટાકડા ફોડો અને રંગોળી પૂરો",
+		christmas: "નાતાલ",
+		christmasAbout: "વૃક્ષ મૂકો, દડા લટકાવો અને લાઇટ લગાવો",
+	},
+	christmas: {
+		decorations: "ક્રિસમસ ટ્રી",
+		tree: "ક્રિસમસ ટ્રી",
+		treeHint: "ત્યાં મૂકવા ઓસરી પર ટેપ કરો",
+		star: "તારો",
+		starHint: "ઉપર મૂકવા કોઈ વૃક્ષ પર ટેપ કરો",
+		bauble: "શણગારનો દડો",
+		baubleHint: "લટકાવવા કોઈ વૃક્ષ પર ટેપ કરો",
+		gift: "ભેટ",
+		giftHint: "ત્યાં મૂકવા ઓસરી પર ટેપ કરો",
+		housePickerHint: "તેને નાતાલ માટે શણગારો. તમારા પડોશીઓએ પોતાનાં વૃક્ષ અને લાઇટ પહેલેથી જ લગાવી દીધાં છે, અને બરફ પડી રહ્યો છે.",
+	},
 	tools: {
 		diyas: "કોડિયાં",
 		fireworks: "ફટાકડા",

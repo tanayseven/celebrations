@@ -300,7 +300,7 @@ const createBackground = (app: Application) => {
   // Things placed in the scene, like diyas, so they move with the camera
   const decorations = new Container()
   scene.addChild(decorations)
-  // Its pots again, over the rangoli drawn on the porch floor (src/rangoli.ts, at 1) and
+  // Its pots again, over the rangoli drawn on the porch floor (src/festivals/diwali/rangoli.ts, at 1) and
   // under everything put on the porch, which is drawn by how far forward it is
   housePots.forEach(({url, x, y}) => {
     const pot = new Sprite(Assets.get<Texture>(url))

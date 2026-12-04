@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Dogri, in Devanagari
 const doi = {
-	title: "दीवाली उत्सव",
+	title: "उत्सव",
+	diwaliTitle: "दीवाली उत्सव",
 	loading: "लोड होआ करदा ऐ…",
+	festivals: {
+		heading: "तुस केह् मनाऽ करदे ओ?",
+		diwali: "दीवाली",
+		diwaliAbout: "दीये बालो, पटाखे चलाओ ते रंगोली बनाओ",
+		christmas: "क्रिसमस",
+		christmasAbout: "बूह्टा लाओ, सजावटी गेंदां टंगो ते लाइटां लाओ",
+	},
+	christmas: {
+		decorations: "क्रिसमस ट्री",
+		tree: "क्रिसमस ट्री",
+		treeHint: "उत्थें रक्खने आस्तै बरांडे पर टैप करो",
+		star: "तारा",
+		starHint: "उप्पर लाने आस्तै कुसै बूह्टे पर टैप करो",
+		bauble: "सजावटी गेंद",
+		baubleHint: "टंगने आस्तै कुसै बूह्टे पर टैप करो",
+		gift: "तोह्फा",
+		giftHint: "उत्थें रक्खने आस्तै बरांडे पर टैप करो",
+		housePickerHint: "इसगी क्रिसमस आस्तै सजाओ। तुंदे गुआंढियें अपने बूह्टे ते लाइटां पैह्लें गै लाई लैतियां न, ते बर्फ पवा करदी ऐ।",
+	},
 	tools: {
 		diyas: "दीये",
 		fireworks: "पटाखे",

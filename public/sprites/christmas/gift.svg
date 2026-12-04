@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">
+  <!-- A wrapped present, tied with a gold ribbon; its bottom middle is where it stands -->
+  <rect x="10" y="40" width="80" height="58" rx="3" fill="#c62828"/>
+  <rect x="50" y="40" width="40" height="58" fill="#9e1d1d" opacity="0.5"/>
+  <rect x="5" y="30" width="90" height="16" rx="3" fill="#e53935"/>
+  <rect x="42" y="30" width="16" height="68" fill="#ffd23f"/>
+  <path d="M50 30C36 6 18 14 30 26C36 31 46 31 50 30ZM50 30C64 6 82 14 70 26C64 31 54 31 50 30Z" fill="#ffd23f" stroke="#d4a017" stroke-width="2"/>
+</svg>

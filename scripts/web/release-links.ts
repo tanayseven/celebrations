@@ -7,7 +7,7 @@ import type {Plugin} from "vite"
 // file named by RELEASE_JSON. Without it, as when building locally, or for a file the
 // release doesn't have, a link goes to the newest release's page on GitHub instead
 
-const repository = "https://github.com/tanayseven/diwali"
+const repository = "https://github.com/tanayseven/celebrations"
 const latest = `${repository}/releases/latest`
 
 // Each file the home page links to, by its data-asset name, and how its name ends

@@ -1,10 +1,10 @@
 import {Container, Graphics, PointData, Rectangle} from "pixi.js"
-import {isInside} from "./background"
-import type {Background} from "./background"
-import {LL} from "./locale"
-import {setOutline} from "./outline"
-import {overlap, screenBox} from "./overlap"
-import {addTooltip} from "./tooltip"
+import {isInside} from "../../core/background"
+import type {Background} from "../../core/background"
+import {LL} from "../../core/locale"
+import {setOutline} from "../../core/outline"
+import {overlap, screenBox} from "../../core/overlap"
+import {addTooltip} from "../../core/tooltip"
 
 // A waste bin on each porch, for burnt-out fireworks: a ribbed green metal bin with a
 // lid, standing near the front of the porch, this far in from its edge, in scene units,

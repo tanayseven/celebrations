@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Konkani (Goan), in Devanagari
 const kok = {
-	title: "दिवाळी उत्सव",
+	title: "उत्सव",
+	diwaliTitle: "दिवाळी उत्सव",
 	loading: "लोड जायत आसा…",
+	festivals: {
+		heading: "तुमी कितें मनयतात?",
+		diwali: "दिवाळी",
+		diwaliAbout: "पणत्यो पेटयात, फटाके उडयात आनी रांगोळी काडात",
+		christmas: "नाताळ",
+		christmasAbout: "झाड दवरात, गोळे लोंबकळायात आनी दिवे लायात",
+	},
+	christmas: {
+		decorations: "नाताळाचें झाड",
+		tree: "नाताळाचें झाड",
+		treeHint: "थंय दवरपाक सोप्यार टॅप करात",
+		star: "नखेत्र",
+		starHint: "वयर दवरपाक एका झाडार टॅप करात",
+		bauble: "सजावटीचो गोळो",
+		baubleHint: "लोंबकळावपाक एका झाडार टॅप करात",
+		gift: "भेट",
+		giftHint: "थंय दवरपाक सोप्यार टॅप करात",
+		housePickerHint: "नाताळाखातीर तें सजयात. तुमच्या शेजाऱ्यांनी आपलीं झाडां आनी दिवे आदींच लायल्यात, आनी बर्फ पडटा.",
+	},
 	tools: {
 		diyas: "पणट्यो",
 		fireworks: "फटाके",

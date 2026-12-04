@@ -1,23 +1,24 @@
 import {Application, Assets, Container, Graphics, Particle, ParticleContainer, Point, PointData, Rectangle, Sprite, Texture} from "pixi.js"
-import {report} from "./progress"
+import {report} from "../../core/progress"
 import type {Bins} from "./bins"
-import {quality} from "./app"
-import type {createAudioControl} from "./audioControl"
-import {createBackground, sceneHeight, scenery} from "./background"
-import {Item, createHud} from "./hud"
-import {Light, Lighting, radialTexture} from "./lighting"
-import {LL} from "./locale"
+import {quality} from "../../core/app"
+import type {createAudioControl} from "../../core/audioControl"
+import {createBackground, sceneHeight, scenery} from "../../core/background"
+import {Item, createHud} from "../../core/hud"
+import {Light, Lighting, radialTexture} from "../../core/lighting"
+import {mixColour, paint, toBgr} from "../../core/colour"
+import {LL} from "../../core/locale"
 import {createMatchHand, createMatchstick, draggedFrom, Lightable, matchFrameUrls} from "./matchstick"
-import {mostOverlappedBy, screenBox} from "./overlap"
-import {flashFade as fadeShare, flashPeak, reduceFlashing} from "./flashing"
-import {haptics, refusalShown} from "./feedback"
-import {happen} from "./happenings"
-import {createShownParticles} from "./shownParticles"
-import {addHint} from "./hints"
-import {setOutline} from "./outline"
-import {addTooltip, showTooltipOf, Tooltip} from "./tooltip"
-import {createTouchMarker} from "./touchMarker"
-import type {Wind} from "./wind"
+import {mostOverlappedBy, screenBox} from "../../core/overlap"
+import {flashFade as fadeShare, flashPeak, reduceFlashing} from "../../core/flashing"
+import {haptics, refusalShown} from "../../core/feedback"
+import {happen} from "../../core/happenings"
+import {createShownParticles} from "../../core/shownParticles"
+import {addHint} from "../../core/hints"
+import {setOutline} from "../../core/outline"
+import {addTooltip, showTooltipOf, Tooltip} from "../../core/tooltip"
+import {createTouchMarker} from "../../core/touchMarker"
+import type {Wind} from "../../core/wind"
 
 type Background = ReturnType<typeof createBackground>
 type AudioControl = ReturnType<typeof createAudioControl>
@@ -441,11 +442,6 @@ const lerp = (from: number, to: number, t: number) => from + (to - from) * t
 const random = (min: number, max: number) => lerp(min, max, Math.random())
 const clamp = (value: number) => Math.min(1, Math.max(0, value))
 
-const mixColour = (from: number, to: number, t: number) => {
-  const channel = (shift: number) => Math.round(lerp((from >> shift) & 0xff, (to >> shift) & 0xff, t)) << shift
-  return channel(16) | channel(8) | channel(0)
-}
-
 const sparkColour = (t: number) => {
   const next = sparkColours.findIndex(([at]) => at >= t)
   if (next <= 0) {
@@ -456,13 +452,6 @@ const sparkColour = (t: number) => {
   return mixColour(from, to, (t - fromAt) / (toAt - fromAt))
 }
 
-// A particle keeps its tint and alpha packed into one number, with the tint's red and
-// blue swapped. Setting its tint parses that as a colour each time, which is slow for
-// the thousands of sparks a frame, so they're packed here instead
-const toBgr = (rgb: number) => ((rgb & 0xff) << 16) | (rgb & 0xff00) | (rgb >> 16)
-const paint = (particle: Particle, bgr: number, alpha: number) => {
-  particle.color = bgr + ((clamp(alpha) * 255 | 0) << 24)
-}
 // The sparks' colours as they age, worked out once and swapped ready to paint
 const sparkTable = Array.from({length: 256}, (_, idx) => toBgr(sparkColour(idx / 255)))
 const sparkBgr = (t: number) => sparkTable[Math.round(clamp(t) * 255)]
@@ -2241,5 +2230,5 @@ const createFireworks = (
   }
 }
 
-export {blastSoundUrls, createFireworks, fireworksAssets, mixColour, paint, toBgr}
+export {blastSoundUrls, createFireworks, fireworksAssets}
 export type {Kind as FireworkKind}

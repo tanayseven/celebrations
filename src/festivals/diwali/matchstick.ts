@@ -1,8 +1,8 @@
 import {Application, Assets, Container, FederatedPointerEvent, Graphics, Point, PointData, Rectangle, Sprite, Texture} from "pixi.js"
-import {stereoPan, type createAudioControl} from "./audioControl"
-import {hideBadges} from "./hints"
-import {screenBox} from "./overlap"
-import type {createTouchMarker} from "./touchMarker"
+import {stereoPan, type createAudioControl} from "../../core/audioControl"
+import {hideBadges} from "../../core/hints"
+import {screenBox} from "../../core/overlap"
+import type {createTouchMarker} from "../../core/touchMarker"
 
 type AudioControl = ReturnType<typeof createAudioControl>
 

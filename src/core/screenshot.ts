@@ -7,7 +7,7 @@ import {wasLongPressed} from "./tooltip"
 
 const siteUrl = "https://diwali.tanay.tech"
 const highlight = "#ffd700"
-const fileName = "diwali-celebration.png"
+const fileName = "celebrations.png"
 // The address printed in the photo's bottom-right corner, sized to the photo
 const urlHeightShare = 0.045
 const urlMargin = 0.025

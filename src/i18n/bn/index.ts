@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Bengali, in Bengali script
 const bn = {
-	title: "দীপাবলি উৎসব",
+	title: "উৎসব",
+	diwaliTitle: "দীপাবলি উৎসব",
 	loading: "লোড হচ্ছে…",
+	festivals: {
+		heading: "আপনি কী উদযাপন করছেন?",
+		diwali: "দীপাবলি",
+		diwaliAbout: "প্রদীপ জ্বালান, বাজি পোড়ান আর রঙ্গোলি আঁকুন",
+		christmas: "বড়দিন",
+		christmasAbout: "গাছ সাজান, বল ঝোলান আর আলো লাগান",
+	},
+	christmas: {
+		decorations: "ক্রিসমাস ট্রি",
+		tree: "ক্রিসমাস ট্রি",
+		treeHint: "ওখানে রাখতে বারান্দায় ট্যাপ করুন",
+		star: "তারা",
+		starHint: "ওপরে বসাতে একটা গাছে ট্যাপ করুন",
+		bauble: "সাজানোর বল",
+		baubleHint: "ঝোলাতে একটা গাছে ট্যাপ করুন",
+		gift: "উপহার",
+		giftHint: "ওখানে রাখতে বারান্দায় ট্যাপ করুন",
+		housePickerHint: "বড়দিনের জন্য এটি সাজান। আপনার প্রতিবেশীরা তাঁদের গাছ আর আলো আগেই লাগিয়ে ফেলেছেন, আর বরফ পড়ছে।",
+	},
 	tools: {
 		diyas: "প্রদীপ",
 		fireworks: "বাজি",

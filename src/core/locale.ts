@@ -1,7 +1,7 @@
 import {navigatorDetector} from "typesafe-i18n/detectors"
-import type {Locales, TranslationFunctions} from "./i18n/i18n-types"
-import {detectLocale, i18nObject, isLocale} from "./i18n/i18n-util"
-import {loadLocaleAsync} from "./i18n/i18n-util.async"
+import type {Locales, TranslationFunctions} from "../i18n/i18n-types"
+import {detectLocale, i18nObject, isLocale} from "../i18n/i18n-util"
+import {loadLocaleAsync} from "../i18n/i18n-util.async"
 
 // The app's text in the visitor's language. It's set once by loadLocale, before
 // anything shows text, so everywhere else can read it straight from here

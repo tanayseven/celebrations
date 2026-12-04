@@ -3,8 +3,33 @@ import type {BaseTranslation} from "../i18n-types"
 // English, the base locale. Every other locale translates these same keys; run
 // `npm run i18n` after changing them to regenerate the types
 const en = {
-	title: "Diwali Celebration",
+	// The app's name, for every festival it celebrates
+	title: "Celebrations",
+	// Diwali's own name for it, as a greeting sent from it is titled
+	diwaliTitle: "Diwali Celebration",
 	loading: "Loading…",
+	// The menu at the start, after the splashes, of which festival to celebrate
+	festivals: {
+		heading: "What are you celebrating?",
+		diwali: "Diwali",
+		diwaliAbout: "Light diyas, set off fireworks and draw rangoli",
+		christmas: "Christmas",
+		christmasAbout: "Put up a tree, hang baubles and string up lights",
+	},
+	// Christmas: its tool of decorations for the tree, each with a line on how it's used, and
+	// the line under the house picker
+	christmas: {
+		decorations: "Christmas Tree",
+		tree: "Christmas tree",
+		treeHint: "Tap the porch to put it there",
+		star: "Star",
+		starHint: "Tap a tree to put it on top",
+		bauble: "Bauble",
+		baubleHint: "Tap a tree to hang it there",
+		gift: "Present",
+		giftHint: "Tap the porch to put it there",
+		housePickerHint: "Decorate it for Christmas. Your neighbours have put up their trees and lights already, and it's snowing.",
+	},
 	// The side rail's tools, each with its own bar of things to use
 	tools: {
 		diyas: "Diyas",

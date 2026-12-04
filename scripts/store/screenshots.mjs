@@ -49,7 +49,7 @@ const drag = async (from, to, {hold = 0, steps = 12} = {}) => {
   await page.waitForTimeout(150)
 }
 // Picks a tool from the rail, and waits for its bar to finish sliding in, as its slots
-// can't be pressed until then: src/hud.ts waits 120 ms, then slides it in over 240 ms
+// can't be pressed until then: src/core/hud.ts waits 120 ms, then slides it in over 240 ms
 const barShown = 600
 const pickTool = async y => {
   await page.mouse.click(52, y)
@@ -75,7 +75,10 @@ const pastSplashes = async () => {
     await page.waitForTimeout(900)
     await page.mouse.click(screen.width / 2, screen.height / 2)
   }
-  // Then free play, from the menu
+  // Then Diwali, and free play, from its menu
+  await page.getByRole("button", {name: "Diwali"}).waitFor()
+  await page.waitForTimeout(600)
+  await page.getByRole("button", {name: "Diwali"}).click()
   await page.getByRole("button", {name: "Free play"}).waitFor()
   await page.waitForTimeout(600)
   await page.getByRole("button", {name: "Free play"}).click()

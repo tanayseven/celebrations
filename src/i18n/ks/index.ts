@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Kashmiri, in the Perso-Arabic Kashmiri alphabet
 const ks = {
-	title: "دیوالی ہُند جشن",
+	title: "جشن",
+	diwaliTitle: "دیوالی ہُند جشن",
 	loading: "لوڈ سپدان…",
+	festivals: {
+		heading: "توٚہی کیاہ چھِو مناوان؟",
+		diwali: "دیوالی",
+		diwaliAbout: "ژونٛگ زالِو، پٹاخہٕ چلٲوِو تہٕ رنٛگولی بناوِو",
+		christmas: "کرسمس",
+		christmasAbout: "کُل تھٲوِو، گیندٕ ہٲرِو تہٕ لائٹ لٲگِو",
+	},
+	christmas: {
+		decorations: "کرسمس کُل",
+		tree: "کرسمس کُل",
+		treeHint: "تَتھ تھاونہٕ خٲطرٕ برانڈس پیٹھ ٹیپ کٔرِو",
+		star: "تارٕکھ",
+		starHint: "پٮ۪ٹھ تھاونہٕ خٲطرٕ کُنہِ کُلس پیٹھ ٹیپ کٔرِو",
+		bauble: "سجاوٹی گیند",
+		baubleHint: "ہٲرنہٕ خٲطرٕ کُنہِ کُلس پیٹھ ٹیپ کٔرِو",
+		gift: "تحفہٕ",
+		giftHint: "تَتھ تھاونہٕ خٲطرٕ برانڈس پیٹھ ٹیپ کٔرِو",
+		housePickerHint: "یہِ سجٲوِو کرسمس خٲطرٕ۔ توٚہی ہٕندۍ ہمسایہٕ چھِ پنٕنۍ کُل تہٕ لائٹ گۄڈٕے لٲگِتھ، تہٕ شیٖن چھُ پیوان۔",
+	},
 	tools: {
 		diyas: "ژونٛگ",
 		fireworks: "پٹاخہٕ",

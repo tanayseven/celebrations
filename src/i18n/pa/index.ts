@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Punjabi, in Gurmukhi
 const pa = {
-	title: "ਦੀਵਾਲੀ ਦਾ ਜਸ਼ਨ",
+	title: "ਜਸ਼ਨ",
+	diwaliTitle: "ਦੀਵਾਲੀ ਦਾ ਜਸ਼ਨ",
 	loading: "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
+	festivals: {
+		heading: "ਤੁਸੀਂ ਕੀ ਮਨਾ ਰਹੇ ਹੋ?",
+		diwali: "ਦੀਵਾਲੀ",
+		diwaliAbout: "ਦੀਵੇ ਜਗਾਓ, ਪਟਾਕੇ ਚਲਾਓ ਅਤੇ ਰੰਗੋਲੀ ਬਣਾਓ",
+		christmas: "ਕ੍ਰਿਸਮਸ",
+		christmasAbout: "ਰੁੱਖ ਲਗਾਓ, ਸਜਾਵਟੀ ਗੇਂਦਾਂ ਟੰਗੋ ਅਤੇ ਲਾਈਟਾਂ ਲਗਾਓ",
+	},
+	christmas: {
+		decorations: "ਕ੍ਰਿਸਮਸ ਟ੍ਰੀ",
+		tree: "ਕ੍ਰਿਸਮਸ ਟ੍ਰੀ",
+		treeHint: "ਉੱਥੇ ਰੱਖਣ ਲਈ ਬਰਾਂਡੇ 'ਤੇ ਟੈਪ ਕਰੋ",
+		star: "ਤਾਰਾ",
+		starHint: "ਉੱਪਰ ਲਗਾਉਣ ਲਈ ਕਿਸੇ ਰੁੱਖ 'ਤੇ ਟੈਪ ਕਰੋ",
+		bauble: "ਸਜਾਵਟੀ ਗੇਂਦ",
+		baubleHint: "ਟੰਗਣ ਲਈ ਕਿਸੇ ਰੁੱਖ 'ਤੇ ਟੈਪ ਕਰੋ",
+		gift: "ਤੋਹਫ਼ਾ",
+		giftHint: "ਉੱਥੇ ਰੱਖਣ ਲਈ ਬਰਾਂਡੇ 'ਤੇ ਟੈਪ ਕਰੋ",
+		housePickerHint: "ਇਸ ਨੂੰ ਕ੍ਰਿਸਮਸ ਲਈ ਸਜਾਓ। ਤੁਹਾਡੇ ਗੁਆਂਢੀ ਆਪਣੇ ਰੁੱਖ ਅਤੇ ਲਾਈਟਾਂ ਪਹਿਲਾਂ ਹੀ ਲਗਾ ਚੁੱਕੇ ਹਨ, ਅਤੇ ਬਰਫ਼ ਪੈ ਰਹੀ ਹੈ।",
+	},
 	tools: {
 		diyas: "ਦੀਵੇ",
 		fireworks: "ਪਟਾਕੇ",

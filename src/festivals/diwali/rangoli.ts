@@ -1,13 +1,13 @@
 import {Application, Container, FederatedPointerEvent, Graphics, Point, PointData, RenderTexture, Sprite, Text, Texture} from "pixi.js"
-import {fontFamily, quality} from "./app"
-import {Background} from "./background"
-import {createHud, slotSize} from "./hud"
-import type {Lighting} from "./lighting"
-import {LL} from "./locale"
-import {setOutline} from "./outline"
-import {report} from "./progress"
+import {fontFamily, quality} from "../../core/app"
+import {Background} from "../../core/background"
+import {createHud, slotSize} from "../../core/hud"
+import type {Lighting} from "../../core/lighting"
+import {LL} from "../../core/locale"
+import {setOutline} from "../../core/outline"
+import {report} from "../../core/progress"
 import {createDesignPicker, Design, designLines, randomDesign} from "./rangoliDesigns"
-import {addTooltip, hideTooltipFor, showTooltipOf, wasLongPressed} from "./tooltip"
+import {addTooltip, hideTooltipFor, showTooltipOf, wasLongPressed} from "../../core/tooltip"
 
 // How long Clear waits for a second tap, once it's asked, in ms
 const clearAskedFor = 3000
@@ -96,7 +96,7 @@ const createRangoli = (app: Application, background: Background, lighting: Light
       floor.sprite.scale.set(1 / resolution)
       floor.sprite.eventMode = "none"
       // On the floor, under every diya and firework placed on it, and the pots standing on
-      // the porch (src/background.ts, at 1.5)
+      // the porch (src/core/background.ts, at 1.5)
       floor.sprite.zIndex = 1
       floor.mask = new Graphics().poly(porch.flatMap(p => [p.x, p.y])).fill(0xffffff)
       floor.sprite.mask = floor.mask

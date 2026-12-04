@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Manipuri (Meiteilon), in Meetei Mayek
 const mni = {
-	title: "ꯗꯤꯋꯥꯂꯤ ꯀꯨꯝꯍꯩ",
+	title: "ꯀꯨꯝꯍꯩꯁꯤꯡ",
+	diwaliTitle: "ꯗꯤꯋꯥꯂꯤ ꯀꯨꯝꯍꯩ",
 	loading: "ꯂꯣꯗ ꯇꯧꯔꯤ…",
+	festivals: {
+		heading: "ꯅꯍꯥꯛ ꯀꯔꯤ ꯀꯨꯝꯍꯩ ꯄꯥꯡꯊꯣꯛꯂꯤꯕꯒꯦ?",
+		diwali: "ꯗꯤꯋꯥꯂꯤ",
+		diwaliAbout: "ꯊꯥꯎꯃꯩ ꯊꯥꯕꯤꯌꯨ, ꯄꯇꯥꯈꯥ ꯀꯥꯏꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯔꯪꯒꯣꯂꯤ ꯌꯦꯛꯕꯤꯌꯨ",
+		christmas: "ꯀ꯭ꯔꯤꯁꯃꯁ",
+		christmasAbout: "ꯎꯄꯥꯜ ꯊꯝꯕꯤꯌꯨ, ꯕꯣꯜ ꯂꯣꯟꯊꯣꯛꯄꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯃꯩꯔꯥ ꯊꯥꯕꯤꯌꯨ",
+	},
+	christmas: {
+		decorations: "ꯀ꯭ꯔꯤꯁꯃꯁ ꯎꯄꯥꯜ",
+		tree: "ꯀ꯭ꯔꯤꯁꯃꯁ ꯎꯄꯥꯜ",
+		treeHint: "ꯃꯐꯝ ꯑꯗꯨꯗꯥ ꯊꯝꯅꯕꯥ ꯃꯪꯒꯣꯜꯗꯥ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ",
+		star: "ꯊꯋꯥꯟꯃꯤꯆꯥꯛ",
+		starHint: "ꯃꯊꯛꯇꯥ ꯊꯝꯅꯕꯥ ꯎꯄꯥꯜ ꯑꯃꯗꯥ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ",
+		bauble: "ꯁꯦꯃꯖꯤꯟꯕꯒꯤ ꯕꯣꯜ",
+		baubleHint: "ꯂꯣꯟꯊꯣꯛꯅꯕꯥ ꯎꯄꯥꯜ ꯑꯃꯗꯥ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ",
+		gift: "ꯈꯨꯗꯣꯜ",
+		giftHint: "ꯃꯐꯝ ꯑꯗꯨꯗꯥ ꯊꯝꯅꯕꯥ ꯃꯪꯒꯣꯜꯗꯥ ꯇꯦꯞ ꯇꯧꯕꯤꯌꯨ",
+		housePickerHint: "ꯀ꯭ꯔꯤꯁꯃꯁꯀꯤꯗꯃꯛ ꯃꯗꯨ ꯁꯦꯃꯖꯤꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯀꯤ ꯌꯨꯝꯂꯣꯟꯅꯕꯁꯤꯡꯅꯥ ꯃꯈꯣꯌꯒꯤ ꯎꯄꯥꯜ ꯑꯃꯁꯨꯡ ꯃꯩꯔꯥ ꯍꯥꯟꯅꯅꯥ ꯊꯥꯔꯦ, ꯑꯃꯁꯨꯡ ꯁ꯭ꯅꯣ ꯇꯥꯔꯤ꯫",
+	},
 	tools: {
 		diyas: "ꯊꯥꯎꯃꯩꯁꯤꯡ",
 		fireworks: "ꯄꯇꯥꯀꯥꯁꯤꯡ",

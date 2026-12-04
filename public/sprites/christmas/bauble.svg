@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 72" width="240" height="288">
+  <!-- A bauble, white so it can be tinted any colour, with a cap and loop on top; its
+       loop is where it hangs from -->
+  <defs>
+    <radialGradient id="shine" cx="0.38" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#d8d8d8"/>
+      <stop offset="1" stop-color="#8a8a8a"/>
+    </radialGradient>
+  </defs>
+  <path d="M30 2a4 4 0 1 1 0 8a4 4 0 1 1 0-8z" fill="none" stroke="#c9a227" stroke-width="2"/>
+  <rect x="24" y="9" width="12" height="7" rx="1.5" fill="#d4a017"/>
+  <circle cx="30" cy="42" r="27" fill="url(#shine)"/>
+  <ellipse cx="21" cy="32" rx="6" ry="4" fill="#ffffff" opacity="0.8" transform="rotate(-35 21 32)"/>
+</svg>

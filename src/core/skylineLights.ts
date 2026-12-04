@@ -2,7 +2,7 @@ import {Application, Container, Particle, ParticleContainer, Rectangle} from "pi
 import {quality} from "./app"
 import {Background, scenery} from "./background"
 import {lightColours} from "./fairyLights"
-import {paint, toBgr} from "./fireworks"
+import {paint, toBgr} from "./colour"
 import {Lighting, radialTexture} from "./lighting"
 
 // Strings of fairy lights on every one of the city's buildings, too far off to make out

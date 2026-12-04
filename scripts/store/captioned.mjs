@@ -72,12 +72,12 @@ if (exportDir) {
   captions.forEach((_, idx) => copyFileSync(`${out}/${idx + 1}.png`, `${exportDir}/${idx + 1}.png`))
   writeFileSync(`${exportDir}/UPLOADING.md`, `# Uploading these screenshots to Google Play
 
-These are Diwali Celebration's phone screenshots for its Google Play listing, each
+These are Celebrations' phone screenshots for its Google Play listing, each
 1920 by 1080, made by \`scripts/store/captioned.mjs\` in the game's repository. F-Droid
 gets the same ones from \`fastlane/\` with each release, so they only need uploading to
 Google Play, by hand:
 
-1. Open [Google Play Console](https://play.google.com/console) and pick **Diwali Celebration**.
+1. Open [Google Play Console](https://play.google.com/console) and pick **Celebrations** (or **Diwali Celebration**, if it hasn't been renamed there).
 2. In the menu on the left, go to **Grow users** > **Store presence** > **Main store listing**.
    (On older layouts it's **Grow** > **Store presence** > **Main store listing**.)
 3. Scroll down to **Graphics** > **Phone screenshots**.

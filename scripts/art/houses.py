@@ -1,7 +1,7 @@
 """Draws the street's other houses, by night, in the main house's palette, in scene
 units, each with its bottom edge where it stands on the ground. Writes each SVG, and
 prints what the game needs to know of each, as JSON: its size, porch floor, door,
-eaves and pots, which src/street.ts holds. Change both together.
+eaves and pots, which src/core/street.ts holds. Change both together.
 
 Usage: python3 scripts/art/houses.py public/sprites/houses
 """

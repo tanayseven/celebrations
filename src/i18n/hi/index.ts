@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Hindi, in Devanagari
 const hi = {
-	title: "दिवाली उत्सव",
+	title: "उत्सव",
+	diwaliTitle: "दिवाली उत्सव",
 	loading: "लोड हो रहा है…",
+	festivals: {
+		heading: "आप क्या मना रहे हैं?",
+		diwali: "दिवाली",
+		diwaliAbout: "दीये जलाएँ, पटाखे चलाएँ और रंगोली बनाएँ",
+		christmas: "क्रिसमस",
+		christmasAbout: "पेड़ लगाएँ, सजावटी गेंदें टाँगें और लाइटें लगाएँ",
+	},
+	christmas: {
+		decorations: "क्रिसमस ट्री",
+		tree: "क्रिसमस ट्री",
+		treeHint: "इसे वहाँ रखने के लिए बरामदे पर टैप करें",
+		star: "तारा",
+		starHint: "इसे ऊपर लगाने के लिए किसी पेड़ पर टैप करें",
+		bauble: "सजावटी गेंद",
+		baubleHint: "इसे टाँगने के लिए किसी पेड़ पर टैप करें",
+		gift: "तोहफ़ा",
+		giftHint: "इसे वहाँ रखने के लिए बरामदे पर टैप करें",
+		housePickerHint: "इसे क्रिसमस के लिए सजाएँ। आपके पड़ोसी अपने पेड़ और लाइटें पहले ही लगा चुके हैं, और बर्फ़ गिर रही है।",
+	},
 	tools: {
 		diyas: "दीये",
 		fireworks: "पटाखे",

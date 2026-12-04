@@ -1,12 +1,13 @@
-import {skyFlash} from "./flashing"
+import {skyFlash} from "../../core/flashing"
 import {Application, Particle, ParticleContainer, PointData, Rectangle, Sprite} from "pixi.js"
-import {quality} from "./app"
-import type {createAudioControl} from "./audioControl"
-import {Background, scenery, skylineUrls} from "./background"
-import {blastSoundUrls, mixColour, paint, toBgr} from "./fireworks"
-import {Lighting, radialTexture} from "./lighting"
-import {buildingsIn} from "./skylineLights"
-import {createShownParticles} from "./shownParticles"
+import {quality} from "../../core/app"
+import type {createAudioControl} from "../../core/audioControl"
+import {Background, scenery, skylineUrls} from "../../core/background"
+import {mixColour, paint, toBgr} from "../../core/colour"
+import {blastSoundUrls} from "./fireworks"
+import {Lighting, radialTexture} from "../../core/lighting"
+import {buildingsIn} from "../../core/skylineLights"
+import {createShownParticles} from "../../core/shownParticles"
 
 // Shells go up from between the city's buildings now and then, and burst a little
 // above them. Everything here is in the near skyline drawing's units, as they're drawn

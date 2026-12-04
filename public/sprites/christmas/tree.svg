@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="800" height="1200">
+  <!-- A Christmas tree in a pot, standing on the porch. The star, baubles and lights are
+       put on it in the game; its bottom middle is where it stands -->
+  <defs>
+    <linearGradient id="needles" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a8a4a"/>
+      <stop offset="0.55" stop-color="#1f7a3c"/>
+      <stop offset="1" stop-color="#155e2c"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c0392b"/>
+      <stop offset="1" stop-color="#8e2318"/>
+    </linearGradient>
+  </defs>
+  <rect x="90" y="246" width="20" height="24" fill="#6b3f1d"/>
+  <path d="M68 262h64l-8 38H76z" fill="url(#pot)"/>
+  <rect x="64" y="258" width="72" height="9" rx="3" fill="#d4a017"/>
+  <!-- Four tiers of branches, each wider, their ends drooping -->
+  <path d="M100 8L140 74Q128 70 118 76L100 60L82 76Q72 70 60 74Z" fill="url(#needles)"/>
+  <path d="M100 44L156 132Q140 126 128 134L100 108L72 134Q60 126 44 132Z" fill="url(#needles)"/>
+  <path d="M100 92L172 196Q154 188 140 198L100 166L60 198Q46 188 28 196Z" fill="url(#needles)"/>
+  <path d="M100 146L190 256Q168 248 152 258L100 228L48 258Q32 248 10 256Z" fill="url(#needles)"/>
+  <!-- Darker shade down the right, as lit from the left -->
+  <path d="M100 8L140 74Q128 70 118 76L100 60zM100 44L156 132Q140 126 128 134L100 108zM100 92L172 196Q154 188 140 198L100 166zM100 146L190 256Q168 248 152 258L100 228z" fill="#0f4a22" opacity="0.35"/>
+  <!-- A gold garland swagged round it -->
+  <path d="M70 70Q100 86 132 66M56 126Q100 146 146 120M42 188Q100 212 160 182M26 246Q100 272 176 242" stroke="#ffd23f" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.9"/>
+</svg>

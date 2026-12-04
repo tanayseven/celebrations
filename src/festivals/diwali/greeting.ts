@@ -1,9 +1,9 @@
-import {fontFamily} from "./app"
-import type {AudioControl} from "./audioControl"
-import {reduceFlashing} from "./flashing"
-import {LL} from "./locale"
-import {siteUrl} from "./screenshot"
-import {shareFile} from "./share"
+import {fontFamily} from "../../core/app"
+import type {AudioControl} from "../../core/audioControl"
+import {reduceFlashing} from "../../core/flashing"
+import {LL} from "../../core/locale"
+import {siteUrl} from "../../core/screenshot"
+import {shareFile} from "../../core/share"
 
 // How long a greeting is: it can't be stopped before the least, and stops itself at the
 // most
@@ -504,7 +504,7 @@ const showGreeting = (audio: AudioControl) => new Promise<void>(resolve => {
       await shareFile({
         blob: recorded,
         fileName: `${fileName}.${extension}`,
-        title: LL.title(),
+        title: LL.diwaliTitle(),
         text: LL.greeting.shareText({to, from, url: siteUrl}),
         kind: "video",
       })

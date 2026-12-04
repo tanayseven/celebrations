@@ -47,14 +47,19 @@ let browser
 let page
 let touchscreen
 
-// Free play, from the menu after the splashes, once it's faded in, as taps before then
-// are taken to be meant for the splash before
-const freePlay = async on => {
-  const menu = on.getByRole("dialog", {name: "How will you celebrate?"})
+// A button on a menu, once it's faded in, as taps before then are taken to be meant for
+// the screen before
+const pickFrom = async (on, heading, choice) => {
+  const menu = on.getByRole("dialog", {name: heading})
   await menu.waitFor({timeout: 10000})
-  await on.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='How will you celebrate?']")).opacity === "1")
-  await menu.getByRole("button", {name: "Free play"}).tap()
+  await on.waitForFunction(name => getComputedStyle(document.querySelector(`[aria-label='${name}']`)).opacity === "1", heading)
+  await menu.getByRole("button", {name: choice}).tap()
   await menu.waitFor({state: "hidden", timeout: 20000})
+}
+// Diwali, from the festivals after the splashes, then free play, from its menu
+const freePlay = async on => {
+  await pickFrom(on, "What are you celebrating?", "Diwali")
+  await pickFrom(on, "How will you celebrate?", "Free play")
 }
 
 before(async () => {
@@ -534,12 +539,16 @@ test("the first visit picks a house, then the guided first run waits for each st
       await first.waitForTimeout(900)
       await first.touchscreen.tap(screen.width / 2, screen.height / 2)
     }
-    // Then free play or a greeting
-    const menu = first.getByRole("dialog", {name: "How will you celebrate?"})
-    await menu.waitFor({timeout: 10000})
-    const choices = await menu.getByRole("button").evaluateAll(buttons => buttons.map(button => button.getAttribute("aria-label")))
-    assert.deepEqual(choices, ["Free play", "Greeting"])
-    await freePlay(first)
+    // Then which festival, and for Diwali, free play or a greeting
+    const choicesOf = async heading => {
+      const menu = first.getByRole("dialog", {name: heading})
+      await menu.waitFor({timeout: 10000})
+      return menu.getByRole("button").evaluateAll(buttons => buttons.map(button => button.getAttribute("aria-label")))
+    }
+    assert.deepEqual(await choicesOf("What are you celebrating?"), ["Diwali", "Christmas"])
+    await pickFrom(first, "What are you celebrating?", "Diwali")
+    assert.deepEqual(await choicesOf("How will you celebrate?"), ["Free play", "Greeting"])
+    await pickFrom(first, "How will you celebrate?", "Free play")
     // Every house on the street to pick from, and the first picked, and remembered
     const picker = first.getByRole("dialog", {name: "Pick your house"})
     await picker.waitFor({timeout: 10000})

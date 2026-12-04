@@ -37,7 +37,7 @@ const forgetHouse = () => {
 // Shown at the start, the first time: every house on the street, drawn and named, in the
 // order they stand in, to pick the player's own, which they decorate. The neighbours have
 // decorated theirs already. Resolves with the one picked, and remembers it
-const showHousePicker = () => new Promise<HouseName>(resolve => {
+const showHousePicker = (hintText: string) => new Promise<HouseName>(resolve => {
   const overlay = document.createElement("div")
   overlay.setAttribute("role", "dialog")
   overlay.setAttribute("aria-modal", "true")
@@ -64,7 +64,7 @@ const showHousePicker = () => new Promise<HouseName>(resolve => {
   heading.textContent = LL.housePicker.heading()
   Object.assign(heading.style, {margin: "0", fontSize: "min(48px, 9vh)", fontWeight: "normal", lineHeight: "1.1", color: highlight})
   const hint = document.createElement("p")
-  hint.textContent = LL.housePicker.hint()
+  hint.textContent = hintText
   Object.assign(hint.style, {margin: "0", fontSize: "min(20px, 4.5vh)", lineHeight: "1.3", maxWidth: "640px", opacity: "0.9"})
   const grid = document.createElement("div")
   Object.assign(grid.style, {

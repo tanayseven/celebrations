@@ -1,5 +1,5 @@
 {
-	"name": "diwali",
+	"name": "celebrations",
 	"type": "module",
 	"scripts": {
 		"build": "vite build",

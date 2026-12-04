@@ -2,8 +2,28 @@ import type {Translation} from "../i18n-types"
 
 // Hinglish: Hindi written in the Latin alphabet, with English words where people use them
 const hiLatn = {
-	title: "Diwali Celebration",
+	title: "Celebrations",
+	diwaliTitle: "Diwali Celebration",
 	loading: "Load ho raha hai…",
+	festivals: {
+		heading: "Kya celebrate kar rahe ho?",
+		diwali: "Diwali",
+		diwaliAbout: "Diye jalao, patakhe chalao aur rangoli banao",
+		christmas: "Christmas",
+		christmasAbout: "Tree lagao, baubles taango aur lights lagao",
+	},
+	christmas: {
+		decorations: "Christmas Tree",
+		tree: "Christmas tree",
+		treeHint: "Wahan rakhne ke liye porch pe tap karo",
+		star: "Star",
+		starHint: "Upar lagane ke liye kisi tree pe tap karo",
+		bauble: "Bauble",
+		baubleHint: "Taangne ke liye kisi tree pe tap karo",
+		gift: "Gift",
+		giftHint: "Wahan rakhne ke liye porch pe tap karo",
+		housePickerHint: "Ise Christmas ke liye sajao. Tumhare padosi apne tree aur lights pehle hi laga chuke hain, aur barf gir rahi hai.",
+	},
 	tools: {
 		diyas: "Diye",
 		fireworks: "Patakhe",

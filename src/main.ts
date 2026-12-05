@@ -66,8 +66,9 @@ const main = async () => {
   await showSoundSplash()
   // Fading away as the festival picker comes in, without holding it up
   void footer.remove()
-  // Which festival to celebrate: the site's own, or else picked every time
-  const picked = siteFestival(window.location.hostname) ?? await showChoiceMenu<FestivalName>(LL.festivals.heading(), [
+  // Which festival to celebrate: the site's own, or the one the link asked for, or else
+  // picked every time
+  const picked = siteFestival(window.location.hostname, window.location.search) ?? await showChoiceMenu<FestivalName>(LL.festivals.heading(), [
     {key: "diwali", icon: festivalIcons.diwali, name: LL.festivals.diwali(), about: LL.festivals.diwaliAbout()},
     {key: "christmas", icon: festivalIcons.christmas, name: LL.festivals.christmas(), about: LL.festivals.christmasAbout()},
   ])

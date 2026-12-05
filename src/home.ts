@@ -53,6 +53,9 @@ const names: Record<System, string> = {
   ios: "iPhone or iPad",
 }
 
+// The app's page on Google Play, which Android's suggested to install it from
+const googlePlay = "https://play.google.com/store/apps/details?id=tech.tanay.diwali"
+
 // A file's link and size, as the page was built with them
 const file = (asset: string) => ({
   href: document.querySelector<HTMLAnchorElement>(`[data-asset="${asset}"]`)?.href,
@@ -73,10 +76,8 @@ const suggestion = async (system: System) => {
     }
     case "linux":
       return {label: "Download for Linux", href: "#linux", note: "Pick the package for your distribution below."}
-    case "android": {
-      const apk = file("android-apk")
-      return {label: "Download for Android", href: apk.href, note: `The APK, for Android 7.0 or newer${apk.size ? `, ${apk.size}` : ""}.`}
-    }
+    case "android":
+      return {label: "Install from Google Play", href: googlePlay, note: "For Android 7.0 or newer. Or download the APK below."}
     case "ios":
       return {label: "Play in your browser", href: "/play", note: "There's no app for iPhones and iPads, but the game plays in Safari, held sideways."}
   }

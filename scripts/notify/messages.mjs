@@ -26,9 +26,9 @@
 
 export const settings = {
   // The name and picture the messages are posted under
-  username: "Diwali CI",
-  // The app's icon, as F-Droid shows it
-  avatarUrl: "https://raw.githubusercontent.com/tanayseven/celebrations/main/fastlane/metadata/android/en-US/images/icon.png",
+  username: "Celebrations CI",
+  // celebrations.tanay.tech's sky shot, its burst still, made by `mise run generate:icons`
+  avatarUrl: "https://raw.githubusercontent.com/tanayseven/celebrations/main/scripts/notify/avatar.png",
   // Whether to post when everything worked, or only when something didn't
   postSuccess: true,
   // Whether to post when the nightly found nothing new, so made no release

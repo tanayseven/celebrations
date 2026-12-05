@@ -1,6 +1,7 @@
 // Renders the Android app's icon and splash sources in assets/ from the site's diya
 // (public/favicon.svg), in Chromium so its gradients and glow come out as in a browser,
-// and the store icon and feature graphic F-Droid shows, in fastlane/.
+// and the store icon and feature graphic F-Droid shows, in fastlane/. And the picture the
+// CI's Discord messages are posted under, from celebrations.tanay.tech's sky shot.
 // Then `npx capacitor-assets generate --android` makes every size of them, which also
 // reformats android/app/src/main/AndroidManifest.xml; put that back with git afterwards
 import {readFileSync} from "node:fs"
@@ -51,4 +52,17 @@ await render(`${root}assets/splash-dark.png`, 2732, 0.36, background)
 // the app's page
 await render(`${store}/icon.png`, 512, 1.05, background)
 await render(`${store}/featureGraphic.png`, 500, 0.7, background, {width: 1024, name: "Celebrations"})
+
+// The picture the CI's Discord messages are posted under (scripts/notify/messages.mjs):
+// celebrations.tanay.tech's sky shot (public/sprites/skyshot-animated.svg), its burst
+// still, as it is for anyone who'd rather nothing moved, on the website's night. Discord
+// shows it in a circle, which the sky shot's burst and tube both sit inside
+const avatarSize = 256
+const avatar = await browser.newPage({viewport: {width: avatarSize, height: avatarSize}})
+await avatar.emulateMedia({reducedMotion: "reduce"})
+const skyShot = readFileSync(`${root}public/sprites/skyshot-animated.svg`, "utf8")
+  .replace(/width="200" height="200"/, `width="${Math.round(avatarSize * 0.92)}" height="${Math.round(avatarSize * 0.92)}"`)
+await avatar.setContent(`<body style="margin:0;width:${avatarSize}px;height:${avatarSize}px;display:flex;align-items:center;justify-content:center;background:#120a1f">${skyShot}</body>`)
+await avatar.screenshot({path: `${root}scripts/notify/avatar.png`})
+await avatar.close()
 await browser.close()

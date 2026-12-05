@@ -1,0 +1,8 @@
+• Update dependency @capacitor/filesystem to v8.1.6
+• Update dependency vite to v8.4.0 (#120)
+• Update dependency gh to v2.106.0 (#119)
+• Update dependency @types/node to v26.6.11 (#118)
+• Update dependency aws-cli to v2.42.5
+• Deploy the website to christmas.tanay.tech and celebrations.tanay.tech too
+• Rename the app Celebrations, with Diwali and Christmas to pick from
+• Remove the tournament, to think it over again

@@ -20,6 +20,15 @@ const festivalIcons: Record<FestivalName, string> = {
   diwali: "sprites/icons/diya.svg",
   christmas: "sprites/icons/christmas-tree.svg",
 }
+// The sites for one festival open straight into it, without asking: christmas.tanay.tech
+// (and xmas.tanay.tech, which redirects there) and diwali.tanay.tech. Anywhere else,
+// celebrations.tanay.tech, the Android and desktop apps, itch.io and the dev server,
+// asks which
+const siteFestivals: Record<string, FestivalName> = {
+  "diwali.tanay.tech": "diwali",
+  "christmas.tanay.tech": "christmas",
+  "xmas.tanay.tech": "christmas",
+}
 
 const main = async () => {
   const app = await createApp()
@@ -65,8 +74,8 @@ const main = async () => {
   await showSoundSplash()
   // Fading away as the festival picker comes in, without holding it up
   void footer.remove()
-  // Which festival to celebrate, picked every time
-  const picked = await showChoiceMenu<FestivalName>(LL.festivals.heading(), [
+  // Which festival to celebrate: the site's own, or else picked every time
+  const picked = siteFestivals[window.location.hostname] ?? await showChoiceMenu<FestivalName>(LL.festivals.heading(), [
     {key: "diwali", icon: festivalIcons.diwali, name: LL.festivals.diwali(), about: LL.festivals.diwaliAbout()},
     {key: "christmas", icon: festivalIcons.christmas, name: LL.festivals.christmas(), about: LL.festivals.christmasAbout()},
   ])

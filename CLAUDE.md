@@ -4,7 +4,7 @@ See README.md for what the app does and how to run, build and deploy it.
 
 ## Festivals
 
-- The app was Diwali Celebration, and is now Celebrations, with Diwali and Christmas picked from a menu after the splashes, except on christmas.tanay.tech (and xmas.tanay.tech) and diwali.tanay.tech, which go straight into theirs by hostname (`siteFestivals` in `src/main.ts`, tested by `scripts/test/festival-sites.test.mjs`). What people see is named Celebrations; what installs, updates and links depend on keeps the old name: the app ID `tech.tanay.diwali`, the domain diwali.tanay.tech, the itch.io page, the Linux package and release file names (`diwali-celebration`), and the `diwali-` keys things are kept under on the device.
+- The app was Diwali Celebration, and is now Celebrations, with Diwali and Christmas picked from a menu after the splashes, except on christmas.tanay.tech (and xmas.tanay.tech) and diwali.tanay.tech, which go straight into theirs by hostname (`src/siteFestival.ts`, tested by `scripts/test/site-festival.test.mjs`). What people see is named Celebrations; what installs, updates and links depend on keeps the old name: the app ID `tech.tanay.diwali`, the domain diwali.tanay.tech, the itch.io page, the Linux package and release file names (`diwali-celebration`), and the `diwali-` keys things are kept under on the device.
 - Code shared by every festival is in `src/core/`, and each festival in `src/festivals/<name>/`. Nothing in `src/core/` imports from a festival.
 
 ## Releases

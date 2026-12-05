@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- One home page for each of the website's sites, celebrations.tanay.tech with every
+     festival, and diwali.tanay.tech and christmas.tanay.tech with only theirs: what's
+     between "for" and "/for" is only on the sites it names (scripts/web/sites.ts) -->
+<!-- for celebrations -->
 <title>Celebrations</title>
 <meta name="description" content="Celebrate Diwali or Christmas on a house's porch at night: light diyas, set off fireworks, hang kandils and lay a rangoli, or put up a tree with a star, baubles and presents in the snow. Free, in 22 languages, in your browser or on Android, Windows, macOS and Linux.">
+<!-- /for -->
+<!-- for diwali -->
+<title>Diwali Celebration</title>
+<meta name="description" content="Celebrate Diwali night on a house's porch: light diyas, set off fireworks, hang fairy lights and kandils, and lay a rangoli. Free, in 22 languages, in your browser or on Android, Windows, macOS and Linux.">
+<!-- /for -->
+<!-- for christmas -->
+<title>Christmas Celebration</title>
+<meta name="description" content="Celebrate Christmas night on a house's porch: put up a tree with a star, baubles and presents, and hang fairy lights while the snow falls. Free, in 22 languages, in your browser or on Android, Windows, macOS and Linux.">
+<!-- /for -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -303,23 +316,44 @@
 </head>
 <body>
 <header>
+  <!-- for celebrations -->
   <img src="/favicon.svg" alt="">
   <h1>Celebrations</h1>
   <p class="tagline">A house's porch at night, lit only by what you light on it. On Diwali, light diyas, set off fireworks, hang fairy lights and kandils, and lay a rangoli. At Christmas, put up a tree with a star, baubles and presents while the snow falls.</p>
+  <!-- /for -->
+  <!-- for diwali -->
+  <img src="/favicon.svg" alt="">
+  <h1>Diwali Celebration</h1>
+  <p class="tagline">A house's porch on Diwali night, lit only by what you light on it. Light diyas, set off fireworks, hang fairy lights and kandils, and lay a rangoli.</p>
+  <!-- /for -->
+  <!-- for christmas -->
+  <img src="/sprites/icons/christmas-tree.svg" alt="">
+  <h1>Christmas Celebration</h1>
+  <p class="tagline">A house's porch on a snowy Christmas night, lit only by what you light on it. Put up a tree with a star, baubles and presents, and hang fairy lights.</p>
+  <!-- /for -->
   <div class="actions">
     <a class="button primary" href="/play">Play in your browser</a>
     <a class="button" id="download-button" href="#download">Download the app</a>
   </div>
+  <!-- for celebrations -->
   <nav class="festival-links" aria-label="Festivals">
     <a href="#christmas"><img src="/sprites/icons/christmas-tree.svg" alt="">Christmas</a>
     <a href="#diwali"><img src="/sprites/icons/diya.svg" alt="">Diwali</a>
   </nav>
+  <!-- /for -->
 </header>
 
 <main>
+  <!-- for celebrations -->
   <section class="festival" id="christmas" aria-labelledby="christmas-heading">
     <h2 id="christmas-heading"><img src="/sprites/icons/christmas-tree.svg" alt="">Christmas</h2>
     <p class="intro">A snowy night on the street. Put up a tree on your porch and decorate it, leave presents under it, and hang fairy lights across the house.</p>
+  <!-- /for -->
+  <!-- for christmas -->
+  <section>
+    <h2>A snowy night on the porch</h2>
+  <!-- /for -->
+  <!-- for celebrations christmas -->
     <div class="shots">
       <figure>
         <img src="/web/screenshots/christmas/1.png" width="1920" height="887" alt="A Christmas tree on the porch with a gold star on top, red, gold and blue baubles and three presents at its foot, as snow falls" loading="lazy">
@@ -335,13 +369,21 @@
       </figure>
     </div>
   </section>
+  <!-- /for -->
 
+  <!-- for celebrations -->
   <section class="festival" id="diwali" aria-labelledby="diwali-heading">
     <h2 id="diwali-heading"><img src="/sprites/icons/diya.svg" alt="">Diwali</h2>
     <p class="intro">The festival of lights. Light diyas, set off fireworks, hang kandils and fairy lights, and lay a rangoli, while fireworks go up all over the city.</p>
+  <!-- /for -->
+  <!-- for diwali -->
+  <section>
+    <h2>A night on the porch</h2>
+  <!-- /for -->
+  <!-- for celebrations diwali -->
     <div class="shots">
       <figure>
-        <img src="/web/screenshots/1.png" width="1920" height="887" alt="Three lit diyas glowing on the porch of a house at night" loading="lazy">
+        <img src="/web/screenshots/1.png" width="1920" height="887" alt="Three lit diyas glowing on the porch of a house at night">
         <figcaption>Fill diyas with wicks and oil, and light them with a match.</figcaption>
       </figure>
       <figure>
@@ -362,19 +404,56 @@
       </figure>
       <figure>
         <img src="/web/screenshots/6.png" width="1920" height="887" alt="The decorated house at night, zoomed out, with the road in front and fireworks over the city" loading="lazy">
-        <figcaption>Fireworks burst over the city, and the neighbours have decorated their houses already.</figcaption>
+        <figcaption>Pick your house on a street of six; the neighbours have decorated theirs already.</figcaption>
       </figure>
       <figure>
         <img src="/web/screenshots/7.png" width="1920" height="887" alt="A family on the porch among lit diyas, a boy carrying one of his own" loading="lazy">
         <figcaption>A family on every porch. Yours lights what you leave unlit; the neighbours lay out diyas of their own.</figcaption>
       </figure>
     </div>
+  <!-- /for -->
+  <!-- for celebrations -->
     <ul class="features">
       <li><strong>Families celebrating.</strong> They come out to light diyas, set off fireworks, cheer and clear up after.</li>
       <li><strong>Wind.</strong> Petals drift past, lanterns swing and smoke blows across the porch.</li>
       <li><strong>Video greetings.</strong> Record a 10 to 20 second Diwali greeting, framed in gold with both your names on it, and send it to someone.</li>
     </ul>
   </section>
+  <!-- /for -->
+  <!-- for diwali -->
+  </section>
+
+  <h2>What's in it</h2>
+  <ul class="features">
+    <li><strong>22 languages.</strong> Assamese to Urdu, each in its own script, Hinglish and Sanskrit included.</li>
+    <li><strong>A street of six houses.</strong> Pick yours to decorate; each has its own name and its own family, and the neighbours' are decorated already.</li>
+    <li><strong>Families celebrating.</strong> They come out to light diyas, set off fireworks, cheer and clear up after.</li>
+    <li><strong>Fireworks over the city.</strong> Shells burst over a skyline strung with twinkling lights.</li>
+    <li><strong>Akash kandils.</strong> Make paper lanterns, light them and hang them from the eaves.</li>
+    <li><strong>Wind.</strong> Petals drift past, lanterns swing and smoke blows across the porch.</li>
+    <li><strong>Sound all around.</strong> Every crackle and bang is heard from where it is, best with headphones.</li>
+    <li><strong>Photos.</strong> Take a picture of your porch and share it.</li>
+    <li><strong>Video greetings.</strong> Record a 10 to 20 second Diwali greeting, framed in gold with both your names on it, and send it to someone.</li>
+    <li><strong>Private.</strong> No ads, no accounts and no tracking: it collects nothing.</li>
+    <li><strong>Free and open source.</strong> MIT-licensed, with the code on GitHub.</li>
+  </ul>
+  <!-- /for -->
+  <!-- for christmas -->
+
+  <h2>What's in it</h2>
+  <ul class="features">
+    <li><strong>A tree to decorate.</strong> Put a star on top, and hang up to 30 baubles in red, gold and blue.</li>
+    <li><strong>Presents.</strong> Leave them round the foot of the tree.</li>
+    <li><strong>Fairy lights.</strong> Strings across the house that sway in the wind, in one colour or many.</li>
+    <li><strong>Snow.</strong> It falls all night, drifting on the wind.</li>
+    <li><strong>A street of six houses.</strong> Pick yours to decorate; the neighbours have their trees and lights up already.</li>
+    <li><strong>22 languages.</strong> Assamese to Urdu, each in its own script, Hinglish and Sanskrit included.</li>
+    <li><strong>Photos.</strong> Take a picture of your porch and share it.</li>
+    <li><strong>Private.</strong> No ads, no accounts and no tracking: it collects nothing.</li>
+    <li><strong>Free and open source.</strong> MIT-licensed, with the code on GitHub.</li>
+  </ul>
+  <!-- /for -->
+  <!-- for celebrations -->
 
   <h2>In every celebration</h2>
   <ul class="features">
@@ -385,6 +464,7 @@
     <li><strong>Private.</strong> No ads, no accounts and no tracking: it collects nothing.</li>
     <li><strong>Free and open source.</strong> MIT-licensed, with the code on GitHub.</li>
   </ul>
+  <!-- /for -->
 
   <h2 id="download">Download</h2>
   <p>Free, with no ads, and the apps work offline, as they carry everything with them. <span data-release></span></p>

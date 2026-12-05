@@ -2,9 +2,11 @@
 // built game in headless Chromium on a landscape phone's screen: diyas lit on the porch,
 // fireworks going off, fairy lights hung on the house, a rangoli design on the floor, lit
 // kandils hung from the house, and the whole street, zoomed out, then, played again with
-// the families out on the porches, one celebrating by the diyas lit on its porch. The
+// the families out on the porches, one celebrating by the diyas lit on its porch. Then
+// Christmas, in web/screenshots/christmas/: a tree on the porch decorated with a star,
+// baubles and presents, fairy lights hung over it, and the snowy street, zoomed out. The
 // website's home page shows them as they are, and scripts/store/captioned.mjs frames
-// them, with captions, for the stores.
+// Diwali's, with captions, for the stores.
 //
 //   npm run build && node scripts/store/screenshots.mjs [out-dir]
 //
@@ -15,7 +17,8 @@ import {chromium} from "playwright-core"
 import {preview} from "vite"
 
 const root = new URL("../../", import.meta.url).pathname
-const out = process.argv[2] ?? `${root}web/screenshots`
+const base = process.argv[2] ?? `${root}web/screenshots`
+let out = base
 const port = 4174
 
 // A 20:9 phone held sideways, 1920 pixels wide
@@ -37,7 +40,7 @@ page.on("pageerror", error => console.error("Page error:", error.message))
 // shown over the scene
 await page.addInitScript(() => {
   localStorage.setItem("diwali-house", "deepaNiwas")
-  localStorage.setItem("diwali-introduced-tools", JSON.stringify(["zoom", "tour", "diyas", "fireworks", "kandil", "kandil-shown", "decorate", "rangoli"]))
+  localStorage.setItem("diwali-introduced-tools", JSON.stringify(["zoom", "tour", "diyas", "fireworks", "kandil", "kandil-shown", "decorate", "rangoli", "ornaments"]))
 })
 
 const drag = async (from, to, {hold = 0, steps = 12} = {}) => {
@@ -68,20 +71,24 @@ const shoot = async () => {
 }
 
 mkdirSync(out, {recursive: true})
-// Past the warning and the advice on sound, each as soon as it's shown
-const pastSplashes = async () => {
+// A button from a menu, once the menu's faded in
+const choose = async name => {
+  await page.getByRole("button", {name}).waitFor()
+  await page.waitForTimeout(600)
+  await page.getByRole("button", {name}).click()
+}
+// Past the warning and the advice on sound, each as soon as it's shown, then the
+// festival, and for Diwali free play from its menu
+const pastSplashes = async (festival = "Diwali") => {
   for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
     await page.getByText(text).waitFor()
     await page.waitForTimeout(900)
     await page.mouse.click(screen.width / 2, screen.height / 2)
   }
-  // Then Diwali, and free play, from its menu
-  await page.getByRole("button", {name: "Diwali"}).waitFor()
-  await page.waitForTimeout(600)
-  await page.getByRole("button", {name: "Diwali"}).click()
-  await page.getByRole("button", {name: "Free play"}).waitFor()
-  await page.waitForTimeout(600)
-  await page.getByRole("button", {name: "Free play"}).click()
+  await choose(festival)
+  if (festival === "Diwali") {
+    await choose("Free play")
+  }
   await page.waitForTimeout(1500)
 }
 // Starting close up on the porch, where it puts things, without the families, who'd
@@ -187,6 +194,57 @@ await lightDiyas(diyas)
 await page.waitForTimeout(45000)
 await shoot()
 
+// Christmas, in a folder of its own, close up on the porch again
+out = `${base}/christmas`
+shots = 0
+mkdirSync(out, {recursive: true})
+await page.goto(`http://localhost:${port}/?start=porch`)
+await pastSplashes("Christmas")
+// Its rail's two buttons, centred down the left, and its ornaments bar's slots: the tree,
+// the star, red, gold and blue baubles, and a present
+const christmasRail = {ornaments: 138, decorate: 216}
+const ornament = {tree: 0, star: 1, red: 2, gold: 3, blue: 4, gift: 5}
+
+// A tree put up on the left of the porch, its baubles hung where its branches are, a
+// star put on top and presents round its foot
+await pickTool(christmasRail.ornaments)
+const tree = {x: 330, y: 232}
+const put = async (choice, spots) => {
+  await page.mouse.click(slot(choice).x, slot(choice).y)
+  await page.waitForTimeout(200)
+  for (const at of spots) {
+    await page.mouse.click(at.x, at.y)
+    await page.waitForTimeout(250)
+  }
+}
+const onTree = (dx, up) => ({x: tree.x + dx, y: tree.y - up})
+await put(ornament.tree, [tree])
+await page.waitForTimeout(800)
+await put(ornament.red, [onTree(-32, 52), onTree(18, 84), onTree(-12, 126), onTree(10, 150)])
+await put(ornament.gold, [onTree(30, 56), onTree(-22, 96), onTree(14, 118)])
+await put(ornament.blue, [onTree(-2, 66), onTree(-38, 44), onTree(22, 98), onTree(-6, 104)])
+await put(ornament.star, [onTree(0, 90)])
+await put(ornament.gift, [onTree(-58, -4), onTree(56, -6), onTree(20, -16)])
+await page.waitForTimeout(1500)
+await shoot()
+
+// Strings of red, green and blue fairy lights hung across the house behind it
+await pickTool(christmasRail.decorate)
+await page.mouse.click(slot(6).x, slot(6).y)
+await drag({x: 200, y: 60}, {x: 420, y: 70}, {steps: 20})
+await drag({x: 440, y: 70}, {x: 660, y: 60}, {steps: 20})
+await page.waitForTimeout(1500)
+await shoot()
+
+// The whole snowy street, zoomed right out, every house's tree up
+for (let i = 0; i < 8; i++) {
+  await page.keyboard.press("-")
+  await page.waitForTimeout(300)
+}
+await page.keyboard.press("h")
+await page.waitForTimeout(1500)
+await shoot()
+
 await browser.close()
 server.httpServer.close()
-console.log(`${shots} screenshots in ${out}`)
+console.log("Screenshots taken")

@@ -1,11 +1,14 @@
+import {Assets} from "pixi.js"
 import type {Application, Container, FederatedPointerEvent, PointData} from "pixi.js"
 import type {Locales} from "../i18n/i18n-types"
 import type {AudioControl} from "./audioControl"
-import {backgroundAssets, createBackground, houses as street} from "./background"
+import {addBackgroundAssets, backgroundAssets, createBackground, houses as street, lookAssets, streetLook} from "./background"
+import type {StreetLook} from "./background"
 import {forgetHouse, savedHouse, showHousePicker} from "./housePicker"
 import {createHudToggle} from "./hudToggle"
 import {isLanguagePickerOpen} from "./languagePicker"
 import {createLighting} from "./lighting"
+import {createLoader, loadAssets} from "./loader"
 import {LL} from "./locale"
 import type {createPortraitWarning} from "./portraitWarning"
 import {createRating} from "./rating"
@@ -88,13 +91,14 @@ const demonstrateAfter = 700
 // The street on a festival's night: the player's own house on it, to decorate, picked the
 // first time, with a line under the picker on what to do, and after that kept, until
 // another's picked from the settings; the settings; and the street itself, dark but for
-// what's lit, with its road and the city behind. Nothing, if the street couldn't be loaded,
-// as without it there's nowhere to put anything
-const createStreet = async ({app, audio, locale, screens, failed}: Stage, housePickerHint: string) => {
-  const homeName = savedHouse() ?? await showHousePicker(housePickerHint)
+// what's lit, with its road and the city behind, as Diwali has it or as the festival's own
+// look of it has it drawn. Nothing, if the street couldn't be loaded, as without it there's
+// nowhere to put anything
+const createStreet = async ({app, audio, locale, screens, failed}: Stage, housePickerHint: string, look: StreetLook = streetLook) => {
+  const homeName = savedHouse() ?? await showHousePicker(housePickerHint, look)
   // Beside the speaker, the language, named, to pick another, and the settings
   const settings = createSettings(audio, locale)
-  const house = textButton(LL.houses[homeName]())
+  const house = textButton(look.names?.[homeName] ?? LL.houses[homeName]())
   house.addEventListener("click", () => {
     // Picked again as the game starts again, with the house as it is then
     forgetHouse()
@@ -102,10 +106,24 @@ const createStreet = async ({app, audio, locale, screens, failed}: Stage, houseP
   })
   settings.addRow(LL.settings.house(), house)
 
-  if (backgroundAssets.some(url => failed.has(url))) {
+  // Only Diwali's street is loaded up front, so a look of the festival's own is loaded
+  // now, over the loader again, and Diwali's let go of, as it isn't drawn
+  const needed = lookAssets(look)
+  if (look !== streetLook) {
+    const loader = createLoader(app)
+    app.stage.addChild(loader.container)
+    screens.push(loader)
+    addBackgroundAssets(look)
+    const missing = await loadAssets({textures: needed, images: []}, progress => loader.setProgress(progress))
+    missing.forEach(url => failed.add(url))
+    screens.splice(screens.indexOf(loader), 1)
+    loader.destroy()
+    Assets.unload(backgroundAssets.filter(url => !needed.includes(url))).catch(error => console.error("Couldn't let go of Diwali's street", error))
+  }
+  if (needed.some(url => failed.has(url))) {
     return undefined
   }
-  const background = createBackground(app)
+  const background = createBackground(app, look)
   // Before anything's put in the scene, as only the player's house can be decorated
   background.setHome(street.findIndex(({name}) => name === homeName))
   app.stage.addChild(background.container)

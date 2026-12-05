@@ -7,6 +7,7 @@ import type {RailItem} from "../../core/sideRail"
 import {createWind} from "../../core/wind"
 import {createOrnaments, ornamentAssets} from "./ornaments"
 import {createSnow} from "./snow"
+import {europeanStreet} from "./street"
 
 type Tool = "ornaments" | "decorate"
 
@@ -21,15 +22,16 @@ const tools: RailItem<Tool>[] = [
 // forward of its back edge, in scene units
 const neighbourTree = {across: 0.8, forward: 34}
 
-// Christmas night on the same street, with snow falling: a tree to put up on the porch,
-// with a star on top, baubles to hang on it and presents round it, and fairy lights to
-// string along the house. The neighbours have put up their trees and lights already
+// Christmas night on a snowy European street, with snow falling: a tree to put up on the
+// porch, with a star on top, baubles to hang on it and presents round it, and fairy
+// lights to string along the house. The neighbours have put up their trees and lights
+// already
 const christmas: Festival = {
   textures: [...fairyLightAssets, ...ornamentAssets, ...tools.map(tool => tool.icon)],
   images: [],
   play: async stage => {
     const {app} = stage
-    const street = await createStreet(stage, LL.christmas.housePickerHint())
+    const street = await createStreet(stage, LL.christmas.housePickerHint(), europeanStreet)
     if (!street) {
       return
     }

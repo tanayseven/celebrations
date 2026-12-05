@@ -5,7 +5,7 @@ import type {Lighting} from "./lighting"
 import {LL} from "./locale"
 
 // A wooden plaque over each house's front door with the house's name on it in gold,
-// written in the game's language. It's lit by the lamp over the door, so it reads at
+// written in the game's language, or as the street's look names it. It's lit by the lamp over the door, so it reads at
 // night, and only seen, never pressed
 const plaqueHeight = 15
 const padding = 6
@@ -20,7 +20,7 @@ const createNameplates = (background: Background, lighting: Lighting) => {
   background.decorations.addChild(layer)
   background.houses.forEach(({name, door}) => {
     const text = new Text({
-      text: LL.houses[name](),
+      text: background.look.names?.[name] ?? LL.houses[name](),
       style: {fontFamily, fontSize: drawnSize, fill: 0xf2c96a},
       resolution: 2,
     })

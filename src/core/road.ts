@@ -13,7 +13,8 @@ const kerb = 3
 const road = 84
 const dash = {length: 26, gap: 20, width: 2.5}
 const slab = 30
-const colours = {
+// As Diwali's street has them, or as a festival's look of the street does
+const diwaliColours = {
   footpath: 0x6a5e6c, joint: 0x564a58, kerb: 0x8a7e8c, road: 0x3e3946, line: 0xd8d0c0,
 }
 // The lamps: how tall and thick the post is, how far its arm reaches, how far and
@@ -26,6 +27,7 @@ const lamp = {
 
 const createRoad = (background: Background, lighting: Lighting) => {
   const {houses} = background
+  const colours = background.look.road ?? diwaliColours
   const top = Math.max(...houses.map(house => house.top + house.height))
   const left = scenery.left
   const width = scenery.right - scenery.left

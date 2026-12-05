@@ -1,6 +1,7 @@
 // Celebrates Christmas in headless Chromium as a phone held sideways, with touch, and
 // checks that it's offered beside Diwali after the splashes, that the house picker says
-// what to do for Christmas, that the bar's tree says what it is and how it's put up, and
+// what to do for Christmas and offers the European street's houses, by the names on their
+// signs, that the bar's tree says what it is and how it's put up, and
 // that a tree put on the porch, and a star put on top of it, show there.
 //
 //   npm run test:e2e
@@ -91,7 +92,7 @@ const share = async (at, size, matches) => {
 const green = "g > 60 && g > r * 1.4 && g > b * 1.3"
 const gold = "r > 200 && g > 170 && b < 120"
 
-test("Christmas is offered beside Diwali, and its house picker says to decorate for Christmas", async () => {
+test("Christmas is offered beside Diwali, and its house picker offers the European street's houses to decorate", async () => {
   const festivals = page.getByRole("dialog", {name: "What are you celebrating?"})
   await festivals.waitFor({timeout: 10000})
   await page.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='What are you celebrating?']")).opacity === "1")
@@ -99,9 +100,11 @@ test("Christmas is offered beside Diwali, and its house picker says to decorate 
   const picker = page.getByRole("dialog", {name: "Pick your house"})
   await picker.waitFor({timeout: 10000})
   assert.match(await picker.innerText(), /Decorate it for Christmas/)
+  const names = await picker.getByRole("button").evaluateAll(cards => cards.map(card => card.getAttribute("aria-label")))
+  assert.deepEqual(names, ["Rose Cottage", "Maison Noël", "Tannenhof", "Villa Stella", "Huize Hulst", "Haus Edelweiss"])
   await page.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='Pick your house']")).opacity === "1")
   await page.waitForTimeout(500)
-  await picker.getByRole("button", {name: "Deepa Niwas"}).tap()
+  await picker.getByRole("button", {name: "Tannenhof"}).tap()
   await picker.waitFor({state: "hidden", timeout: 10000})
   await page.waitForTimeout(2000)
 })

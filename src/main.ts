@@ -9,6 +9,7 @@ import {LL, loadLocale, preferredLocale, savedLocale} from "./core/locale"
 import {createPortraitWarning} from "./core/portraitWarning"
 import type {Festival, Stage} from "./core/scene"
 import {showSoundSplash, showSplashWarning} from "./core/splashWarning"
+import {siteFestival} from "./siteFestival"
 import {handAssets} from "./core/touchMarker"
 import {christmas} from "./festivals/christmas"
 import {diwali} from "./festivals/diwali"
@@ -65,8 +66,8 @@ const main = async () => {
   await showSoundSplash()
   // Fading away as the festival picker comes in, without holding it up
   void footer.remove()
-  // Which festival to celebrate, picked every time
-  const picked = await showChoiceMenu<FestivalName>(LL.festivals.heading(), [
+  // Which festival to celebrate: the site's own, or else picked every time
+  const picked = siteFestival(window.location.hostname) ?? await showChoiceMenu<FestivalName>(LL.festivals.heading(), [
     {key: "diwali", icon: festivalIcons.diwali, name: LL.festivals.diwali(), about: LL.festivals.diwaliAbout()},
     {key: "christmas", icon: festivalIcons.christmas, name: LL.festivals.christmas(), about: LL.festivals.christmasAbout()},
   ])

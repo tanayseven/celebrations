@@ -6,6 +6,7 @@ See README.md for what the app does and how to run, build and deploy it.
 
 - The app was Diwali Celebration, and is now Celebrations, with Diwali and Christmas picked from a menu after the splashes, except on christmas.tanay.tech (and xmas.tanay.tech) and diwali.tanay.tech, which go straight into theirs by hostname, as does a link to `/play?festival=diwali` or `?festival=christmas`, like celebrations.tanay.tech's home page's buttons (`src/siteFestival.ts`, tested by `scripts/test/site-festival.test.mjs`). What people see is named Celebrations; what installs, updates and links depend on keeps the old name: the app ID `tech.tanay.diwali`, the domain diwali.tanay.tech, the itch.io page, the Linux package and release file names (`diwali-celebration`), and the `diwali-` keys things are kept under on the device.
 - Code shared by every festival is in `src/core/`, and each festival in `src/festivals/<name>/`. Nothing in `src/core/` imports from a festival.
+- A festival can bring its own look of the street (a `StreetLook`, `src/core/background.ts`), as Christmas brings a snowy European one (`src/festivals/christmas/street.ts`, drawn by `scripts/art/european-street.py`). Its houses must stand on the Diwali street's footprints, with porches, doors and eaves where `src/core/street.ts` and `background.ts` put them, and its skyline must be laid out as `skyline.ts` reads Diwali's.
 
 ## Releases
 

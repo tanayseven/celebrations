@@ -1,5 +1,6 @@
 import {fontFamily} from "./app"
-import {houses} from "./background"
+import {houses, housesFor, streetLook} from "./background"
+import type {StreetLook} from "./background"
 import {LL} from "./locale"
 import type {HouseName} from "./street"
 
@@ -34,10 +35,11 @@ const forgetHouse = () => {
   }
 }
 
-// Shown at the start, the first time: every house on the street, drawn and named, in the
-// order they stand in, to pick the player's own, which they decorate. The neighbours have
-// decorated theirs already. Resolves with the one picked, and remembers it
-const showHousePicker = (hintText: string) => new Promise<HouseName>(resolve => {
+// Shown at the start, the first time: every house on the street, drawn and named as the
+// street's look has them, in the order they stand in, to pick the player's own, which they
+// decorate. The neighbours have decorated theirs already. Resolves with the one picked,
+// and remembers it
+const showHousePicker = (hintText: string, look: StreetLook = streetLook) => new Promise<HouseName>(resolve => {
   const overlay = document.createElement("div")
   overlay.setAttribute("role", "dialog")
   overlay.setAttribute("aria-modal", "true")
@@ -53,7 +55,7 @@ const showHousePicker = (hintText: string) => new Promise<HouseName>(resolve => 
     gap: "min(12px, 2.5vh)",
     padding: "16px",
     boxSizing: "border-box",
-    background: "radial-gradient(ellipse at 50% 120%, #4a1d10 0%, transparent 60%), linear-gradient(180deg, #0b1030, #1a1448 60%, #24112e)",
+    background: look.pickerBackground ?? "radial-gradient(ellipse at 50% 120%, #4a1d10 0%, transparent 60%), linear-gradient(180deg, #0b1030, #1a1448 60%, #24112e)",
     color: "#ffffff",
     fontFamily,
     textAlign: "center",
@@ -73,10 +75,11 @@ const showHousePicker = (hintText: string) => new Promise<HouseName>(resolve => 
     gap: "min(12px, 2vh)",
     width: "min(760px, 100%)",
   })
-  const cards = houses.map(({name, url}) => {
+  const cards = housesFor(look).map(({name, url}) => {
+    const houseName = look.names?.[name] ?? LL.houses[name]()
     const card = document.createElement("button")
     card.type = "button"
-    card.setAttribute("aria-label", LL.houses[name]())
+    card.setAttribute("aria-label", houseName)
     Object.assign(card.style, {
       display: "flex",
       flexDirection: "column",
@@ -97,7 +100,7 @@ const showHousePicker = (hintText: string) => new Promise<HouseName>(resolve => 
     picture.alt = ""
     Object.assign(picture.style, {width: "100%", height: "min(110px, 17vh)", objectFit: "contain"})
     const label = document.createElement("span")
-    label.textContent = LL.houses[name]()
+    label.textContent = houseName
     card.append(picture, label)
     const lightUp = (on: boolean) => {
       card.style.borderColor = on ? highlight : "#555555"

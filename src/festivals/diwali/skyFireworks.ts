@@ -2,7 +2,7 @@ import {skyFlash} from "../../core/flashing"
 import {Application, Particle, ParticleContainer, PointData, Rectangle, Sprite} from "pixi.js"
 import {quality} from "../../core/app"
 import type {createAudioControl} from "../../core/audioControl"
-import {Background, scenery, skylineUrls} from "../../core/background"
+import {Background, scenery} from "../../core/background"
 import {mixColour, paint, toBgr} from "../../core/colour"
 import {blastSoundUrls} from "./fireworks"
 import {Lighting, radialTexture} from "../../core/lighting"
@@ -130,7 +130,7 @@ const gapsBetween = (buildings: ReturnType<typeof buildingsIn>): Gap[] => {
 const createSkyFireworks = async (
   app: Application, background: Background, lighting: Lighting, audio: ReturnType<typeof createAudioControl>,
 ) => {
-  const svg = new DOMParser().parseFromString(await (await fetch(skylineUrls.near)).text(), "image/svg+xml")
+  const svg = new DOMParser().parseFromString(await (await fetch(background.look.skyline.near)).text(), "image/svg+xml")
   const gaps = gapsBetween(buildingsIn(svg))
   const bangs = blastSoundUrls.map(url => audio.createEffect(url, {muffled: true}))
   const bangTimers = new Set<number>()

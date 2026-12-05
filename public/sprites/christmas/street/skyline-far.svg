@@ -1,0 +1,539 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="420" viewBox="0 0 2560 420">
+<title>Christmas Far Skyline</title>
+<rect data-name="Base" x="0" y="390" width="2560" height="30" fill="#2A3B6A"/>
+<g data-name="Building" transform="translate(-10 246)">
+<path data-name="Gable" d="M0 0L18.5 -29.6L37 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M4.4 -22.5L18.5 -31.6L32.6 -22.5L18.5 -24.6Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="37" height="144" fill="#2A3B6A"/>
+<rect data-name="Shade" x="30" y="0" width="7" height="144" fill="#24345f"/>
+<path data-name="Windows" d="M23.3 14.0h4v6h-4zM9.7 30.0h4v6h-4zM9.7 46.0h4v6h-4zM9.7 78.0h4v6h-4zM23.3 94.0h4v6h-4zM9.7 110.0h4v6h-4zM23.3 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(23 272)">
+<path data-name="Gable" d="M0 0C0 -13.2 13.2 -10.6 14.1 -26.4H29.9C30.8 -10.6 44 -13.2 44 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="13.2" y="-29.4" width="17.6" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="44" height="118" fill="#2A3B6A"/>
+<rect data-name="Shade" x="36" y="0" width="8" height="118" fill="#24345f"/>
+<path data-name="Windows" d="M12.0 30.0h4v6h-4zM28.0 30.0h4v6h-4zM12.0 78.0h4v6h-4zM28.0 78.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(61 228)">
+<path data-name="Gable" d="M0 0L13.0 -20.8L26 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.1 -15.8L13.0 -22.8L22.9 -15.8L13.0 -15.8Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="26" height="162" fill="#2A3B6A"/>
+<rect data-name="Shade" x="20" y="0" width="6" height="162" fill="#24345f"/>
+<path data-name="Windows" d="M11.0 30.0h4v6h-4zM11.0 46.0h4v6h-4zM11.0 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(84 238)">
+<path data-name="Gable" d="M0 0L16.0 -25.6L32 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.8 -19.5L16.0 -27.6L28.2 -19.5L16.0 -20.6Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="32" height="152" fill="#2A3B6A"/>
+<rect data-name="Shade" x="26" y="0" width="6" height="152" fill="#24345f"/>
+<path data-name="Windows" d="M14.0 14.0h4v6h-4zM14.0 46.0h4v6h-4zM14.0 62.0h4v6h-4zM14.0 78.0h4v6h-4zM14.0 94.0h4v6h-4zM14.0 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(113 206)">
+<path data-name="Gable" d="M0 0L14.0 -22.4L28 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.4 -17.0L14.0 -24.4L24.6 -17.0L14.0 -17.4Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="28" height="184" fill="#2A3B6A"/>
+<rect data-name="Shade" x="22" y="0" width="6" height="184" fill="#24345f"/>
+<path data-name="Windows" d="M12.0 46.0h4v6h-4zM12.0 62.0h4v6h-4zM12.0 94.0h4v6h-4zM12.0 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(136 250)">
+<path data-name="Gable" d="M0 0L19.0 -30.4L38 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M4.6 -23.1L19.0 -32.4L33.4 -23.1L19.0 -25.4Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="38" height="140" fill="#2A3B6A"/>
+<rect data-name="Shade" x="31" y="0" width="7" height="140" fill="#24345f"/>
+<path data-name="Windows" d="M10.0 14.0h4v6h-4zM24.0 14.0h4v6h-4zM24.0 30.0h4v6h-4zM24.0 46.0h4v6h-4zM10.0 62.0h4v6h-4zM10.0 78.0h4v6h-4zM24.0 78.0h4v6h-4zM10.0 94.0h4v6h-4zM10.0 110.0h4v6h-4zM24.0 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(177 266)">
+<path data-name="Gable" d="M0 0L19.5 -31.2L39 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M4.7 -23.7L19.5 -33.2L34.3 -23.7L19.5 -26.2Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="39" height="124" fill="#2A3B6A"/>
+<rect data-name="Shade" x="32" y="0" width="7" height="124" fill="#24345f"/>
+<path data-name="Windows" d="M10.3 14.0h4v6h-4zM10.3 30.0h4v6h-4zM24.7 30.0h4v6h-4zM10.3 46.0h4v6h-4zM24.7 46.0h4v6h-4zM10.3 62.0h4v6h-4zM24.7 62.0h4v6h-4zM10.3 78.0h4v6h-4zM24.7 78.0h4v6h-4zM24.7 94.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(211 268)">
+<path data-name="Gable" d="M0 0C0 -9.9 9.9 -7.9 10.6 -19.8H22.4C23.1 -7.9 33 -9.9 33 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="9.9" y="-22.8" width="13.2" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="33" height="122" fill="#2A3B6A"/>
+<rect data-name="Shade" x="27" y="0" width="6" height="122" fill="#24345f"/>
+<path data-name="Windows" d="M14.5 30.0h4v6h-4zM14.5 46.0h4v6h-4zM14.5 62.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(242 254)">
+<path data-name="Spire" d="M6.8 0L22.5 -108.0L38.2 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M16.2 -64.8L22.5 -109.0L28.8 -64.8L22.5 -73.4Z" fill="#7484ad"/>
+<rect data-name="Cross" x="21.5" y="-122.0" width="2" height="14" fill="#2A3B6A"/>
+<rect data-name="Cross" x="17.5" y="-118.0" width="10" height="2" fill="#2A3B6A"/>
+<rect data-name="Body" x="0" y="0" width="45" height="136" fill="#2A3B6A"/>
+<rect data-name="Shade" x="37" y="0" width="8" height="136" fill="#24345f"/>
+</g>
+<g data-name="Building" transform="translate(283 262)">
+<path data-name="Gable" d="M0 0L22.5 -36.0L45 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M5.4 -27.4L22.5 -38.0L39.6 -27.4L22.5 -31.0Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="45" height="128" fill="#2A3B6A"/>
+<rect data-name="Shade" x="37" y="0" width="8" height="128" fill="#24345f"/>
+<path data-name="Windows" d="M12.3 14.0h4v6h-4zM12.3 30.0h4v6h-4zM28.7 30.0h4v6h-4zM28.7 46.0h4v6h-4zM12.3 62.0h4v6h-4zM28.7 62.0h4v6h-4zM12.3 94.0h4v6h-4zM28.7 94.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(328 231)">
+<path data-name="Gable" d="M0 0L21.5 -34.4L43 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M5.2 -26.1L21.5 -36.4L37.8 -26.1L21.5 -29.4Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="43" height="159" fill="#2A3B6A"/>
+<rect data-name="Shade" x="35" y="0" width="8" height="159" fill="#24345f"/>
+<path data-name="Windows" d="M11.7 14.0h4v6h-4zM27.3 14.0h4v6h-4zM27.3 30.0h4v6h-4zM27.3 46.0h4v6h-4zM11.7 62.0h4v6h-4zM27.3 78.0h4v6h-4zM11.7 110.0h4v6h-4zM27.3 110.0h4v6h-4zM11.7 126.0h4v6h-4zM27.3 126.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(366 203)">
+<path data-name="Cap" d="M-4 0L25.5 -45.9L55 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M10.2 -28.1L25.5 -46.9L40.8 -28.1Z" fill="#7484ad"/>
+<circle data-name="Clock" cx="25.5" cy="26" r="14.3" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="51" height="187" fill="#2A3B6A"/>
+<rect data-name="Shade" x="42" y="0" width="9" height="187" fill="#24345f"/>
+<path data-name="Windows" d="M23.5 50.0h4v6h-4zM9.8 66.0h4v6h-4zM9.8 82.0h4v6h-4zM23.5 82.0h4v6h-4zM37.2 82.0h4v6h-4zM23.5 98.0h4v6h-4zM9.8 114.0h4v6h-4zM23.5 114.0h4v6h-4zM23.5 130.0h4v6h-4zM9.8 146.0h4v6h-4zM23.5 146.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(411 233)">
+<path data-name="Gable" d="M0 0L13.0 -20.8L26 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.1 -15.8L13.0 -22.8L22.9 -15.8L13.0 -15.8Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="26" height="157" fill="#2A3B6A"/>
+<rect data-name="Shade" x="20" y="0" width="6" height="157" fill="#24345f"/>
+<path data-name="Windows" d="M11.0 14.0h4v6h-4zM11.0 94.0h4v6h-4zM11.0 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(441 272)">
+<path data-name="Gable" d="M0 0L22.0 -35.2L44 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M5.3 -26.8L22.0 -37.2L38.7 -26.8L22.0 -30.2Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="44" height="118" fill="#2A3B6A"/>
+<rect data-name="Shade" x="36" y="0" width="8" height="118" fill="#24345f"/>
+<path data-name="Windows" d="M28.0 14.0h4v6h-4zM12.0 30.0h4v6h-4zM28.0 30.0h4v6h-4zM12.0 46.0h4v6h-4zM28.0 46.0h4v6h-4zM12.0 62.0h4v6h-4zM12.0 78.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(479 205)">
+<path data-name="Gable" d="M0 0L20.0 -32.0L40 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M4.8 -24.3L20.0 -34.0L35.2 -24.3L20.0 -27.0Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="40" height="185" fill="#2A3B6A"/>
+<rect data-name="Shade" x="33" y="0" width="7" height="185" fill="#24345f"/>
+<path data-name="Windows" d="M10.7 30.0h4v6h-4zM25.3 30.0h4v6h-4zM10.7 46.0h4v6h-4zM10.7 62.0h4v6h-4zM25.3 62.0h4v6h-4zM10.7 78.0h4v6h-4zM25.3 78.0h4v6h-4zM10.7 110.0h4v6h-4zM10.7 126.0h4v6h-4zM25.3 126.0h4v6h-4zM10.7 142.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(516 227)">
+<path data-name="Spire" d="M8.4 0L28.0 -134.4L47.6 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M20.2 -80.6L28.0 -135.4L35.8 -80.6L28.0 -91.4Z" fill="#7484ad"/>
+<rect data-name="Cross" x="27.0" y="-148.4" width="2" height="14" fill="#2A3B6A"/>
+<rect data-name="Cross" x="23.0" y="-144.4" width="10" height="2" fill="#2A3B6A"/>
+<rect data-name="Body" x="0" y="0" width="56" height="163" fill="#2A3B6A"/>
+<rect data-name="Shade" x="46" y="0" width="10" height="163" fill="#24345f"/>
+</g>
+<g data-name="Building" transform="translate(569 231)">
+<path data-name="Spire" d="M7.2 0L24.0 -115.2L40.8 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M17.3 -69.1L24.0 -116.2L30.7 -69.1L24.0 -78.3Z" fill="#7484ad"/>
+<rect data-name="Cross" x="23.0" y="-129.2" width="2" height="14" fill="#2A3B6A"/>
+<rect data-name="Cross" x="19.0" y="-125.2" width="10" height="2" fill="#2A3B6A"/>
+<rect data-name="Body" x="0" y="0" width="48" height="159" fill="#2A3B6A"/>
+<rect data-name="Shade" x="39" y="0" width="9" height="159" fill="#24345f"/>
+</g>
+<g data-name="Building" transform="translate(611 227)">
+<path data-name="Gable" d="M0 0L21.0 -33.6L42 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M5.0 -25.5L21.0 -35.6L37.0 -25.5L21.0 -28.6Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="42" height="163" fill="#2A3B6A"/>
+<rect data-name="Shade" x="34" y="0" width="8" height="163" fill="#24345f"/>
+<path data-name="Windows" d="M11.3 14.0h4v6h-4zM26.7 14.0h4v6h-4zM26.7 46.0h4v6h-4zM11.3 62.0h4v6h-4zM26.7 62.0h4v6h-4zM11.3 78.0h4v6h-4zM11.3 94.0h4v6h-4zM26.7 94.0h4v6h-4zM26.7 110.0h4v6h-4zM26.7 126.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(654 239)">
+<path data-name="Gable" d="M0 0C0 -13.5 13.5 -10.8 14.4 -27.0H30.6C31.5 -10.8 45 -13.5 45 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="13.5" y="-30.0" width="18.0" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="45" height="151" fill="#2A3B6A"/>
+<rect data-name="Shade" x="37" y="0" width="8" height="151" fill="#24345f"/>
+<path data-name="Windows" d="M12.3 30.0h4v6h-4zM28.7 30.0h4v6h-4zM12.3 46.0h4v6h-4zM28.7 46.0h4v6h-4zM28.7 62.0h4v6h-4zM12.3 78.0h4v6h-4zM28.7 78.0h4v6h-4zM12.3 94.0h4v6h-4zM28.7 94.0h4v6h-4zM12.3 110.0h4v6h-4zM28.7 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(696 200)">
+<path data-name="Gable" d="M0 0L15.0 -24.0L30 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.6 -18.2L15.0 -26.0L26.4 -18.2L15.0 -19.0Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="30" height="190" fill="#2A3B6A"/>
+<rect data-name="Shade" x="24" y="0" width="6" height="190" fill="#24345f"/>
+<path data-name="Windows" d="M13.0 14.0h4v6h-4zM13.0 94.0h4v6h-4zM13.0 110.0h4v6h-4zM13.0 126.0h4v6h-4zM13.0 142.0h4v6h-4zM13.0 158.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(727 215)">
+<path data-name="Gable" d="M0 0L18.0 -28.8L36 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M4.3 -21.9L18.0 -30.8L31.7 -21.9L18.0 -23.8Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="36" height="175" fill="#2A3B6A"/>
+<rect data-name="Shade" x="30" y="0" width="6" height="175" fill="#24345f"/>
+<path data-name="Windows" d="M9.3 14.0h4v6h-4zM9.3 30.0h4v6h-4zM22.7 30.0h4v6h-4zM22.7 46.0h4v6h-4zM9.3 62.0h4v6h-4zM22.7 62.0h4v6h-4zM22.7 78.0h4v6h-4zM22.7 94.0h4v6h-4zM22.7 110.0h4v6h-4zM9.3 126.0h4v6h-4zM9.3 142.0h4v6h-4zM22.7 142.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(761 208)">
+<path data-name="Gable" d="M0 0L19.0 -30.4L38 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M4.6 -23.1L19.0 -32.4L33.4 -23.1L19.0 -25.4Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="38" height="182" fill="#2A3B6A"/>
+<rect data-name="Shade" x="31" y="0" width="7" height="182" fill="#24345f"/>
+<path data-name="Windows" d="M24.0 14.0h4v6h-4zM10.0 30.0h4v6h-4zM24.0 30.0h4v6h-4zM24.0 46.0h4v6h-4zM10.0 62.0h4v6h-4zM10.0 78.0h4v6h-4zM10.0 94.0h4v6h-4zM24.0 94.0h4v6h-4zM10.0 110.0h4v6h-4zM24.0 110.0h4v6h-4zM24.0 126.0h4v6h-4zM10.0 142.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(802 248)">
+<path data-name="Spire" d="M7.2 0L24.0 -115.2L40.8 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M17.3 -69.1L24.0 -116.2L30.7 -69.1L24.0 -78.3Z" fill="#7484ad"/>
+<rect data-name="Cross" x="23.0" y="-129.2" width="2" height="14" fill="#2A3B6A"/>
+<rect data-name="Cross" x="19.0" y="-125.2" width="10" height="2" fill="#2A3B6A"/>
+<rect data-name="Body" x="0" y="0" width="48" height="142" fill="#2A3B6A"/>
+<rect data-name="Shade" x="39" y="0" width="9" height="142" fill="#24345f"/>
+</g>
+<g data-name="Building" transform="translate(844 268)">
+<path data-name="Gable" d="M0 0C0 -12.9 12.9 -10.3 13.8 -25.8H29.2C30.1 -10.3 43 -12.9 43 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="12.9" y="-28.8" width="17.2" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="43" height="122" fill="#2A3B6A"/>
+<rect data-name="Shade" x="35" y="0" width="8" height="122" fill="#24345f"/>
+<path data-name="Windows" d="M11.7 14.0h4v6h-4zM27.3 14.0h4v6h-4zM27.3 30.0h4v6h-4zM11.7 46.0h4v6h-4zM11.7 62.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(886 233)">
+<path data-name="Gable" d="M0 0C0 -8.1 8.1 -6.5 8.6 -16.2H18.4C18.9 -6.5 27 -8.1 27 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="8.1" y="-19.2" width="10.8" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="27" height="157" fill="#2A3B6A"/>
+<rect data-name="Shade" x="21" y="0" width="6" height="157" fill="#24345f"/>
+<path data-name="Windows" d="M11.5 14.0h4v6h-4zM11.5 46.0h4v6h-4zM11.5 62.0h4v6h-4zM11.5 78.0h4v6h-4zM11.5 94.0h4v6h-4zM11.5 126.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(910 257)">
+<path data-name="Gable" d="M0 0L21.0 -33.6L42 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M5.0 -25.5L21.0 -35.6L37.0 -25.5L21.0 -28.6Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="42" height="133" fill="#2A3B6A"/>
+<rect data-name="Shade" x="34" y="0" width="8" height="133" fill="#24345f"/>
+<path data-name="Windows" d="M11.3 14.0h4v6h-4zM26.7 30.0h4v6h-4zM11.3 46.0h4v6h-4zM11.3 62.0h4v6h-4zM26.7 62.0h4v6h-4zM26.7 78.0h4v6h-4zM11.3 94.0h4v6h-4zM26.7 94.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(946 241)">
+<path data-name="Spire" d="M7.0 0L23.5 -112.8L39.9 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M16.9 -67.7L23.5 -113.8L30.1 -67.7L23.5 -76.7Z" fill="#7484ad"/>
+<rect data-name="Cross" x="22.5" y="-126.8" width="2" height="14" fill="#2A3B6A"/>
+<rect data-name="Cross" x="18.5" y="-122.8" width="10" height="2" fill="#2A3B6A"/>
+<rect data-name="Body" x="0" y="0" width="47" height="149" fill="#2A3B6A"/>
+<rect data-name="Shade" x="39" y="0" width="8" height="149" fill="#24345f"/>
+</g>
+<g data-name="Building" transform="translate(994 240)">
+<path data-name="Gable" d="M0 0L13.5 -21.6L27 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.2 -16.4L13.5 -23.6L23.8 -16.4L13.5 -16.6Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="27" height="150" fill="#2A3B6A"/>
+<rect data-name="Shade" x="21" y="0" width="6" height="150" fill="#24345f"/>
+<path data-name="Windows" d="M11.5 94.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1023 238)">
+<path data-name="Cap" d="M-4 0L25.0 -45.0L54 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M10.0 -27.5L25.0 -46.0L40.0 -27.5Z" fill="#7484ad"/>
+<circle data-name="Clock" cx="25.0" cy="26" r="14.0" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="50" height="152" fill="#2A3B6A"/>
+<rect data-name="Shade" x="41" y="0" width="9" height="152" fill="#24345f"/>
+<path data-name="Windows" d="M23.0 50.0h4v6h-4zM36.5 50.0h4v6h-4zM9.5 66.0h4v6h-4zM23.0 66.0h4v6h-4zM23.0 82.0h4v6h-4zM9.5 98.0h4v6h-4zM23.0 98.0h4v6h-4zM23.0 114.0h4v6h-4zM36.5 114.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1070 213)">
+<path data-name="Gable" d="M0 0C0 -13.8 13.8 -11.0 14.7 -27.6H31.3C32.2 -11.0 46 -13.8 46 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="13.8" y="-30.6" width="18.4" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="46" height="177" fill="#2A3B6A"/>
+<rect data-name="Shade" x="38" y="0" width="8" height="177" fill="#24345f"/>
+<path data-name="Windows" d="M21.0 14.0h4v6h-4zM33.5 14.0h4v6h-4zM8.5 30.0h4v6h-4zM21.0 30.0h4v6h-4zM33.5 30.0h4v6h-4zM8.5 46.0h4v6h-4zM21.0 46.0h4v6h-4zM21.0 62.0h4v6h-4zM8.5 78.0h4v6h-4zM33.5 78.0h4v6h-4zM8.5 94.0h4v6h-4zM33.5 94.0h4v6h-4zM8.5 110.0h4v6h-4zM21.0 110.0h4v6h-4zM21.0 126.0h4v6h-4zM33.5 126.0h4v6h-4zM21.0 142.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1116 249)">
+<path data-name="Gable" d="M0 0L13.5 -21.6L27 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.2 -16.4L13.5 -23.6L23.8 -16.4L13.5 -16.6Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="27" height="141" fill="#2A3B6A"/>
+<rect data-name="Shade" x="21" y="0" width="6" height="141" fill="#24345f"/>
+<path data-name="Windows" d="M11.5 30.0h4v6h-4zM11.5 78.0h4v6h-4zM11.5 94.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1137 220)">
+<path data-name="Cap" d="M-4 0L26.0 -46.8L56 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M10.4 -28.6L26.0 -47.8L41.6 -28.6Z" fill="#7484ad"/>
+<circle data-name="Clock" cx="26.0" cy="26" r="14.6" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="52" height="170" fill="#2A3B6A"/>
+<rect data-name="Shade" x="43" y="0" width="9" height="170" fill="#24345f"/>
+<path data-name="Windows" d="M10.0 50.0h4v6h-4zM24.0 50.0h4v6h-4zM38.0 50.0h4v6h-4zM24.0 66.0h4v6h-4zM10.0 82.0h4v6h-4zM24.0 82.0h4v6h-4zM24.0 98.0h4v6h-4zM38.0 98.0h4v6h-4zM10.0 114.0h4v6h-4zM10.0 130.0h4v6h-4zM38.0 130.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1184 239)">
+<path data-name="Gable" d="M0 0C0 -13.8 13.8 -11.0 14.7 -27.6H31.3C32.2 -11.0 46 -13.8 46 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="13.8" y="-30.6" width="18.4" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="46" height="151" fill="#2A3B6A"/>
+<rect data-name="Shade" x="38" y="0" width="8" height="151" fill="#24345f"/>
+<path data-name="Windows" d="M8.5 14.0h4v6h-4zM21.0 14.0h4v6h-4zM33.5 14.0h4v6h-4zM8.5 30.0h4v6h-4zM21.0 30.0h4v6h-4zM8.5 46.0h4v6h-4zM33.5 46.0h4v6h-4zM21.0 62.0h4v6h-4zM33.5 62.0h4v6h-4zM8.5 78.0h4v6h-4zM21.0 78.0h4v6h-4zM33.5 78.0h4v6h-4zM8.5 94.0h4v6h-4zM21.0 110.0h4v6h-4zM33.5 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1228 214)">
+<path data-name="Cap" d="M-4 0L27.5 -49.5L59 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M11.0 -30.3L27.5 -50.6L44.0 -30.3Z" fill="#7484ad"/>
+<circle data-name="Clock" cx="27.5" cy="26" r="15.4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="55" height="176" fill="#2A3B6A"/>
+<rect data-name="Shade" x="45" y="0" width="10" height="176" fill="#24345f"/>
+<path data-name="Windows" d="M25.5 50.0h4v6h-4zM40.2 50.0h4v6h-4zM25.5 66.0h4v6h-4zM25.5 82.0h4v6h-4zM25.5 98.0h4v6h-4zM40.2 98.0h4v6h-4zM25.5 114.0h4v6h-4zM40.2 114.0h4v6h-4zM10.8 130.0h4v6h-4zM10.8 146.0h4v6h-4zM25.5 146.0h4v6h-4zM40.2 146.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1285 218)">
+<path data-name="Gable" d="M0 0C0 -13.8 13.8 -11.0 14.7 -27.6H31.3C32.2 -11.0 46 -13.8 46 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="13.8" y="-30.6" width="18.4" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="46" height="172" fill="#2A3B6A"/>
+<rect data-name="Shade" x="38" y="0" width="8" height="172" fill="#24345f"/>
+<path data-name="Windows" d="M21.0 14.0h4v6h-4zM33.5 14.0h4v6h-4zM8.5 30.0h4v6h-4zM33.5 30.0h4v6h-4zM8.5 62.0h4v6h-4zM21.0 62.0h4v6h-4zM8.5 78.0h4v6h-4zM21.0 78.0h4v6h-4zM33.5 78.0h4v6h-4zM21.0 94.0h4v6h-4zM8.5 110.0h4v6h-4zM8.5 126.0h4v6h-4zM21.0 126.0h4v6h-4zM8.5 142.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1334 203)">
+<path data-name="Gable" d="M0 0C0 -8.1 8.1 -6.5 8.6 -16.2H18.4C18.9 -6.5 27 -8.1 27 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="8.1" y="-19.2" width="10.8" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="27" height="187" fill="#2A3B6A"/>
+<rect data-name="Shade" x="21" y="0" width="6" height="187" fill="#24345f"/>
+<path data-name="Windows" d="M11.5 14.0h4v6h-4zM11.5 30.0h4v6h-4zM11.5 46.0h4v6h-4zM11.5 78.0h4v6h-4zM11.5 94.0h4v6h-4zM11.5 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1364 221)">
+<path data-name="Spire" d="M6.3 0L21.0 -100.8L35.7 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M15.1 -60.5L21.0 -101.8L26.9 -60.5L21.0 -68.5Z" fill="#7484ad"/>
+<rect data-name="Cross" x="20.0" y="-114.8" width="2" height="14" fill="#2A3B6A"/>
+<rect data-name="Cross" x="16.0" y="-110.8" width="10" height="2" fill="#2A3B6A"/>
+<rect data-name="Body" x="0" y="0" width="42" height="169" fill="#2A3B6A"/>
+<rect data-name="Shade" x="34" y="0" width="8" height="169" fill="#24345f"/>
+</g>
+<g data-name="Building" transform="translate(1410 279)">
+<path data-name="Gable" d="M0 0C0 -10.5 10.5 -8.4 11.2 -21.0H23.8C24.5 -8.4 35 -10.5 35 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="10.5" y="-24.0" width="14.0" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="35" height="111" fill="#2A3B6A"/>
+<rect data-name="Shade" x="29" y="0" width="6" height="111" fill="#24345f"/>
+<path data-name="Windows" d="M22.0 14.0h4v6h-4zM9.0 30.0h4v6h-4zM9.0 46.0h4v6h-4zM9.0 62.0h4v6h-4zM9.0 78.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1443 217)">
+<path data-name="Gable" d="M0 0L16.0 -25.6L32 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.8 -19.5L16.0 -27.6L28.2 -19.5L16.0 -20.6Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="32" height="173" fill="#2A3B6A"/>
+<rect data-name="Shade" x="26" y="0" width="6" height="173" fill="#24345f"/>
+<path data-name="Windows" d="M14.0 30.0h4v6h-4zM14.0 46.0h4v6h-4zM14.0 78.0h4v6h-4zM14.0 126.0h4v6h-4zM14.0 142.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1478 217)">
+<path data-name="Gable" d="M0 0L20.0 -32.0L40 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M4.8 -24.3L20.0 -34.0L35.2 -24.3L20.0 -27.0Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="40" height="173" fill="#2A3B6A"/>
+<rect data-name="Shade" x="33" y="0" width="7" height="173" fill="#24345f"/>
+<path data-name="Windows" d="M25.3 14.0h4v6h-4zM10.7 30.0h4v6h-4zM10.7 46.0h4v6h-4zM25.3 46.0h4v6h-4zM25.3 62.0h4v6h-4zM25.3 78.0h4v6h-4zM10.7 94.0h4v6h-4zM25.3 94.0h4v6h-4zM10.7 110.0h4v6h-4zM25.3 110.0h4v6h-4zM10.7 126.0h4v6h-4zM25.3 126.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1522 237)">
+<path data-name="Gable" d="M0 0L22.0 -35.2L44 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M5.3 -26.8L22.0 -37.2L38.7 -26.8L22.0 -30.2Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="44" height="153" fill="#2A3B6A"/>
+<rect data-name="Shade" x="36" y="0" width="8" height="153" fill="#24345f"/>
+<path data-name="Windows" d="M12.0 14.0h4v6h-4zM28.0 14.0h4v6h-4zM28.0 30.0h4v6h-4zM28.0 46.0h4v6h-4zM12.0 62.0h4v6h-4zM12.0 78.0h4v6h-4zM12.0 110.0h4v6h-4zM28.0 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1564 271)">
+<path data-name="Gable" d="M0 0C0 -12.3 12.3 -9.8 13.1 -24.6H27.9C28.7 -9.8 41 -12.3 41 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="12.3" y="-27.6" width="16.4" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="41" height="119" fill="#2A3B6A"/>
+<rect data-name="Shade" x="34" y="0" width="7" height="119" fill="#24345f"/>
+<path data-name="Windows" d="M11.0 14.0h4v6h-4zM26.0 14.0h4v6h-4zM11.0 30.0h4v6h-4zM26.0 30.0h4v6h-4zM11.0 46.0h4v6h-4zM11.0 62.0h4v6h-4zM26.0 62.0h4v6h-4zM11.0 78.0h4v6h-4zM26.0 78.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1602 259)">
+<path data-name="Gable" d="M0.0 0.0 L0.0 -7.7 L6.1 -7.7 L6.1 -14.2 L12.3 -14.2 L12.3 -20.6 L18.4 -20.6 L18.4 -25.8 L24.6 -25.8 L24.6 -20.6 L30.7 -20.6 L30.7 -14.2 L36.9 -14.2 L36.9 -7.7 L43.0 -7.7 L43.0 0.0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="-1.0" y="-10.2" width="8.1" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="5.1" y="-16.7" width="8.1" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="11.3" y="-23.1" width="8.1" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="17.4" y="-28.3" width="8.1" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="23.6" y="-23.1" width="8.1" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="29.7" y="-16.7" width="8.1" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="35.9" y="-10.2" width="8.1" height="3" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="43" height="131" fill="#2A3B6A"/>
+<rect data-name="Shade" x="35" y="0" width="8" height="131" fill="#24345f"/>
+<path data-name="Windows" d="M11.7 14.0h4v6h-4zM27.3 14.0h4v6h-4zM11.7 30.0h4v6h-4zM27.3 30.0h4v6h-4zM11.7 46.0h4v6h-4zM27.3 46.0h4v6h-4zM11.7 62.0h4v6h-4zM27.3 62.0h4v6h-4zM11.7 78.0h4v6h-4zM27.3 78.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1639 242)">
+<path data-name="Gable" d="M0.0 0.0 L0.0 -5.8 L4.6 -5.8 L4.6 -10.6 L9.1 -10.6 L9.1 -15.4 L13.7 -15.4 L13.7 -19.2 L18.3 -19.2 L18.3 -15.4 L22.9 -15.4 L22.9 -10.6 L27.4 -10.6 L27.4 -5.8 L32.0 -5.8 L32.0 0.0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="-1.0" y="-8.3" width="6.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="3.6" y="-13.1" width="6.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="8.1" y="-17.9" width="6.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="12.7" y="-21.7" width="6.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="17.3" y="-17.9" width="6.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="21.9" y="-13.1" width="6.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="26.4" y="-8.3" width="6.6" height="3" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="32" height="148" fill="#2A3B6A"/>
+<rect data-name="Shade" x="26" y="0" width="6" height="148" fill="#24345f"/>
+<path data-name="Windows" d="M14.0 14.0h4v6h-4zM14.0 46.0h4v6h-4zM14.0 78.0h4v6h-4zM14.0 94.0h4v6h-4zM14.0 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1665 207)">
+<path data-name="Gable" d="M0.0 0.0 L0.0 -5.6 L4.4 -5.6 L4.4 -10.2 L8.9 -10.2 L8.9 -14.9 L13.3 -14.9 L13.3 -18.6 L17.7 -18.6 L17.7 -14.9 L22.1 -14.9 L22.1 -10.2 L26.6 -10.2 L26.6 -5.6 L31.0 -5.6 L31.0 0.0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="-1.0" y="-8.1" width="6.4" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="3.4" y="-12.7" width="6.4" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="7.9" y="-17.4" width="6.4" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="12.3" y="-21.1" width="6.4" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="16.7" y="-17.4" width="6.4" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="21.1" y="-12.7" width="6.4" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="25.6" y="-8.1" width="6.4" height="3" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="31" height="183" fill="#2A3B6A"/>
+<rect data-name="Shade" x="25" y="0" width="6" height="183" fill="#24345f"/>
+<path data-name="Windows" d="M13.5 14.0h4v6h-4zM13.5 78.0h4v6h-4zM13.5 94.0h4v6h-4zM13.5 110.0h4v6h-4zM13.5 126.0h4v6h-4zM13.5 142.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1695 208)">
+<path data-name="Gable" d="M0 0L17.0 -27.2L34 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M4.1 -20.7L17.0 -29.2L29.9 -20.7L17.0 -22.2Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="34" height="182" fill="#2A3B6A"/>
+<rect data-name="Shade" x="28" y="0" width="6" height="182" fill="#24345f"/>
+<path data-name="Windows" d="M8.7 14.0h4v6h-4zM21.3 14.0h4v6h-4zM21.3 30.0h4v6h-4zM8.7 46.0h4v6h-4zM21.3 46.0h4v6h-4zM8.7 62.0h4v6h-4zM21.3 78.0h4v6h-4zM8.7 94.0h4v6h-4zM8.7 110.0h4v6h-4zM21.3 110.0h4v6h-4zM8.7 126.0h4v6h-4zM8.7 142.0h4v6h-4zM21.3 142.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1726 210)">
+<path data-name="Cap" d="M-4 0L23.0 -41.4L50 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M9.2 -25.3L23.0 -42.3L36.8 -25.3Z" fill="#7484ad"/>
+<circle data-name="Clock" cx="23.0" cy="26" r="12.9" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="46" height="180" fill="#2A3B6A"/>
+<rect data-name="Shade" x="38" y="0" width="8" height="180" fill="#24345f"/>
+<path data-name="Windows" d="M8.5 50.0h4v6h-4zM21.0 50.0h4v6h-4zM33.5 50.0h4v6h-4zM8.5 66.0h4v6h-4zM21.0 66.0h4v6h-4zM33.5 66.0h4v6h-4zM8.5 82.0h4v6h-4zM21.0 82.0h4v6h-4zM8.5 98.0h4v6h-4zM21.0 98.0h4v6h-4zM33.5 98.0h4v6h-4zM8.5 114.0h4v6h-4zM21.0 114.0h4v6h-4zM8.5 130.0h4v6h-4zM21.0 130.0h4v6h-4zM33.5 130.0h4v6h-4zM33.5 146.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1769 267)">
+<path data-name="Spire" d="M6.1 0L20.5 -98.4L34.9 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M14.8 -59.0L20.5 -99.4L26.2 -59.0L20.5 -66.9Z" fill="#7484ad"/>
+<rect data-name="Cross" x="19.5" y="-112.4" width="2" height="14" fill="#2A3B6A"/>
+<rect data-name="Cross" x="15.5" y="-108.4" width="10" height="2" fill="#2A3B6A"/>
+<rect data-name="Body" x="0" y="0" width="41" height="123" fill="#2A3B6A"/>
+<rect data-name="Shade" x="34" y="0" width="7" height="123" fill="#24345f"/>
+</g>
+<g data-name="Building" transform="translate(1809 272)">
+<path data-name="Gable" d="M0 0C0 -13.2 13.2 -10.6 14.1 -26.4H29.9C30.8 -10.6 44 -13.2 44 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="13.2" y="-29.4" width="17.6" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="44" height="118" fill="#2A3B6A"/>
+<rect data-name="Shade" x="36" y="0" width="8" height="118" fill="#24345f"/>
+<path data-name="Windows" d="M12.0 14.0h4v6h-4zM28.0 14.0h4v6h-4zM28.0 46.0h4v6h-4zM28.0 62.0h4v6h-4zM12.0 78.0h4v6h-4zM28.0 78.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1851 246)">
+<path data-name="Gable" d="M0 0C0 -7.8 7.8 -6.2 8.3 -15.6H17.7C18.2 -6.2 26 -7.8 26 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="7.8" y="-18.6" width="10.4" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="26" height="144" fill="#2A3B6A"/>
+<rect data-name="Shade" x="20" y="0" width="6" height="144" fill="#24345f"/>
+<path data-name="Windows" d="M11.0 14.0h4v6h-4zM11.0 30.0h4v6h-4zM11.0 62.0h4v6h-4zM11.0 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1874 260)">
+<path data-name="Spire" d="M8.2 0L27.5 -132.0L46.8 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M19.8 -79.2L27.5 -133.0L35.2 -79.2L27.5 -89.8Z" fill="#7484ad"/>
+<rect data-name="Cross" x="26.5" y="-146.0" width="2" height="14" fill="#2A3B6A"/>
+<rect data-name="Cross" x="22.5" y="-142.0" width="10" height="2" fill="#2A3B6A"/>
+<rect data-name="Body" x="0" y="0" width="55" height="130" fill="#2A3B6A"/>
+<rect data-name="Shade" x="45" y="0" width="10" height="130" fill="#24345f"/>
+</g>
+<g data-name="Building" transform="translate(1929 226)">
+<path data-name="Gable" d="M0 0C0 -11.1 11.1 -8.9 11.8 -22.2H25.2C25.9 -8.9 37 -11.1 37 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="11.1" y="-25.2" width="14.8" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="37" height="164" fill="#2A3B6A"/>
+<rect data-name="Shade" x="30" y="0" width="7" height="164" fill="#24345f"/>
+<path data-name="Windows" d="M9.7 14.0h4v6h-4zM23.3 46.0h4v6h-4zM23.3 62.0h4v6h-4zM9.7 78.0h4v6h-4zM23.3 78.0h4v6h-4zM9.7 94.0h4v6h-4zM23.3 94.0h4v6h-4zM9.7 110.0h4v6h-4zM9.7 126.0h4v6h-4zM23.3 126.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1970 233)">
+<path data-name="Gable" d="M0 0C0 -9.6 9.6 -7.7 10.2 -19.2H21.8C22.4 -7.7 32 -9.6 32 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="9.6" y="-22.2" width="12.8" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="32" height="157" fill="#2A3B6A"/>
+<rect data-name="Shade" x="26" y="0" width="6" height="157" fill="#24345f"/>
+<path data-name="Windows" d="M14.0 14.0h4v6h-4zM14.0 30.0h4v6h-4zM14.0 78.0h4v6h-4zM14.0 94.0h4v6h-4zM14.0 110.0h4v6h-4zM14.0 126.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(1999 239)">
+<path data-name="Gable" d="M0 0C0 -12.6 12.6 -10.1 13.4 -25.2H28.6C29.4 -10.1 42 -12.6 42 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="12.6" y="-28.2" width="16.8" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="42" height="151" fill="#2A3B6A"/>
+<rect data-name="Shade" x="34" y="0" width="8" height="151" fill="#24345f"/>
+<path data-name="Windows" d="M11.3 14.0h4v6h-4zM26.7 14.0h4v6h-4zM11.3 30.0h4v6h-4zM26.7 46.0h4v6h-4zM11.3 62.0h4v6h-4zM26.7 62.0h4v6h-4zM26.7 78.0h4v6h-4zM11.3 110.0h4v6h-4zM26.7 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2040 243)">
+<path data-name="Gable" d="M0 0L15.5 -24.8L31 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.7 -18.8L15.5 -26.8L27.3 -18.8L15.5 -19.8Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="31" height="147" fill="#2A3B6A"/>
+<rect data-name="Shade" x="25" y="0" width="6" height="147" fill="#24345f"/>
+<path data-name="Windows" d="M13.5 30.0h4v6h-4zM13.5 62.0h4v6h-4zM13.5 78.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2071 241)">
+<path data-name="Gable" d="M0 0L13.5 -21.6L27 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.2 -16.4L13.5 -23.6L23.8 -16.4L13.5 -16.6Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="27" height="149" fill="#2A3B6A"/>
+<rect data-name="Shade" x="21" y="0" width="6" height="149" fill="#24345f"/>
+<path data-name="Windows" d="M11.5 30.0h4v6h-4zM11.5 46.0h4v6h-4zM11.5 62.0h4v6h-4zM11.5 78.0h4v6h-4zM11.5 94.0h4v6h-4zM11.5 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2092 265)">
+<path data-name="Spire" d="M7.3 0L24.5 -117.6L41.6 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M17.6 -70.6L24.5 -118.6L31.4 -70.6L24.5 -80.0Z" fill="#7484ad"/>
+<rect data-name="Cross" x="23.5" y="-131.6" width="2" height="14" fill="#2A3B6A"/>
+<rect data-name="Cross" x="19.5" y="-127.6" width="10" height="2" fill="#2A3B6A"/>
+<rect data-name="Body" x="0" y="0" width="49" height="125" fill="#2A3B6A"/>
+<rect data-name="Shade" x="40" y="0" width="9" height="125" fill="#24345f"/>
+</g>
+<g data-name="Building" transform="translate(2145 280)">
+<path data-name="Gable" d="M0 0L22.5 -36.0L45 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M5.4 -27.4L22.5 -38.0L39.6 -27.4L22.5 -31.0Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="45" height="110" fill="#2A3B6A"/>
+<rect data-name="Shade" x="37" y="0" width="8" height="110" fill="#24345f"/>
+<path data-name="Windows" d="M12.3 14.0h4v6h-4zM28.7 62.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2190 208)">
+<path data-name="Gable" d="M0.0 0.0 L0.0 -7.6 L6.0 -7.6 L6.0 -13.9 L12.0 -13.9 L12.0 -20.2 L18.0 -20.2 L18.0 -25.2 L24.0 -25.2 L24.0 -20.2 L30.0 -20.2 L30.0 -13.9 L36.0 -13.9 L36.0 -7.6 L42.0 -7.6 L42.0 0.0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="-1.0" y="-10.1" width="8.0" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="5.0" y="-16.4" width="8.0" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="11.0" y="-22.7" width="8.0" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="17.0" y="-27.7" width="8.0" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="23.0" y="-22.7" width="8.0" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="29.0" y="-16.4" width="8.0" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="35.0" y="-10.1" width="8.0" height="3" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="42" height="182" fill="#2A3B6A"/>
+<rect data-name="Shade" x="34" y="0" width="8" height="182" fill="#24345f"/>
+<path data-name="Windows" d="M11.3 14.0h4v6h-4zM11.3 30.0h4v6h-4zM26.7 30.0h4v6h-4zM11.3 46.0h4v6h-4zM11.3 62.0h4v6h-4zM11.3 78.0h4v6h-4zM26.7 78.0h4v6h-4zM11.3 94.0h4v6h-4zM11.3 110.0h4v6h-4zM11.3 126.0h4v6h-4zM11.3 142.0h4v6h-4zM26.7 142.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2236 250)">
+<path data-name="Gable" d="M0 0L13.0 -20.8L26 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.1 -15.8L13.0 -22.8L22.9 -15.8L13.0 -15.8Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="26" height="140" fill="#2A3B6A"/>
+<rect data-name="Shade" x="20" y="0" width="6" height="140" fill="#24345f"/>
+<path data-name="Windows" d="M11.0 14.0h4v6h-4zM11.0 30.0h4v6h-4zM11.0 46.0h4v6h-4zM11.0 94.0h4v6h-4zM11.0 110.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2256 279)">
+<path data-name="Gable" d="M0 0L13.0 -20.8L26 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.1 -15.8L13.0 -22.8L22.9 -15.8L13.0 -15.8Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="26" height="111" fill="#2A3B6A"/>
+<rect data-name="Shade" x="20" y="0" width="6" height="111" fill="#24345f"/>
+<path data-name="Windows" d="M11.0 14.0h4v6h-4zM11.0 46.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2276 232)">
+<path data-name="Gable" d="M0 0L14.5 -23.2L29 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M3.5 -17.6L14.5 -25.2L25.5 -17.6L14.5 -18.2Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="29" height="158" fill="#2A3B6A"/>
+<rect data-name="Shade" x="23" y="0" width="6" height="158" fill="#24345f"/>
+<path data-name="Windows" d="M12.5 46.0h4v6h-4zM12.5 94.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2300 279)">
+<path data-name="Gable" d="M0 0L22.0 -35.2L44 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M5.3 -26.8L22.0 -37.2L38.7 -26.8L22.0 -30.2Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="44" height="111" fill="#2A3B6A"/>
+<rect data-name="Shade" x="36" y="0" width="8" height="111" fill="#24345f"/>
+<path data-name="Windows" d="M28.0 14.0h4v6h-4zM12.0 30.0h4v6h-4zM12.0 62.0h4v6h-4zM12.0 78.0h4v6h-4zM28.0 78.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2340 264)">
+<path data-name="Gable" d="M0 0C0 -13.2 13.2 -10.6 14.1 -26.4H29.9C30.8 -10.6 44 -13.2 44 0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="13.2" y="-29.4" width="17.6" height="4" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="44" height="126" fill="#2A3B6A"/>
+<rect data-name="Shade" x="36" y="0" width="8" height="126" fill="#24345f"/>
+<path data-name="Windows" d="M12.0 14.0h4v6h-4zM28.0 14.0h4v6h-4zM12.0 30.0h4v6h-4zM12.0 46.0h4v6h-4zM28.0 46.0h4v6h-4zM12.0 62.0h4v6h-4zM28.0 62.0h4v6h-4zM28.0 78.0h4v6h-4zM12.0 94.0h4v6h-4zM28.0 94.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2381 267)">
+<path data-name="Gable" d="M0 0L21.0 -33.6L42 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M5.0 -25.5L21.0 -35.6L37.0 -25.5L21.0 -28.6Z" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="42" height="123" fill="#2A3B6A"/>
+<rect data-name="Shade" x="34" y="0" width="8" height="123" fill="#24345f"/>
+<path data-name="Windows" d="M11.3 14.0h4v6h-4zM26.7 14.0h4v6h-4zM11.3 46.0h4v6h-4zM11.3 62.0h4v6h-4zM26.7 78.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2427 211)">
+<path data-name="Gable" d="M0.0 0.0 L0.0 -7.0 L5.6 -7.0 L5.6 -12.9 L11.1 -12.9 L11.1 -18.7 L16.7 -18.7 L16.7 -23.4 L22.3 -23.4 L22.3 -18.7 L27.9 -18.7 L27.9 -12.9 L33.4 -12.9 L33.4 -7.0 L39.0 -7.0 L39.0 0.0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="-1.0" y="-9.5" width="7.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="4.6" y="-15.4" width="7.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="10.1" y="-21.2" width="7.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="15.7" y="-25.9" width="7.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="21.3" y="-21.2" width="7.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="26.9" y="-15.4" width="7.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="32.4" y="-9.5" width="7.6" height="3" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="39" height="179" fill="#2A3B6A"/>
+<rect data-name="Shade" x="32" y="0" width="7" height="179" fill="#24345f"/>
+<path data-name="Windows" d="M24.7 14.0h4v6h-4zM24.7 46.0h4v6h-4zM10.3 78.0h4v6h-4zM24.7 78.0h4v6h-4zM10.3 94.0h4v6h-4zM24.7 110.0h4v6h-4zM10.3 126.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2462 256)">
+<path data-name="Spire" d="M8.1 0L27.0 -129.6L45.9 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M19.4 -77.8L27.0 -130.6L34.6 -77.8L27.0 -88.1Z" fill="#7484ad"/>
+<rect data-name="Cross" x="26.0" y="-143.6" width="2" height="14" fill="#2A3B6A"/>
+<rect data-name="Cross" x="22.0" y="-139.6" width="10" height="2" fill="#2A3B6A"/>
+<rect data-name="Body" x="0" y="0" width="54" height="134" fill="#2A3B6A"/>
+<rect data-name="Shade" x="44" y="0" width="10" height="134" fill="#24345f"/>
+</g>
+<g data-name="Building" transform="translate(2512 207)">
+<path data-name="Cap" d="M-4 0L26.0 -46.8L56 0Z" fill="#2A3B6A"/>
+<path data-name="Snow" d="M10.4 -28.6L26.0 -47.8L41.6 -28.6Z" fill="#7484ad"/>
+<circle data-name="Clock" cx="26.0" cy="26" r="14.6" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="52" height="183" fill="#2A3B6A"/>
+<rect data-name="Shade" x="43" y="0" width="9" height="183" fill="#24345f"/>
+<path data-name="Windows" d="M10.0 50.0h4v6h-4zM38.0 50.0h4v6h-4zM10.0 66.0h4v6h-4zM38.0 66.0h4v6h-4zM10.0 82.0h4v6h-4zM38.0 82.0h4v6h-4zM10.0 98.0h4v6h-4zM24.0 114.0h4v6h-4zM38.0 114.0h4v6h-4zM10.0 130.0h4v6h-4zM24.0 130.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+<g data-name="Building" transform="translate(2559 229)">
+<path data-name="Gable" d="M0.0 0.0 L0.0 -8.3 L6.6 -8.3 L6.6 -15.2 L13.1 -15.2 L13.1 -22.1 L19.7 -22.1 L19.7 -27.6 L26.3 -27.6 L26.3 -22.1 L32.9 -22.1 L32.9 -15.2 L39.4 -15.2 L39.4 -8.3 L46.0 -8.3 L46.0 0.0Z" fill="#2A3B6A"/>
+<rect data-name="Snow" x="-1.0" y="-10.8" width="8.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="5.6" y="-17.7" width="8.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="12.1" y="-24.6" width="8.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="18.7" y="-30.1" width="8.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="25.3" y="-24.6" width="8.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="31.9" y="-17.7" width="8.6" height="3" fill="#7484ad"/>
+<rect data-name="Snow" x="38.4" y="-10.8" width="8.6" height="3" fill="#7484ad"/>
+<rect data-name="Body" x="0" y="0" width="46" height="161" fill="#2A3B6A"/>
+<rect data-name="Shade" x="38" y="0" width="8" height="161" fill="#24345f"/>
+<path data-name="Windows" d="M8.5 14.0h4v6h-4zM33.5 14.0h4v6h-4zM21.0 30.0h4v6h-4zM33.5 30.0h4v6h-4zM8.5 46.0h4v6h-4zM8.5 62.0h4v6h-4zM33.5 62.0h4v6h-4zM21.0 78.0h4v6h-4zM8.5 94.0h4v6h-4zM21.0 94.0h4v6h-4zM21.0 110.0h4v6h-4zM33.5 110.0h4v6h-4zM33.5 126.0h4v6h-4z" fill="#8E86A0"/>
+</g>
+</svg>

@@ -158,6 +158,43 @@ const houses: House[] = (() => {
   return [...others.slice(0, neighboursLeft), main, ...others.slice(neighboursLeft)]
 })()
 
+// How the street looks: its sky, the hills in front of the city and the city's skyline,
+// each house's drawing, in its place along the street, and the road's colours. The
+// street's as Diwali has it to begin with; a festival can bring a look of its own, its
+// houses drawn on the same footprints, so their porches, doors and eaves are just where
+// these are, its hills along the same line, and its skyline laid out the same way, as
+// src/core/skyline.ts reads it
+type RoadColours = {footpath: number, joint: number, kerb: number, road: number, line: number}
+type StreetLook = {
+  sky: string
+  hills: string
+  skyline: {far: string, near: string}
+  houses: Record<HouseName, string>
+  // Whether the main house's pots are drawn again over its porch floor, as they're cut
+  // from the main house's drawing here (src/core/housePots.json)
+  pots: boolean
+  // What each house's plaque, and the house picker, call it, if not its name in the
+  // game's language
+  names?: Record<HouseName, string>
+  road?: RoadColours
+  // The house picker's background, as CSS, if not Diwali's warm glow under the night
+  pickerBackground?: string
+}
+
+const streetLook: StreetLook = {
+  sky: skyUrl,
+  hills: hillsUrl,
+  skyline: skylineUrls,
+  houses: Object.fromEntries(houses.map(({name, url}) => [name, url])) as Record<HouseName, string>,
+  pots: true,
+}
+
+// The street's houses as a look has them drawn
+const housesFor = (look: StreetLook): House[] => houses.map(house => ({...house, url: look.houses[house.name]}))
+
+// The main house, by its place along the street, which the player has to begin with
+const mainHouse = houses.findIndex(({name}) => name === "deepaNiwas")
+
 // The scenery, from 400 left of the first house to 400 right of the last
 const scenery = {
   left: Math.min(drawnLeft, houses[0].left - 400),
@@ -198,14 +235,18 @@ const coverScale = (width: number, height: number) => Math.max(width / sceneWidt
 const fitScale = (view: {width: number, height: number}, width: number, height: number) =>
   Math.max(coverScale(width, height), Math.min(width / view.width, height / view.height))
 
-// Every asset the background needs, to be loaded before it's created
-const backgroundAssets = [skyUrl, hillsUrl, ...Object.values(skylineUrls), ...houses.map(({url}) => url), ...housePotUrls]
+// Every asset a look of the street needs, to be loaded before it's created, and the
+// street's to begin with
+const lookAssets = (look: StreetLook) => [
+  look.sky, look.hills, ...Object.values(look.skyline), ...Object.values(look.houses), ...look.pots ? housePotUrls : [],
+]
+const backgroundAssets = lookAssets(streetLook)
 
 // The SVGs are rasterised once at load, so draw them at the size they'll be shown
 // on this screen to keep them sharp. The house is drawn for the closest zoom; the
 // sky, the hills and the skyline are capped to stay within texture limits, as little
 // of them shows up close. All are kept within quality.maxTextureWidth across
-const addBackgroundAssets = () => {
+const addBackgroundAssets = (look: StreetLook = streetLook) => {
   const {width, height} = window.screen
   const density = pixelDensity
   const skyResolution = Math.min(3, Math.ceil(density * coverScale(width, height)))
@@ -213,20 +254,25 @@ const addBackgroundAssets = () => {
   const widest = quality.maxTextureWidth
   const houseResolution = Math.min(4, Math.ceil(density * houseZoom), widest / houseSvg.width)
   const sceneryResolution = Math.min(skyResolution, widest / drawnWidth)
-  Assets.add({alias: skyUrl, src: skyUrl, data: {resolution: sceneryResolution}})
-  Assets.add({alias: hillsUrl, src: hillsUrl, data: {resolution: sceneryResolution}})
+  // Each only once, as a look can share some with another
+  const add = (url: string, resolution: number) => {
+    if (!Assets.resolver.hasKey(url)) {
+      Assets.add({alias: url, src: url, data: {resolution}})
+    }
+  }
+  add(look.sky, sceneryResolution)
+  add(look.hills, sceneryResolution)
   const skylineResolution = Math.min(skyResolution * skylineScale, widest / skylineSize.width)
-  Object.values(skylineUrls).forEach(url => Assets.add({alias: url, src: url, data: {resolution: skylineResolution}}))
-  Assets.add({alias: houseUrl, src: houseUrl, data: {resolution: houseResolution}})
-  housePotUrls.forEach(url => Assets.add({alias: url, src: url, data: {resolution: houseResolution}}))
+  Object.values(look.skyline).forEach(url => add(url, skylineResolution))
+  add(look.houses.deepaNiwas, houseResolution)
+  if (look.pots) {
+    housePotUrls.forEach(url => add(url, houseResolution))
+  }
   // The other houses are drawn in scene units, so to be as sharp as the main house is,
   // which is drawn smaller, they're drawn at as many pixels a scene unit as it is,
   // and no more, as each takes a good deal of memory on a phone
   const mainPerUnit = houseResolution * houseScale
-  neighbours.forEach(({url, size}) => {
-    const resolution = Math.min(4, mainPerUnit, widest / size.width)
-    Assets.add({alias: url, src: url, data: {resolution}})
-  })
+  neighbours.forEach(({name, size}) => add(look.houses[name], Math.min(4, mainPerUnit, widest / size.width)))
 }
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3
@@ -252,11 +298,13 @@ type PressHandler = (at: PointData, e: FederatedPointerEvent) => boolean
 // The night sky with the house in it, under a camera that can be panned by dragging
 // the scenery or scrolling, and zoomed with zoomBy, a trackpad pinch (or Ctrl and the
 // wheel) or a two-finger pinch on touch screens, between seeing the whole scene and a
-// close-up of the porch. Expects backgroundAssets to have been loaded already
-const createBackground = (app: Application) => {
+// close-up of the porch, as a look has it drawn. Expects its assets to have been loaded
+// already
+const createBackground = (app: Application, look: StreetLook = streetLook) => {
+  const houses = housesFor(look)
   const container = new Container()
   const scene = new Container()
-  const sky = new Sprite(Assets.get<Texture>(skyUrl))
+  const sky = new Sprite(Assets.get<Texture>(look.sky))
   sky.x = drawnLeft
   scene.addChild(sky)
   // The skyline's two layers. The near one has whatever changes in it drawn over it too,
@@ -265,13 +313,13 @@ const createBackground = (app: Application) => {
   ;(["far", "near"] as const).forEach(layer => {
     skylineLayers[layer].position.set(skylineLeft, skylineTop)
     skylineLayers[layer].scale.set(skylineScale)
-    skylineLayers[layer].addChild(new Sprite(Assets.get<Texture>(skylineUrls[layer])))
+    skylineLayers[layer].addChild(new Sprite(Assets.get<Texture>(look.skyline[layer])))
     scene.addChild(skylineLayers[layer])
   })
   // The hills, along the whole street: repeated, every other one mirrored, so each
   // joins the next. And the ground below the scene, behind the bar: the hills' bottom
   // row, drawn on down
-  const hillsTexture = Assets.get<Texture>(hillsUrl)
+  const hillsTexture = Assets.get<Texture>(look.hills)
   const groundTexture = new Texture({
     source: hillsTexture.source, frame: new Rectangle(0, sceneHeight - 1, hillsTexture.width, 1),
   })
@@ -296,13 +344,13 @@ const createBackground = (app: Application) => {
     scene.addChild(sprite)
     return sprite
   })
-  const house = houseSprites[houses.findIndex(({url}) => url === houseUrl)]
+  const house = houseSprites[mainHouse]
   // Things placed in the scene, like diyas, so they move with the camera
   const decorations = new Container()
   scene.addChild(decorations)
   // Its pots again, over the rangoli drawn on the porch floor (src/festivals/diwali/rangoli.ts, at 1) and
   // under everything put on the porch, which is drawn by how far forward it is
-  housePots.forEach(({url, x, y}) => {
+  ;(look.pots ? housePots : []).forEach(({url, x, y}) => {
     const pot = new Sprite(Assets.get<Texture>(url))
     pot.position.copyFrom(fromHouseSvg(x, y))
     pot.scale.set(houseScale)
@@ -360,7 +408,7 @@ const createBackground = (app: Application) => {
   let panFrom: Point | undefined
   let onPress: PressHandler | undefined
   // The player's house, by its place along the street: the only one they can decorate
-  let home = houses.findIndex(({url}) => url === houseUrl)
+  let home = mainHouse
   const middleOf = (idx: number) => houses[idx].left + houses[idx].width / 2
   // What the camera's following, where it was last seen, how long it's been gone, and
   // where the camera was before, to go back to, or once it's going back, from where
@@ -615,6 +663,8 @@ const createBackground = (app: Application) => {
     container,
     decorations,
     house,
+    // How it's drawn
+    look,
     // Every house on the street, in the order they stand in, with its sprite
     houses: houses.map((house, idx) => ({...house, sprite: houseSprites[idx]})),
     layout,
@@ -747,5 +797,5 @@ const createBackground = (app: Application) => {
 
 type Background = ReturnType<typeof createBackground>
 
-export {addBackgroundAssets, backgroundAssets, createBackground, doorway, groundBelow, houses, houseUrl, isInside, porchFloor, porchPots, sceneHeight, sceneWidth, scenery, skylineUrls}
-export type {Background, House}
+export {addBackgroundAssets, backgroundAssets, createBackground, doorway, groundBelow, houses, housesFor, houseUrl, isInside, lookAssets, porchFloor, porchPots, sceneHeight, sceneWidth, scenery, skylineUrls, streetLook}
+export type {Background, House, RoadColours, StreetLook}

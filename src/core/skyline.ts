@@ -1,5 +1,5 @@
 import {Application, Container, Graphics, PointData, Sprite, Texture} from "pixi.js"
-import {Background, scenery, skylineUrls} from "./background"
+import {Background, scenery} from "./background"
 import {Lighting} from "./lighting"
 import {buildingsIn, createSkylineLights} from "./skylineLights"
 
@@ -99,10 +99,10 @@ const createSkyline = async (app: Application, background: Background, lighting:
   glows.addChild(glowShapes)
   covers.addChild(coverShapes)
 
-  const svg = new DOMParser().parseFromString(await (await fetch(skylineUrls.near)).text(), "image/svg+xml")
+  const svg = new DOMParser().parseFromString(await (await fetch(background.look.skyline.near)).text(), "image/svg+xml")
   // Fairy lights on all its buildings, in front of their windows, and on all the far
   // layer's too, wherever they aren't behind the near layer's
-  const farSvg = new DOMParser().parseFromString(await (await fetch(skylineUrls.far)).text(), "image/svg+xml")
+  const farSvg = new DOMParser().parseFromString(await (await fetch(background.look.skyline.far)).text(), "image/svg+xml")
   const fairyLights = [
     createSkylineLights(app, background, lighting, farSvg, {skyline: background.skylineFar, inFront: buildingsIn(svg)}),
     createSkylineLights(app, background, lighting, svg),

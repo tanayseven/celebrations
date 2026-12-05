@@ -16,9 +16,17 @@
 <!-- /for -->
 <!-- for christmas -->
 <title>Christmas Celebration</title>
-<meta name="description" content="Celebrate Christmas night on a house's porch: put up a tree with a star, baubles and presents, and hang fairy lights while the snow falls. Free, in 22 languages, in your browser or on Android, Windows, macOS and Linux.">
+<meta name="description" content="Celebrate Christmas night on a house's porch in a snowy European town: put up a tree with a star, baubles and presents, and hang fairy lights while the snow falls. Free, in 22 languages, in your browser or on Android, Windows, macOS and Linux.">
 <!-- /for -->
+<!-- for celebrations -->
+<link rel="icon" type="image/svg+xml" href="/favicon-celebrations.svg">
+<!-- /for -->
+<!-- for diwali -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<!-- /for -->
+<!-- for christmas -->
+<link rel="icon" type="image/svg+xml" href="/sprites/icons/christmas-tree.svg">
+<!-- /for -->
 <style>
   :root {
     color-scheme: dark;
@@ -318,6 +326,123 @@
     margin-bottom: 0.75rem;
   }
 </style>
+<!-- for celebrations -->
+<style>
+  /* celebrations.tanay.tech, for every festival, in no festival's colours: a midnight navy,
+     with gold as its sky shot's burst is */
+  :root {
+    --background: #0c1222;
+    --panel: #151d33;
+    --text: #eef1f7;
+    --muted: #a4aec2;
+    --highlight: #ffcc4d;
+    --glow: #ffcc4d;
+    --rule: #28324d;
+  }
+  header {
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 100%, rgba(255, 204, 77, 0.14), transparent 70%),
+      linear-gradient(#060a16, var(--background));
+  }
+  .recommended {
+    background: radial-gradient(ellipse 70% 80% at 50% 100%, rgba(255, 204, 77, 0.1), transparent 70%), var(--panel);
+  }
+</style>
+<!-- /for -->
+<!-- for christmas -->
+<style>
+  /* christmas.tanay.tech, snowy and European: a frosty night, snow white, berry red for
+     what to press, a serif title as on an old Christmas card, snow falling over the top of
+     the page and lying along its foot */
+  :root {
+    --background: #0b1a2e;
+    --panel: #12263f;
+    --text: #eef5fb;
+    --muted: #a9bfd6;
+    --highlight: #e4f1ff;
+    --glow: #cfe6ff;
+    --rule: #27405f;
+    --berry: #d23f4b;
+  }
+  header {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 5rem;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 100%, rgba(200, 225, 255, 0.18), transparent 70%),
+      linear-gradient(#050d1a, var(--background));
+  }
+  header > * {
+    position: relative;
+    z-index: 1;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -400px;
+    bottom: 0;
+    background-image:
+      radial-gradient(2.5px 2.5px at 30px 40px, rgba(255, 255, 255, 0.9) 50%, transparent 55%),
+      radial-gradient(2px 2px at 110px 120px, rgba(255, 255, 255, 0.75) 50%, transparent 55%),
+      radial-gradient(3px 3px at 170px 60px, rgba(255, 255, 255, 0.85) 50%, transparent 55%),
+      radial-gradient(1.5px 1.5px at 70px 170px, rgba(255, 255, 255, 0.6) 50%, transparent 55%),
+      radial-gradient(2px 2px at 150px 190px, rgba(255, 255, 255, 0.7) 50%, transparent 55%);
+    background-size: 200px 200px;
+    animation: snowfall 14s linear infinite;
+    pointer-events: none;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3.5rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34Q50 14 100 30T200 26T300 32T400 24V60H0Z' fill='%23dbe7f5' fill-opacity='0.16'/%3E%3Cpath d='M0 44Q60 26 120 40T240 38T400 36V60H0Z' fill='%23dbe7f5' fill-opacity='0.28'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  @keyframes snowfall {
+    to { transform: translateY(400px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    header::before { animation: none; }
+  }
+  header img {
+    filter: drop-shadow(0 0 1.5rem rgba(200, 225, 255, 0.55));
+  }
+  h1 {
+    font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 8vw, 4.4rem);
+    letter-spacing: 0.01em;
+    text-shadow: 0 0 1.5rem rgba(200, 225, 255, 0.45);
+  }
+  h2 {
+    font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  }
+  .button.primary {
+    background: var(--berry);
+    border-color: var(--berry);
+    color: #ffffff;
+    box-shadow: 0 0 1.5rem rgba(210, 63, 75, 0.35);
+  }
+  .file:hover, .file:focus-visible {
+    background: rgba(200, 225, 255, 0.08);
+  }
+  .platform.yours {
+    box-shadow: 0 0 1.25rem rgba(200, 225, 255, 0.15);
+  }
+  .platform.yours h3::after {
+    background: var(--berry);
+    color: #ffffff;
+  }
+  .recommended {
+    background: radial-gradient(ellipse 70% 80% at 50% 100%, rgba(200, 225, 255, 0.12), transparent 70%), var(--panel);
+  }
+</style>
+<!-- /for -->
 </head>
 <body>
 <header>
@@ -334,7 +459,7 @@
   <!-- for christmas -->
   <img src="/sprites/icons/christmas-tree.svg" alt="">
   <h1>Christmas Celebration</h1>
-  <p class="tagline">A house's porch on a snowy Christmas night, lit only by what you light on it. Put up a tree with a star, baubles and presents, and hang fairy lights.</p>
+  <p class="tagline">A house's porch on Christmas night in a snowy European town, lit only by what you light on it. Put up a tree with a star, baubles and presents, and hang fairy lights.</p>
   <!-- /for -->
   <div class="actions">
     <!-- for celebrations -->
@@ -358,7 +483,7 @@
   <!-- for celebrations -->
   <section class="festival" id="christmas" aria-labelledby="christmas-heading">
     <h2 id="christmas-heading"><img src="/sprites/icons/christmas-tree.svg" alt="">Christmas</h2>
-    <p class="intro">A snowy night on the street. Put up a tree on your porch and decorate it, leave presents under it, and hang fairy lights across the house.</p>
+    <p class="intro">A snowy night in a European town. Put up a tree on your porch and decorate it, leave presents under it, and hang fairy lights across the house.</p>
   <!-- /for -->
   <!-- for christmas -->
   <section>
@@ -375,7 +500,7 @@
         <figcaption>Hang strings of fairy lights across the house, in one colour or many.</figcaption>
       </figure>
       <figure>
-        <img src="/web/screenshots/christmas/3.png" width="1920" height="887" alt="The street at night, zoomed out, with a lit Christmas tree on every porch and snow falling" loading="lazy">
+        <img src="/web/screenshots/christmas/3.png" width="1920" height="887" alt="The snowy European street at night, zoomed out: a half-timbered house with a lit Christmas tree on its porch, the neighbours' trees and lights, and an old town of spires behind" loading="lazy">
         <figcaption>Snow falls all night, and the neighbours have their trees and lights up already.</figcaption>
       </figure>
     </div>
@@ -456,8 +581,8 @@
     <li><strong>A tree to decorate.</strong> Put a star on top, and hang up to 30 baubles in red, gold and blue.</li>
     <li><strong>Presents.</strong> Leave them round the foot of the tree.</li>
     <li><strong>Fairy lights.</strong> Strings across the house that sway in the wind, in one colour or many.</li>
-    <li><strong>Snow.</strong> It falls all night, drifting on the wind.</li>
-    <li><strong>A street of six houses.</strong> Pick yours to decorate; the neighbours have their trees and lights up already.</li>
+    <li><strong>Snow.</strong> It lies on the roofs, the hills and the old town, and falls all night, drifting on the wind.</li>
+    <li><strong>A European street.</strong> Pick a half-timbered house, an English cottage, a French house, an Italian villa, a Dutch house or an Alpine chalet to decorate; the neighbours have their trees and lights up already.</li>
     <li><strong>22 languages.</strong> Assamese to Urdu, each in its own script, Hinglish and Sanskrit included.</li>
     <li><strong>Photos.</strong> Take a picture of your porch and share it.</li>
     <li><strong>Private.</strong> No ads, no accounts and no tracking: it collects nothing.</li>

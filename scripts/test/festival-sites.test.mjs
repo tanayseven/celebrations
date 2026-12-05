@@ -21,7 +21,14 @@ let server
 let browser
 
 before(async () => {
-  server = await createServer({root, server: {host: "127.0.0.1", port, strictPort: true, allowedHosts: sites}, logLevel: "error"})
+  // A dependency cache of its own: node --test runs the test files at once, and dev servers
+  // sharing node_modules/.vite can trip over each other renaming it (ENOTEMPTY)
+  server = await createServer({
+    root,
+    cacheDir: "node_modules/.vite-festival-sites",
+    server: {host: "127.0.0.1", port, strictPort: true, allowedHosts: sites},
+    logLevel: "error",
+  })
   await server.listen()
   browser = await chromium.launch({
     headless: !process.env.HEADFUL,

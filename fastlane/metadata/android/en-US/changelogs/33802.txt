@@ -1,0 +1,8 @@
+• Post the CI's Discord messages as Celebrations CI, under the sky shot
+• Head celebrations.tanay.tech's home page with an animated sky shot
+• Link the Android app on Google Play from the home page
+• Play Diwali or Christmas straight from celebrations.tanay.tech
+• Greet each site's own festival in the home page footer
+• Give each site its own home page
+• Give Christmas and Diwali a section each on the home page
+• Test which festival each site opens into without a browser

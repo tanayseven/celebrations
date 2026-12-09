@@ -1,0 +1,2 @@
+• Update Node.js to v26.14.0 (#135)
+• Update dependency source-map-js to v1.3.0 (#134)

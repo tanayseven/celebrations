@@ -1,5 +1,7 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
+apply from: "variables.gradle"
+
 buildscript {
     
     repositories {
@@ -8,24 +10,19 @@ buildscript {
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.13.2'
+        // Capacitor's plugins, such as Filesystem, are compiled with Kotlin, so their build
+        // scripts need the Kotlin Gradle plugin, at the version variables.gradle names
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
 
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
 }
 
-apply from: "variables.gradle"
-
 allprojects {
     repositories {
         google()
         mavenCentral()
-    }
-    // The Capacitor CLI's generated Cordova plugins build script calls this hook
-    // unconditionally, and Gradle 9 fails on an undefined property. Default it to a
-    // no-op so the call succeeds; a plugin that defines it still overrides this.
-    ext {
-        cdvPluginPostBuildExtras = {}
     }
 }
 

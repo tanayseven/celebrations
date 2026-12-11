@@ -154,7 +154,7 @@ will serve that build locally.
 
 ## Android
 
-The app is wrapped for Android with [Capacitor](https://capacitorjs.com) 8 (which needs Node 22 or newer), in `android/`. It always runs in landscape, turning between either way round with the device but never into portrait, on tablets and foldables too, and it can't be put in split screen. It has no internet permission: the manifest removes it, so no plugin can add it back. Its only permission is to vibrate, for the feedback below. It needs the Android SDK, with `ANDROID_HOME` pointing at it, and JDK 21, which mise installs.
+The app is wrapped for Android with [Capacitor](https://capacitorjs.com) 9 (which needs Node 24 or newer), in `android/`. It always runs in landscape, turning between either way round with the device but never into portrait, on tablets and foldables too, and it can't be put in split screen. It has no internet permission: the manifest removes it, so no plugin can add it back. Its only permission is to vibrate, for the feedback below. It needs the Android SDK, with `ANDROID_HOME` pointing at it, and JDK 21, which mise installs.
 
 ```sh
 $ npm run android:build
@@ -162,7 +162,7 @@ $ npm run android:build
 
 will build the web app, copy it into the Android project, and build a debug APK at `android/app/build/outputs/apk/debug/app-debug.apk`. The [Android check](.github/workflows/android-check.yml) builds it the same way for every pull request that changes the Android project, the npm packages or the tools, so an update that breaks it is found before it's merged rather than by the nightly release.
 
-Capacitor and its plugins are compiled with the Kotlin that `kotlin_version` in `android/variables.gradle` names. It has to be at least as new as the Kotlin standard library the AndroidX libraries bring in: AppCompat 1.8 brings Kotlin 2.1's, which Kotlin 1.9, Capacitor's own default, can't read.
+It's built with the Android Gradle plugin 9, which compiles the Kotlin in Capacitor's plugins itself, and Gradle 9.8. Capacitor's generated Cordova plugins project runs the hooks in `cdvPluginPostBuildExtras` but only defines that list when the app has Cordova plugins, which it hasn't, so `android/build.gradle` defines it empty.
 
 ```sh
 $ npm run android:run

@@ -3,7 +3,10 @@
 apply from: "variables.gradle"
 
 buildscript {
-    
+    // The buildscript classpath below is resolved before the project body runs, so the
+    // variables it reads (kotlin_version) must be loaded here too
+    apply from: "variables.gradle"
+
     repositories {
         google()
         mavenCentral()

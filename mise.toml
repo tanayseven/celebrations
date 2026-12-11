@@ -59,7 +59,7 @@ age.strict = true
 # Regenerates what's made from the sources, to commit along with them
 [tasks."generate:i18n"]
 description = "Generate the typed translation functions in src/i18n/ from the locales"
-run = "npx typesafe-i18n --no-watch"
+run = "npm run i18n -- --no-watch"
 
 [tasks."generate:house-pots"]
 description = "Crop the pots on Deepa Niwas's porch out of its drawing, to draw over the rangoli"

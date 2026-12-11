@@ -13,6 +13,11 @@
   "prConcurrentLimit": 5,
   "packageRules": [
     {
+      "description": "TypeScript 6, kept alongside TypeScript 7 as typescript-6 for typesafe-i18n's generator, which needs its compiler API (ts.createProgram), as TypeScript 7 doesn't have one (scripts/i18n/typescript-6.mjs). It stays on 6 until typesafe-i18n can read the locales without it",
+      "matchDepNames": ["typescript-6"],
+      "allowedVersions": "<7"
+    },
+    {
       "description": "Wails' Go library and its CLI, which builds with it, in one pull request",
       "matchPackageNames": ["github.com/wailsapp/wails/**", "go:github.com/wailsapp/wails/**"],
       "groupName": "Wails"

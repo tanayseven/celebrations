@@ -1,0 +1,1 @@
+• Update dependency aws-cli to v2.43.2 (#136)

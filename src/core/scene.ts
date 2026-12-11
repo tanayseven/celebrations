@@ -7,6 +7,7 @@ import type {StreetLook} from "./background"
 import {forgetHouse, savedHouse, showHousePicker} from "./housePicker"
 import {createHudToggle} from "./hudToggle"
 import {isLanguagePickerOpen} from "./languagePicker"
+import {createHouseDetail} from "./houseDetail"
 import {createLighting} from "./lighting"
 import {createLoader, loadAssets} from "./loader"
 import {LL} from "./locale"
@@ -36,9 +37,11 @@ type Stage = {
   failed: Set<string>
 }
 
-// A festival to celebrate: what it needs loaded before it starts, and how it's played
+// A festival to celebrate: what it needs loaded before it starts, the music it's played
+// to, and how it's played
 type Festival = {
   textures: string[]
+  music: string[]
   images: string[]
   play: (stage: Stage) => Promise<void>
 }
@@ -94,8 +97,12 @@ const demonstrateAfter = 700
 // what's lit, with its road and the city behind, as Diwali has it or as the festival's own
 // look of it has it drawn. Nothing, if the street couldn't be loaded, as without it there's
 // nowhere to put anything
-const createStreet = async ({app, audio, locale, screens, failed}: Stage, housePickerHint: string, look: StreetLook = streetLook) => {
-  const homeName = savedHouse() ?? await showHousePicker(housePickerHint, look)
+const createStreet = async ({app, audio, locale, screens, failed}: Stage, housePickerHint: string, picked: StreetLook = streetLook) => {
+  const homeName = savedHouse() ?? await showHousePicker(housePickerHint, picked)
+  // The player's own house bare, if the look's are drawn decorated
+  const look: StreetLook = picked.bareHouses
+    ? {...picked, houses: {...picked.houses, [homeName]: picked.bareHouses[homeName]}}
+    : picked
   // Beside the speaker, the language, named, to pick another, and the settings
   const settings = createSettings(audio, locale)
   const house = textButton(look.names?.[homeName] ?? LL.houses[homeName]())
@@ -131,6 +138,8 @@ const createStreet = async ({app, audio, locale, screens, failed}: Stage, houseP
   // It's night: the porch is dark, lit only by what's lit on it
   const lighting = createLighting(app, background)
   lighting.setNight(1)
+  // The houses drawn again sharp, close up, wherever the camera settles
+  createHouseDetail(app, background, lighting)
   // The road along the front of the street, with its lamps
   createRoad(background, lighting)
   // Lights in the city's windows, glowing through the night and now and then switched

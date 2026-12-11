@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="600" height="900">
+  <!-- Santa Claus standing, waving, his sack over his shoulder, standing on the middle of his bottom edge -->
+  <path d="M118 120Q170 100 178 150Q186 200 140 204Q118 196 120 150Z" fill="#c49464"/>
+  <path d="M150 112Q176 120 178 150Q182 190 150 202Q168 160 150 112Z" fill="#8a5a32"/>
+  <path d="M118 122Q130 112 146 112" fill="none" stroke="#5e3a1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 256L96 256L96 296L56 296Q52 284 64 280Z" fill="#24222a"/>
+  <path d="M104 256L136 256L144 280Q148 296 140 296L104 296Z" fill="#24222a"/>
+  <rect x="66.0" y="210.0" width="30.0" height="52.0" fill="#a31f22"/>
+  <rect x="104.0" y="210.0" width="30.0" height="52.0" fill="#d62f2f"/>
+  <rect x="60.0" y="252.0" width="40.0" height="10.0" fill="#f7f7f2" rx="4"/>
+  <rect x="100.0" y="252.0" width="40.0" height="10.0" fill="#f7f7f2" rx="4"/>
+  <path d="M100 96Q46 100 46 160Q44 210 56 226L144 226Q156 210 154 160Q154 100 100 96Z" fill="#d62f2f"/>
+  <path d="M100 96Q154 100 154 160Q156 210 144 226L118 226Q138 190 132 140Q126 106 100 96Z" fill="#a31f22" opacity="0.45"/>
+  <rect x="52.0" y="216.0" width="96.0" height="16.0" fill="#f7f7f2" rx="7"/>
+  <rect x="93.0" y="120.0" width="14.0" height="100.0" fill="#f7f7f2"/>
+  <rect x="48.0" y="172.0" width="104.0" height="14.0" fill="#24222a"/>
+  <rect x="88.0" y="168.0" width="24.0" height="22.0" fill="none" stroke="#f2bf3a" stroke-width="5" rx="2"/>
+  <path d="M140 118Q164 116 160 140L150 146Q146 132 134 132Z" fill="#d62f2f"/>
+  <circle cx="156.0" cy="146.0" r="9.0" fill="#f7f7f2"/>
+  <path d="M58 128Q30 108 30 72L46 68Q46 98 70 112Z" fill="#d62f2f"/>
+  <rect x="26.0" y="60.0" width="24.0" height="12.0" fill="#f7f7f2" rx="5"/>
+  <circle cx="38.0" cy="52.0" r="11.0" fill="#f7f7f2"/>
+  <circle cx="100.0" cy="70.0" r="26.0" fill="#f2c3a0"/>
+  <path d="M70 66Q70 132 100 138Q130 132 130 66Q120 88 100 88Q80 88 70 66Z" fill="#f7f7f2"/>
+  <path d="M100 138Q130 132 130 66Q126 82 116 86Q124 116 100 138Z" fill="#d9dde6"/>
+  <path d="M84 90Q100 82 116 90Q100 100 84 90Z" fill="#f7f7f2"/>
+  <circle cx="100.0" cy="80.0" r="6.0" fill="#f08a7a"/>
+  <circle cx="90.0" cy="68.0" r="3.0" fill="#24222a"/>
+  <circle cx="110.0" cy="68.0" r="3.0" fill="#24222a"/>
+  <path d="M80 58Q84 50 96 56" fill="none" stroke="#f7f7f2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120 58Q116 50 104 56" fill="none" stroke="#f7f7f2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M72 48Q80 6 128 14Q150 20 152 46Q140 30 128 34Q124 40 128 48Z" fill="#d62f2f"/>
+  <circle cx="152.0" cy="50.0" r="10.0" fill="#f7f7f2"/>
+  <rect x="68.0" y="40.0" width="64.0" height="14.0" fill="#f7f7f2" rx="7"/>
+
+</svg>

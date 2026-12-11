@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 340" width="600" height="1020">
+  <!-- The snowman's arms, drawn where it goes on the finished snowman, which stands at (100, 334) -->
+  <path d="M58 150L14 112M30 126L16 132M24 120L22 104" fill="none" stroke="#6b4325" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M142 150L186 108M170 124L186 128M178 116L176 98" fill="none" stroke="#6b4325" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240" width="780" height="720">
+  <!-- A reindeer standing, facing left, with antlers and a red harness with a bell, standing on the middle of its bottom edge -->
+  <rect x="86.0" y="146.0" width="14.0" height="84.0" fill="#5e3a1c" rx="6"/>
+  <rect x="85.0" y="222.0" width="16.0" height="14.0" fill="#24222a" rx="4"/>
+  <rect x="172.0" y="146.0" width="14.0" height="84.0" fill="#5e3a1c" rx="6"/>
+  <rect x="171.0" y="222.0" width="16.0" height="14.0" fill="#24222a" rx="4"/>
+  <rect x="70.0" y="146.0" width="14.0" height="84.0" fill="#8a5a32" rx="6"/>
+  <rect x="69.0" y="222.0" width="16.0" height="14.0" fill="#24222a" rx="4"/>
+  <rect x="188.0" y="146.0" width="14.0" height="84.0" fill="#8a5a32" rx="6"/>
+  <rect x="187.0" y="222.0" width="16.0" height="14.0" fill="#24222a" rx="4"/>
+  <ellipse cx="130.0" cy="136.0" rx="82.0" ry="40.0" fill="#8a5a32"/>
+  <ellipse cx="130.0" cy="154.0" rx="60.0" ry="20.0" fill="#c49464"/>
+  <ellipse cx="212.0" cy="116.0" rx="12.0" ry="9.0" fill="#f7f7f2"/>
+  <path d="M76 128Q50 110 50 70L82 62Q84 100 104 112Z" fill="#8a5a32"/>
+  <ellipse cx="54.0" cy="62.0" rx="30.0" ry="20.0" fill="#8a5a32"/>
+  <ellipse cx="30.0" cy="70.0" rx="16.0" ry="12.0" fill="#c49464"/>
+  <circle cx="18.0" cy="68.0" r="7.0" fill="#d8262f"/>
+  <circle cx="54.0" cy="54.0" r="4.0" fill="#24222a"/>
+  <ellipse cx="76.0" cy="44.0" rx="12.0" ry="6.0" fill="#5e3a1c" transform="rotate(-30 76 44)"/>
+  <path d="M58 44Q50 20 64 4M56 28L40 16M60 16L78 8M54 36L38 32" fill="none" stroke="#5e3a1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 44Q66 20 80 4M72 28L56 16M76 16L94 8M70 36L54 32" fill="none" stroke="#7a5232" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 96Q84 118 104 106" fill="none" stroke="#d62f2f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 104L150 100" fill="none" stroke="#d62f2f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84.0" cy="114.0" r="7.0" fill="#f2bf3a"/>
+  <circle cx="84.0" cy="117.0" r="2.0" fill="#c48f1c"/>
+
+</svg>

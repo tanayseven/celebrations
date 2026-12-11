@@ -10,12 +10,19 @@ are, as src/core/skyline.ts and skylineLights.ts read them: each building a grou
 "Building" with a "Body" rectangle, and its windows in paths named "Windows", lit ones
 in the near layer the colour skyline.ts looks for.
 
+Each house is drawn twice: decorated for Christmas, with a wreath on its door, a tree lit
+in the room behind it, fir in its window boxes and garlands, as the neighbours' are, and
+bare, in bare/, for the player's own house, which they decorate themselves.
+
 Usage: python3 scripts/art/european-street.py public/sprites/christmas/street
 """
 import math
 import random
 import sys
 from pathlib import Path
+
+# Whether the houses being drawn are decorated for Christmas, or bare
+decorated = True
 
 # By night, in the snow: walls of pale plaster and dark timber, slate roofs under snow,
 # and windows lit gold, as the Diwali street's are
@@ -158,7 +165,7 @@ def window(x, y, w, h, shutter=None, cross=True, box=False, rng=None):
     out.append(path(f"M{x - 7:.1f} {y + h + 3:.1f}Q{x + w / 2:.1f} {y + h - 4:.1f} {x + w + 7:.1f} {y + h + 3:.1f}Z", SNOW))
     if box:
         out.append(rect(x - 2, y + h + 7, w + 4, 9, WOOD))
-        for k in range(int(w / 7)):
+        for k in range(int(w / 7) if decorated else 0):
             px = x + 2 + k * 7
             out.append(poly([(px, y + h + 8), (px + 3.5, y + h - 3), (px + 7, y + h + 8)], WREATH))
         out.append(rect(x - 2, y + h + 6, w + 4, 2.5, SNOW))
@@ -197,14 +204,21 @@ def door(x, y, w, h):
         circle(x + w * 0.62, y + h * 0.3, 2.2, "#fff2b0"),
         circle(x + w * 0.58, y + h * 0.55, 1.6, BERRY),
         circle(x + w * 0.68, y + h * 0.66, 1.6, "#ffd34a"),
+        # And a rug
         rect(x + w * 0.12, y + h * 0.9, w * 0.5, h * 0.05, "#a8423f"),
-        # The door, swung open, with its wreath
+    ]
+    # Bare, the room's only lit, with its rug and no tree
+    if not decorated:
+        out = out[:4] + out[-1:]
+    out += [
+        # The door, swung open, with its wreath if it's decorated
         poly([(x, y), (x + leaf, y + 6), (x + leaf, y + h - 4), (x, y + h)], WOOD_DARK),
         line(x + leaf * 0.5, y + 14, x + leaf * 0.5, y + h - 14, WOOD, 2),
         rect(x - 10, y + h, w + 20, 6, STEP),
         rect(x - 10, y + h - 1, w + 20, 3, SNOW),
     ]
-    out.append(wreath(x + leaf * 0.5, y + h * 0.32, min(11, leaf * 0.42)))
+    if decorated:
+        out.append(wreath(x + leaf * 0.5, y + h * 0.32, min(11, leaf * 0.42)))
     # A lantern on the wall beside it, lit, as its plaque goes over it
     lx, ly = x + w + 16, y + h * 0.28
     out.append(rect(lx - 1.5, ly - 10, 3, 8, FRAME))
@@ -316,7 +330,7 @@ def tannenhof():
         b.append(rect(px - 3, 442, 18, 8, WOOD_DARK))
     # Garlands of fir along the porch roof's edge
     gx = 618
-    while gx < 1200:
+    while decorated and gx < 1200:
         b.append(path(f"M{gx:.1f} 446Q{gx + 21:.1f} 462 {gx + 42:.1f} 446", "none", f' stroke="{WREATH}" stroke-width="5"'))
         b.append(circle(gx + 21, 455, 2, BERRY))
         gx += 42
@@ -636,7 +650,21 @@ def main():
     }
     for name, drawing in drawings.items():
         (out / name).write_text(drawing)
-    print(f"Wrote {len(drawings)} drawings to {out}")
+    # And the houses again, bare
+    global decorated
+    decorated = False
+    bare = {
+        "tannenhof.svg": tannenhof(),
+        "rose-cottage.svg": rose_cottage(),
+        "maison-noel.svg": maison_noel(),
+        "villa-stella.svg": villa_stella(),
+        "huize-hulst.svg": huize_hulst(),
+        "haus-edelweiss.svg": haus_edelweiss(),
+    }
+    (out / "bare").mkdir(exist_ok=True)
+    for name, drawing in bare.items():
+        (out / "bare" / name).write_text(drawing)
+    print(f"Wrote {len(drawings)} drawings to {out}, and {len(bare)} bare houses to {out / 'bare'}")
 
 
 if __name__ == "__main__":

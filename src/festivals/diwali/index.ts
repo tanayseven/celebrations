@@ -36,6 +36,7 @@ const tools: RailItem<Tool>[] = [
 const diwali: Festival = {
   textures: [...fairyLightAssets, ...diyaAssets, ...fireworksAssets, ...kandilAssets, ...tools.map(tool => tool.icon)],
   images: [...diyaImages, freePlayUrl, greetingUrl],
+  music: ["audio/background/diwali-vibes-1.mp3", "audio/background/diwali-vibes-2.mp3"],
   play: async stage => {
     const {app, audio} = stage
     // Free play, or a video greeting, picked every time. A greeting's recorded and sent on

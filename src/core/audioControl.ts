@@ -1,8 +1,4 @@
 import {LL} from "./locale"
-const tracks = [
-  "audio/background/diwali-vibes-1.mp3",
-  "audio/background/diwali-vibes-2.mp3",
-]
 const highlight = "#ffd700"
 const defaultVolume = 0.5
 // How long a press has to last to open the slider instead of toggling mute
@@ -86,18 +82,33 @@ const speakerIcon = (muted: boolean) => `
 
 // Plays the background tracks one after the other on a loop, with a speaker button
 // in the top-right corner of every screen. Clicking it mutes; hovering over it, or
-// pressing and holding on touch screens, opens a volume slider beside it
+// pressing and holding on touch screens, opens a volume slider beside it. There's no
+// music until a festival's opened, which plays its own
 const createAudioControl = () => {
   const settings = loadSettings()
+  let tracks: string[] = []
+  // Whether a festival's music has been asked for yet, rather than only loaded
+  let started = false
   // One player per track, so the next one is already buffered when the current ends.
   // Only the first loads straight away; the rest wait until it's ready
-  const players = tracks.map((src, idx) => {
+  const makePlayers = () => tracks.map((src, idx) => {
     const player = new Audio()
     player.preload = idx === 0 ? "auto" : "none"
     player.src = src
+    player.addEventListener("ended", () => {
+      current = (idx + 1) % players.length
+      players[current].currentTime = 0
+      play()
+    })
     return player
   })
+  // The tracks after the first, loaded once it's ready
+  const loadRest = () => players.slice(1).forEach(player => {
+    player.preload = "auto"
+    player.load()
+  })
   let current = 0
+  let players = makePlayers()
   // Sound effects playing now, each with its level: the share of the volume it plays at
   const effects = new Map<object, number>()
   // The share of the volume the music plays at, lowered while effects play
@@ -174,41 +185,48 @@ const createAudioControl = () => {
     }
   }
 
-  players.forEach((player, idx) => player.addEventListener("ended", () => {
-    current = (idx + 1) % players.length
-    players[current].currentTime = 0
-    play()
-  }))
-
   // Paused while something else is listening, such as a video greeting being recorded,
   // whatever the settings
   let hushed = false
   const play = () => {
-    if (settings.muted || !settings.musicOn || document.hidden || hushed) {
+    if (!started || !players.length || settings.muted || !settings.musicOn || document.hidden || hushed) {
       return
     }
     // Browsers refuse to play before the person has interacted with the page
     players[current].play().catch(() => {})
   }
-  const pause = () => players[current].pause()
+  const pause = () => players[current]?.pause()
 
-  // Settles once enough of the first track has buffered to play it through, so the
-  // music can start the moment it's allowed to. The rest of it keeps buffering after,
-  // and the other tracks start loading then, so they don't slow down the loader
-  const ready = new Promise<void>((resolve, reject) => {
-    const first = players[0]
-    if (first.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) {
-      resolve()
+  // Makes players for these tracks, if they aren't the ones there already, settling
+  // once enough of the first has buffered to play it through, so the music can start
+  // the moment it's asked for. The rest of it keeps buffering after, and the other
+  // tracks start loading then, so they don't slow down the loader
+  let ready = Promise.resolve()
+  const load = (next: string[]) => {
+    if (next.join() === tracks.join()) {
+      return ready
     }
-    first.addEventListener("canplaythrough", () => resolve(), {once: true})
-    first.addEventListener("error", () => reject(new Error(`Couldn't load ${tracks[0]}`)), {once: true})
-    setTimeout(resolve, readyTimeout)
-  }).finally(() => {
-    players.slice(1).forEach(player => {
-      player.preload = "auto"
+    pause()
+    players.forEach(player => {
+      player.removeAttribute("src")
       player.load()
     })
-  })
+    tracks = next
+    players = makePlayers()
+    current = 0
+    render()
+    ready = new Promise<void>((resolve, reject) => {
+      const first = players[0]
+      if (!first || first.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) {
+        resolve()
+        return
+      }
+      first.addEventListener("canplaythrough", () => resolve(), {once: true})
+      first.addEventListener("error", () => reject(new Error(`Couldn't load ${next[0]}`)), {once: true})
+      setTimeout(resolve, readyTimeout)
+    }).finally(loadRest)
+    return ready
+  }
 
   // Start on the first tap, click or key press, as browsers block audio until then
   const startOnGesture = () => {
@@ -479,8 +497,15 @@ const createAudioControl = () => {
     render()
   }
   return {
-    ready,
-    firstTrack: tracks[0],
+    // Loads a festival's tracks ahead of it opening, without playing them, settling
+    // once the first can be played through
+    load,
+    // Plays a festival's tracks, one after the other, from the first
+    playTracks(next: string[]) {
+      load(next).catch(() => {})
+      started = true
+      play()
+    },
     createEffect,
     // For the settings panel: the music, on or off, and how loud, and the sound effects'
     // loudness, each from 0 to 1, as a share of the speaker's volume, and the next track
@@ -515,6 +540,9 @@ const createAudioControl = () => {
       }
     },
     nextTrack() {
+      if (!players.length) {
+        return
+      }
       pause()
       current = (current + 1) % players.length
       players[current].currentTime = 0

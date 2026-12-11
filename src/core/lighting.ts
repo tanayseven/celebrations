@@ -32,9 +32,10 @@ const radialTexture = (size: number, stops: [number, number][]) => {
 // else. What's too bright to brighten that far, like its lit windows, is made up for by
 // a copy of just the shortfall, added on above the night. Both are drawn once, on the
 // graphics card, from the house as drawn
-const undoNight = (app: Application, house: Sprite, url: string) => {
-  const night = [nightColour >> 16, (nightColour >> 8) & 0xff, nightColour & 0xff].map(level => level / 255)
-  const drawn = house.texture
+const night = [nightColour >> 16, (nightColour >> 8) & 0xff, nightColour & 0xff].map(level => level / 255)
+// A drawing of a house, brightened by as much as the night darkens it, and what's left
+// over above the night's colour, at a resolution of its own
+const litByNight = (app: Application, drawn: Texture, shortfallResolution: number) => {
   const redraw = (matrix: ColorMatrix, resolution = drawn.source.resolution) => {
     const copy = new Sprite(drawn)
     const filter = new ColorMatrixFilter()
@@ -46,12 +47,20 @@ const undoNight = (app: Application, house: Sprite, url: string) => {
     return texture
   }
   const [r, g, b] = night
-  // Brightened, which the screen keeps to full brightness at most
-  house.texture = redraw([1 / r, 0, 0, 0, 0, 0, 1 / g, 0, 0, 0, 0, 0, 1 / b, 0, 0, 0, 0, 0, 1, 0])
-  // And whatever's left over above the night's colour
-  // At half the resolution, as it's only the flat colours of the lit windows, and it
-  // saves a good deal of memory on a phone
-  const shortfall = new Sprite(redraw([1, 0, 0, 0, -r, 0, 1, 0, 0, -g, 0, 0, 1, 0, -b, 0, 0, 0, 1, 0], drawn.source.resolution / 2))
+  return {
+    // Brightened, which the screen keeps to full brightness at most
+    lit: redraw([1 / r, 0, 0, 0, 0, 0, 1 / g, 0, 0, 0, 0, 0, 1 / b, 0, 0, 0, 0, 0, 1, 0]),
+    // And whatever's left over above the night's colour
+    shortfall: redraw([1, 0, 0, 0, -r, 0, 1, 0, 0, -g, 0, 0, 1, 0, -b, 0, 0, 0, 1, 0], shortfallResolution),
+  }
+}
+
+const undoNight = (app: Application, house: Sprite, url: string) => {
+  // What's left over at half the resolution, as it's only the flat colours of the lit
+  // windows, and it saves a good deal of memory on a phone
+  const {lit, shortfall: leftOver} = litByNight(app, house.texture, house.texture.source.resolution / 2)
+  house.texture = lit
+  const shortfall = new Sprite(leftOver)
   // The house as drawn isn't shown any more, so it's let go from the loaded assets
   Assets.unload(url).catch(() => {})
   shortfall.anchor.copyFrom(house.anchor)
@@ -91,7 +100,7 @@ const createLighting = (app: Application, background: Background) => {
   background.decorations.addChild(shade, shadeAround)
   // Each house along the street, with what's too bright to brighten added back over it
   const houseShortfall = new Container()
-  background.houses.forEach(({sprite, url}) => houseShortfall.addChild(undoNight(app, sprite, url)))
+  const shortfalls = background.houses.map(({sprite, url}) => houseShortfall.addChild(undoNight(app, sprite, url)))
   houseShortfall.visible = false
   houseShortfall.zIndex = sceneHeight + 1
   // Whoever stands in front of the houses, cut out of what's added back over them, so
@@ -127,6 +136,10 @@ const createLighting = (app: Application, background: Background) => {
     glowTexture,
     // The zIndex above the night, for things that shine through it
     aboveNight: sceneHeight + 2,
+    // Each house's left over brightness, added over it above the night, by its place
+    // along the street, and a drawing of part of a house lit the same way, as both
+    houseShortfalls: shortfalls as readonly Sprite[],
+    litByNight: (drawn: Texture) => litByNight(app, drawn, drawn.source.resolution / 2),
     // Shapes of whatever stands in front of the houses, in the scene's units, for their
     // lit windows not to shine through them
     inFrontOfHouse,

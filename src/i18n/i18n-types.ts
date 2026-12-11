@@ -78,7 +78,7 @@ type RootTranslation = {
 		 */
 		tree: string
 		/**
-		 * T​a​p​ ​t​h​e​ ​p​o​r​c​h​ ​t​o​ ​p​u​t​ ​i​t​ ​t​h​e​r​e
+		 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​t​h​e​ ​p​o​r​c​h
 		 */
 		treeHint: string
 		/**
@@ -86,7 +86,7 @@ type RootTranslation = {
 		 */
 		star: string
 		/**
-		 * T​a​p​ ​a​ ​t​r​e​e​ ​t​o​ ​p​u​t​ ​i​t​ ​o​n​ ​t​o​p
+		 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​a​ ​t​r​e​e​ ​t​o​ ​p​u​t​ ​i​t​ ​o​n​ ​t​o​p
 		 */
 		starHint: string
 		/**
@@ -94,17 +94,166 @@ type RootTranslation = {
 		 */
 		bauble: string
 		/**
-		 * T​a​p​ ​a​ ​t​r​e​e​ ​t​o​ ​h​a​n​g​ ​i​t​ ​t​h​e​r​e
+		 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​a​ ​t​r​e​e​ ​t​o​ ​h​a​n​g​ ​i​t​ ​t​h​e​r​e
 		 */
 		baubleHint: string
+		/**
+		 * T​r​e​e​ ​l​i​g​h​t​s
+		 */
+		treeLights: string
+		/**
+		 * D​r​a​g​ ​t​h​e​m​ ​o​n​t​o​ ​a​ ​t​r​e​e​ ​t​o​ ​l​i​g​h​t​ ​i​t​ ​u​p
+		 */
+		treeLightsHint: string
 		/**
 		 * P​r​e​s​e​n​t
 		 */
 		gift: string
 		/**
-		 * T​a​p​ ​t​h​e​ ​p​o​r​c​h​ ​t​o​ ​p​u​t​ ​i​t​ ​t​h​e​r​e
+		 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​t​h​e​ ​p​o​r​c​h
 		 */
 		giftHint: string
+		/**
+		 * O​u​t​d​o​o​r​ ​D​e​c​o​r​a​t​i​o​n​s
+		 */
+		outdoor: string
+		/**
+		 * W​r​e​a​t​h
+		 */
+		wreath: string
+		/**
+		 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​y​o​u​r​ ​d​o​o​r​ ​o​r​ ​a​ ​w​a​l​l​ ​o​f​ ​y​o​u​r​ ​h​o​u​s​e
+		 */
+		wreathHint: string
+		/**
+		 * B​e​l​l​s
+		 */
+		bells: string
+		/**
+		 * D​r​a​g​ ​t​h​e​m​ ​o​n​t​o​ ​y​o​u​r​ ​d​o​o​r​ ​o​r​ ​a​ ​w​a​l​l​ ​o​f​ ​y​o​u​r​ ​h​o​u​s​e
+		 */
+		bellsHint: string
+		/**
+		 * S​a​n​t​a​ ​C​l​a​u​s
+		 */
+		santa: string
+		/**
+		 * D​r​a​g​ ​h​i​m​ ​o​n​t​o​ ​y​o​u​r​ ​p​o​r​c​h​,​ ​i​n​ ​f​r​o​n​t​ ​o​f​ ​t​h​e​ ​h​o​u​s​e
+		 */
+		santaHint: string
+		/**
+		 * R​e​i​n​d​e​e​r
+		 */
+		reindeer: string
+		/**
+		 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​y​o​u​r​ ​p​o​r​c​h​,​ ​i​n​ ​f​r​o​n​t​ ​o​f​ ​t​h​e​ ​h​o​u​s​e
+		 */
+		reindeerHint: string
+		/**
+		 * S​l​e​i​g​h
+		 */
+		sleigh: string
+		/**
+		 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​y​o​u​r​ ​p​o​r​c​h​,​ ​i​n​ ​f​r​o​n​t​ ​o​f​ ​t​h​e​ ​h​o​u​s​e
+		 */
+		sleighHint: string
+		/**
+		 * B​u​i​l​d​ ​a​ ​S​n​o​w​m​a​n
+		 */
+		snowman: string
+		/**
+		 * S​n​o​w​m​a​n
+		 */
+		snowmanName: string
+		/**
+		 * S​t​e​p​ ​{​s​t​e​p​}​ ​o​f​ ​{​s​t​e​p​s​}
+		 * @param {number} step
+		 * @param {number} steps
+		 */
+		step: RequiredParams<'step' | 'steps'>
+		/**
+		 * N​o​t​ ​y​e​t​:​ ​f​i​r​s​t​,​ ​t​h​e​ ​{​p​a​r​t​}
+		 * @param {string} part
+		 */
+		notYet: RequiredParams<'part'>
+		/**
+		 * Y​o​u​r​ ​s​n​o​w​m​a​n​ ​i​s​ ​f​i​n​i​s​h​e​d​!​ ​D​r​a​g​ ​a​n​o​t​h​e​r​ ​b​i​g​ ​s​n​o​w​b​a​l​l​ ​o​n​t​o​ ​t​h​e​ ​p​o​r​c​h​ ​t​o​ ​b​u​i​l​d​ ​o​n​e​ ​m​o​r​e
+		 */
+		finished: string
+		parts: {
+			/**
+			 * B​i​g​ ​s​n​o​w​b​a​l​l
+			 */
+			base: string
+			/**
+			 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​y​o​u​r​ ​p​o​r​c​h​ ​t​o​ ​s​t​a​r​t​ ​a​ ​s​n​o​w​m​a​n
+			 */
+			baseHint: string
+			/**
+			 * S​n​o​w​b​a​l​l
+			 */
+			middle: string
+			/**
+			 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​t​h​e​ ​b​i​g​ ​s​n​o​w​b​a​l​l​,​ ​t​o​ ​s​t​a​n​d​ ​o​n​ ​t​o​p
+			 */
+			middleHint: string
+			/**
+			 * S​m​a​l​l​ ​s​n​o​w​b​a​l​l
+			 */
+			head: string
+			/**
+			 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​t​h​e​ ​s​n​o​w​m​a​n​,​ ​f​o​r​ ​i​t​s​ ​h​e​a​d
+			 */
+			headHint: string
+			/**
+			 * C​o​a​l​ ​e​y​e​s​ ​a​n​d​ ​s​m​i​l​e
+			 */
+			eyes: string
+			/**
+			 * D​r​a​g​ ​t​h​e​m​ ​o​n​t​o​ ​t​h​e​ ​s​n​o​w​m​a​n​'​s​ ​h​e​a​d
+			 */
+			eyesHint: string
+			/**
+			 * C​a​r​r​o​t​ ​n​o​s​e
+			 */
+			nose: string
+			/**
+			 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​t​h​e​ ​s​n​o​w​m​a​n​'​s​ ​f​a​c​e
+			 */
+			noseHint: string
+			/**
+			 * C​o​a​l​ ​b​u​t​t​o​n​s
+			 */
+			buttons: string
+			/**
+			 * D​r​a​g​ ​t​h​e​m​ ​o​n​t​o​ ​t​h​e​ ​s​n​o​w​m​a​n​'​s​ ​f​r​o​n​t
+			 */
+			buttonsHint: string
+			/**
+			 * S​t​i​c​k​ ​a​r​m​s
+			 */
+			arms: string
+			/**
+			 * D​r​a​g​ ​t​h​e​m​ ​o​n​t​o​ ​t​h​e​ ​s​n​o​w​m​a​n​'​s​ ​s​i​d​e​s
+			 */
+			armsHint: string
+			/**
+			 * S​c​a​r​f
+			 */
+			scarf: string
+			/**
+			 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​t​h​e​ ​s​n​o​w​m​a​n​'​s​ ​n​e​c​k
+			 */
+			scarfHint: string
+			/**
+			 * H​a​t
+			 */
+			hat: string
+			/**
+			 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​t​h​e​ ​s​n​o​w​m​a​n​'​s​ ​h​e​a​d
+			 */
+			hatHint: string
+		}
 		/**
 		 * D​e​c​o​r​a​t​e​ ​i​t​ ​f​o​r​ ​C​h​r​i​s​t​m​a​s​.​ ​Y​o​u​r​ ​n​e​i​g​h​b​o​u​r​s​ ​h​a​v​e​ ​p​u​t​ ​u​p​ ​t​h​e​i​r​ ​t​r​e​e​s​ ​a​n​d​ ​l​i​g​h​t​s​ ​a​l​r​e​a​d​y​,​ ​a​n​d​ ​i​t​'​s​ ​s​n​o​w​i​n​g​.
 		 */
@@ -827,7 +976,7 @@ export type TranslationFunctions = {
 		 */
 		tree: () => LocalizedString
 		/**
-		 * Tap the porch to put it there
+		 * Drag it onto the porch
 		 */
 		treeHint: () => LocalizedString
 		/**
@@ -835,7 +984,7 @@ export type TranslationFunctions = {
 		 */
 		star: () => LocalizedString
 		/**
-		 * Tap a tree to put it on top
+		 * Drag it onto a tree to put it on top
 		 */
 		starHint: () => LocalizedString
 		/**
@@ -843,17 +992,163 @@ export type TranslationFunctions = {
 		 */
 		bauble: () => LocalizedString
 		/**
-		 * Tap a tree to hang it there
+		 * Drag it onto a tree to hang it there
 		 */
 		baubleHint: () => LocalizedString
+		/**
+		 * Tree lights
+		 */
+		treeLights: () => LocalizedString
+		/**
+		 * Drag them onto a tree to light it up
+		 */
+		treeLightsHint: () => LocalizedString
 		/**
 		 * Present
 		 */
 		gift: () => LocalizedString
 		/**
-		 * Tap the porch to put it there
+		 * Drag it onto the porch
 		 */
 		giftHint: () => LocalizedString
+		/**
+		 * Outdoor Decorations
+		 */
+		outdoor: () => LocalizedString
+		/**
+		 * Wreath
+		 */
+		wreath: () => LocalizedString
+		/**
+		 * Drag it onto your door or a wall of your house
+		 */
+		wreathHint: () => LocalizedString
+		/**
+		 * Bells
+		 */
+		bells: () => LocalizedString
+		/**
+		 * Drag them onto your door or a wall of your house
+		 */
+		bellsHint: () => LocalizedString
+		/**
+		 * Santa Claus
+		 */
+		santa: () => LocalizedString
+		/**
+		 * Drag him onto your porch, in front of the house
+		 */
+		santaHint: () => LocalizedString
+		/**
+		 * Reindeer
+		 */
+		reindeer: () => LocalizedString
+		/**
+		 * Drag it onto your porch, in front of the house
+		 */
+		reindeerHint: () => LocalizedString
+		/**
+		 * Sleigh
+		 */
+		sleigh: () => LocalizedString
+		/**
+		 * Drag it onto your porch, in front of the house
+		 */
+		sleighHint: () => LocalizedString
+		/**
+		 * Build a Snowman
+		 */
+		snowman: () => LocalizedString
+		/**
+		 * Snowman
+		 */
+		snowmanName: () => LocalizedString
+		/**
+		 * Step {step} of {steps}
+		 */
+		step: (arg: { step: number, steps: number }) => LocalizedString
+		/**
+		 * Not yet: first, the {part}
+		 */
+		notYet: (arg: { part: string }) => LocalizedString
+		/**
+		 * Your snowman is finished! Drag another big snowball onto the porch to build one more
+		 */
+		finished: () => LocalizedString
+		parts: {
+			/**
+			 * Big snowball
+			 */
+			base: () => LocalizedString
+			/**
+			 * Drag it onto your porch to start a snowman
+			 */
+			baseHint: () => LocalizedString
+			/**
+			 * Snowball
+			 */
+			middle: () => LocalizedString
+			/**
+			 * Drag it onto the big snowball, to stand on top
+			 */
+			middleHint: () => LocalizedString
+			/**
+			 * Small snowball
+			 */
+			head: () => LocalizedString
+			/**
+			 * Drag it onto the snowman, for its head
+			 */
+			headHint: () => LocalizedString
+			/**
+			 * Coal eyes and smile
+			 */
+			eyes: () => LocalizedString
+			/**
+			 * Drag them onto the snowman's head
+			 */
+			eyesHint: () => LocalizedString
+			/**
+			 * Carrot nose
+			 */
+			nose: () => LocalizedString
+			/**
+			 * Drag it onto the snowman's face
+			 */
+			noseHint: () => LocalizedString
+			/**
+			 * Coal buttons
+			 */
+			buttons: () => LocalizedString
+			/**
+			 * Drag them onto the snowman's front
+			 */
+			buttonsHint: () => LocalizedString
+			/**
+			 * Stick arms
+			 */
+			arms: () => LocalizedString
+			/**
+			 * Drag them onto the snowman's sides
+			 */
+			armsHint: () => LocalizedString
+			/**
+			 * Scarf
+			 */
+			scarf: () => LocalizedString
+			/**
+			 * Drag it onto the snowman's neck
+			 */
+			scarfHint: () => LocalizedString
+			/**
+			 * Hat
+			 */
+			hat: () => LocalizedString
+			/**
+			 * Drag it onto the snowman's head
+			 */
+			hatHint: () => LocalizedString
+		}
 		/**
 		 * Decorate it for Christmas. Your neighbours have put up their trees and lights already, and it's snowing.
 		 */

@@ -7,7 +7,7 @@ import type {Wind} from "../../core/wind"
 
 // Snow falling over the street all night, drifting on the wind: soft round flakes, some
 // nearer and bigger, falling faster, and some further off, smaller and slower
-const flakeSize = {min: 1.2, max: 3.4}
+const flakeSize = {min: 1.4, max: 4}
 const fallSpeed = {min: 14, max: 34}
 // How far each sways side to side as it falls, and how quickly
 const sway = {reach: 10, speed: {min: 0.6, max: 1.6}}
@@ -15,8 +15,8 @@ const sway = {reach: 10, speed: {min: 0.6, max: 1.6}}
 const windPull = 0.9
 // How many fall at once over a view this many scene units high, and the most there are
 // at once
-const perHeight = {count: 90, height: 400}
-const most = Math.round(260 * quality.particleScale)
+const perHeight = {count: 230, height: 400}
+const most = Math.round(650 * quality.particleScale)
 // How far outside the view they set off from and are let go at, in scene units
 const margin = 20
 // White, a little blue by night

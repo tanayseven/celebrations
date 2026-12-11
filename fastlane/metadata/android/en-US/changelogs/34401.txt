@@ -1,0 +1,2 @@
+• Update dependency vite to v8.4.1 (#139)
+• Update dependency playwright-core to v1.65.2 (#137)

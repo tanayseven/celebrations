@@ -22,8 +22,11 @@ ICONS = ROOT / "public/sprites/icons"
 PARTS_JSON = ROOT / "src/festivals/christmas/snowman.json"
 CRIB_JSON = ROOT / "src/festivals/christmas/crib.json"
 
-# Drawn this many times their canvas's size, so they're sharp close up
+# Drawn this many times their canvas's size, so they're sharp close up. The crib's parts
+# are each the whole of its wide canvas, so they're drawn smaller, as sharp as they need
+# to be, to keep what they take on a phone down
 SCALE = 3
+CRIB_SCALE = 2
 
 RED = "#d62f2f"
 RED_DARK = "#a31f22"
@@ -48,9 +51,9 @@ SCARF = "#d93a3a"
 SCARF_STRIPE = "#f2f2f2"
 
 
-def svg(width, height, body, note):
+def svg(width, height, body, note, scale=SCALE):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-            f'width="{width * SCALE}" height="{height * SCALE}">\n  <!-- {note} -->\n{body}\n</svg>\n')
+            f'width="{width * scale}" height="{height * scale}">\n  <!-- {note} -->\n{body}\n</svg>\n')
 
 
 def circle(cx, cy, r, fill, extra=""):
@@ -511,7 +514,7 @@ def main():
         crops[name] = {"x": crop[0], "y": crop[1], "width": crop[2], "height": crop[3]}
     crib_crops = {}
     for name, body, crop in crib_parts():
-        drawings[f"crib-{name}.svg"] = svg(*CRIB, body, f"The crib's {name}, drawn where it goes in the finished crib, which stands at {CRIB_STANDS}")
+        drawings[f"crib-{name}.svg"] = svg(*CRIB, body, f"The crib's {name}, drawn where it goes in the finished crib, which stands at {CRIB_STANDS}", CRIB_SCALE)
         crib_crops[name] = {"x": crop[0], "y": crop[1], "width": crop[2], "height": crop[3]}
     for name, drawing in drawings.items():
         (OUT / name).write_text(drawing)

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="1320" height="900">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="880" height="600">
   <!-- The crib's kings, drawn where it goes in the finished crib, which stands at (200, 294) -->
   <path d="M348 290L352 220Q360 212 368 220L373 290Z" fill="#7b2cbf"/>
   <path d="M362 218Q368 220 368 226L373 290L364 290Z" fill="#000000" opacity="0.18"/>

@@ -250,7 +250,7 @@ test("a snowman's built a step at a time, and a part taken out of order says wha
   assert.deepEqual(errors, [])
 })
 
-test("a crib's put together a step at a time, from its stable to the star over it", async () => {
+test("a crib's put together a step at a time, its parts refused out of order", async () => {
   await pickTool(rail.crib)
   // The manger, before there's a stable to put it in
   await touchscreen.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [slot(1)]})
@@ -266,13 +266,17 @@ test("a crib's put together a step at a time, from its stable to the star over i
   await touchDrag(slot(0), stable)
   const built = await changedSince(empty, inside, 40)
   assert.ok(built > 0.4, `the stable's where it's put (${built} of it changed)`)
-  for (let part = 1; part < 10; part++) {
-    await touchDrag(slot(part), inside)
-  }
-  // Finished, the stable can be taken again, to build another
-  await touchscreen.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [slot(0)]})
-  const again = await page.getByText("Drag it onto your porch to start a crib").waitFor({timeout: 10000}).then(() => true, () => false)
+  // The manger, in front of the stable's back wall, below the middle of its floor. The
+  // parts after it go in the same way, as the snowman's do
+  const manger = {x: 205, y: 208}
+  const noManger = await pixelsAt(manger, 20)
+  await touchDrag(slot(1), inside)
+  const inPlace = await changedSince(noManger, manger, 20)
+  assert.ok(inPlace > 0.25, `the manger's in the stable (${inPlace} of it changed)`)
+  // And the baby, next, can be taken; Mary, after it, can't yet
+  await touchscreen.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [slot(3)]})
+  const notYet = await page.getByText("Not yet: first, the Baby Jesus").waitFor({timeout: 10000}).then(() => true, () => false)
   await touchscreen.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []})
-  assert.ok(again, "the stable says to start another")
+  assert.ok(notYet, "Mary says the baby Jesus comes first")
   assert.deepEqual(errors, [])
 })

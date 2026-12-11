@@ -1,5 +1,6 @@
 import {Application, Assets, Container, Graphics, Sprite, Texture} from "pixi.js"
 import {addTooltip, wasLongPressed} from "./tooltip"
+import {highlight, highlightBehind} from "./theme"
 
 type RailItem<Name extends string> = {
   name: Name
@@ -11,7 +12,6 @@ type RailItem<Name extends string> = {
 const buttonRadius = 32
 const buttonGap = 14
 const sideMargin = 24
-const highlight = 0xffd700
 // Share of a button an icon fills
 const iconFill = 0.62
 // The bar is centred and always leaves room either side of it, and the speaker button
@@ -58,8 +58,8 @@ const createSideRail = <Name extends string>(app: Application, items: RailItem<N
       const active = item.name === selected
       background.clear()
         .circle(0, 0, buttonRadius)
-        .fill(active ? 0x3a2f0a : 0x1a1a1a)
-        .stroke({width: 3, color: active || hovered ? highlight : 0x555555})
+        .fill(active ? highlightBehind() : 0x1a1a1a)
+        .stroke({width: 3, color: active || hovered ? highlight() : 0x555555})
       button.scale.set(active ? 1.08 : 1)
     }
     return {render}

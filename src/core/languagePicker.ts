@@ -1,5 +1,6 @@
 import {fontFamily} from "./app"
 import type {Locales} from "../i18n/i18n-types"
+import {highlightCss as highlight} from "./theme"
 
 const fadeDuration = 800
 
@@ -67,7 +68,7 @@ const showLanguagePicker = (preferred: Locales) => new Promise<Locales>(resolve 
   // Not yet knowing the language, ask in the one most widely shared across them
   const heading = document.createElement("p")
   heading.textContent = "Choose a language"
-  Object.assign(heading.style, {margin: "0", fontSize: "min(48px, 9vh)", lineHeight: "1.2", color: "#ffd700"})
+  Object.assign(heading.style, {margin: "0", fontSize: "min(48px, 9vh)", lineHeight: "1.2", color: highlight})
 
   // As many to a row as fit, so all of them do on a landscape phone
   const choices = document.createElement("div")
@@ -102,9 +103,9 @@ const showLanguagePicker = (preferred: Locales) => new Promise<Locales>(resolve 
       flexDirection: "column",
       alignItems: "center",
       padding: "4px 8px",
-      border: "2px solid #ffd700",
+      border: `2px solid ${highlight}`,
       borderRadius: "12px",
-      background: highlighted ? "#ffd700" : "transparent",
+      background: highlighted ? highlight : "transparent",
       color: highlighted ? "#000000" : "#ffffff",
       fontFamily,
       cursor: "pointer",

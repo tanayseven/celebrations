@@ -1,13 +1,14 @@
 """Draws Christmas's decorations besides the tree and its ornaments: a string of lights
 for a tree, a wreath and bells for the house, Santa, a reindeer and a sleigh for the
-porch, the snowman's parts, built up a step at a time, and the side rail's icons for the
-outdoor decorations and the snowman.
+porch, the snowman's and the crib's parts, each built up a step at a time, and the side
+rail's icons for the outdoor decorations, the snowman and the crib.
 
 Each is drawn by day, in flat colours lit from the left, as the tree is, and the night
 darkens it in the game. The snowman's parts are each drawn in the same canvas, where
 they go on the finished snowman, so they're put together by putting them all at the same
 place; where each one is in it, to show it on its own, is written beside them as
-snowman.json, as src/festivals/christmas/snowman.ts reads it.
+snowman.json, as src/festivals/christmas/snowman.ts reads it. The crib's are drawn and
+written the same way, as crib.json.
 
 Usage: python3 scripts/art/christmas-decor.py
 """
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "public/sprites/christmas/decor"
 ICONS = ROOT / "public/sprites/icons"
 PARTS_JSON = ROOT / "src/festivals/christmas/snowman.json"
+CRIB_JSON = ROOT / "src/festivals/christmas/crib.json"
 
 # Drawn this many times their canvas's size, so they're sharp close up
 SCALE = 3
@@ -295,6 +297,183 @@ def snowman_parts():
     return parts
 
 
+# The crib, the nativity in its stable, built from its parts, each drawn where it goes in
+# a 440 by 300 canvas: the stable in the middle, the shepherd come in from the left and
+# the three kings from the right, and standing at (200, 294), under the stable's middle
+CRIB = (440, 300)
+CRIB_STANDS = (200, 294)
+STRAW = "#e2bc58"
+STRAW_DARK = "#b98f32"
+THATCH = "#c9a24a"
+THATCH_DARK = "#9c7a30"
+WOOD = "#7a4f2a"
+INSIDE = "#4a2e16"
+ROBE_BLUE = "#2f5fb3"
+ROBE_BLUE_DARK = "#234a8c"
+VEIL = "#f2f0ea"
+HALO = "#f6d66b"
+
+
+def star_points(cx, cy, outer, inner, n=5):
+    return [(cx + math.cos(-math.pi / 2 + k * math.pi / n) * (outer if k % 2 == 0 else inner),
+             cy + math.sin(-math.pi / 2 + k * math.pi / n) * (outer if k % 2 == 0 else inner)) for k in range(2 * n)]
+
+
+def king(x, top, robe, trim, skin, gift, crown=GOLD):
+    """One of the three kings, facing left towards the stable, holding out a gift"""
+    b = path(f"M{x - 12} 290L{x - 8} {top + 24}Q{x} {top + 16} {x + 8} {top + 24}L{x + 13} 290Z", robe)
+    b += path(f"M{x + 2} {top + 22}Q{x + 8} {top + 24} {x + 8} {top + 30}L{x + 13} 290L{x + 4} 290Z", "#000000", ' opacity="0.18"')
+    b += rect(x - 12.5, 282, 26, 8, trim)
+    b += stroke(f"M{x - 4} {top + 22}L{x - 6} 288", trim, 2.5)
+    b += circle(x, top + 12, 8, skin)
+    b += circle(x - 4, top + 11, 1.2, BLACK)
+    b += poly([(x - 8, top + 6), (x - 8, top - 4), (x - 4, top + 1), (x, top - 6), (x + 4, top + 1), (x + 8, top - 4), (x + 8, top + 6)], crown)
+    b += circle(x, top - 6, 1.6, BERRY)
+    # The arm held out, and the gift in the hand
+    b += path(f"M{x - 4} {top + 30}Q{x - 14} {top + 40} {x - 18} {top + 44}L{x - 14} {top + 48}Q{x - 6} {top + 42} {x + 2} {top + 36}Z", robe)
+    b += circle(x - 17, top + 46, 3, skin)
+    b += gift(x - 20, top + 40)
+    return b
+
+
+def crib_parts():
+    """Each part, as (name, body, crop): what's drawn, and the box round it in the canvas"""
+    parts = []
+    # The stable: a thatched roof on posts, its plank back wall dark inside, straw on its floor
+    stable = poly([(28, 122), (200, 34), (372, 122)], THATCH)
+    stable += poly([(64, 120), (200, 58), (336, 120)], INSIDE)
+    for k in range(9):
+        t = (k + 0.5) / 9
+        stable += stroke(f"M{28 + t * 172:.1f} {122 - t * 88:.1f}L{40 + t * 160:.1f} {122 - t * 74:.1f}", THATCH_DARK, 2)
+        stable += stroke(f"M{372 - t * 172:.1f} {122 - t * 88:.1f}L{360 - t * 160:.1f} {122 - t * 74:.1f}", THATCH_DARK, 2)
+    stable += rect(72, 118, 256, 170, WOOD)
+    for x in range(94, 328, 24):
+        stable += stroke(f"M{x} 122L{x} 284", BROWN_DARK, 2)
+    stable += rect(52, 108, 296, 11, BROWN)
+    stable += rect(60, 112, 12, 178, BROWN_DARK)
+    stable += rect(328, 112, 12, 178, BROWN_DARK)
+    stable += ellipse(200, 287, 150, 9, STRAW)
+    for k in range(16):
+        x = 66 + k * 17
+        stable += stroke(f"M{x} 290L{x + 9} {283 + (k % 3)}", STRAW_DARK, 1.5)
+    parts.append(("stable", stable, (26, 32, 348, 266)))
+
+    manger = (stroke("M184 268L198 292M198 268L184 292M218 268L232 292M232 268L218 292", BROWN_DARK, 4)
+              + poly([(176, 250), (240, 250), (231, 272), (185, 272)], BROWN)
+              + rect(176, 248, 64, 5, BROWN_LIGHT)
+              + path("M172 252Q208 234 244 252Z", STRAW)
+              + stroke("M180 250L188 243M198 247L206 240M216 247L222 241M232 250L238 244", STRAW_DARK, 1.5))
+    parts.append(("manger", manger, (170, 234, 76, 60)))
+
+    baby = (circle(195, 239, 10, HALO, ' opacity="0.55"')
+            + ellipse(213, 242, 17, 6.5, VEIL)
+            + stroke("M204 237L204 248M214 236L214 248M223 238L223 247", FUR_SHADE, 1.2)
+            + circle(195, 240, 6.5, SKIN)
+            + stroke("M197 239L200 239", BROWN_DARK, 1))
+    parts.append(("baby", baby, (184, 228, 48, 22)))
+
+    mary = (path("M128 290Q126 244 142 212Q152 204 162 214Q170 250 176 290Z", ROBE_BLUE)
+            + path("M150 210Q164 216 168 250Q172 272 176 290L160 290Q164 250 150 210Z", ROBE_BLUE_DARK)
+            + path("M134 226Q130 206 144 192Q158 184 166 196Q170 214 164 242Q148 244 134 226Z", VEIL)
+            + circle(157, 199, 8, SKIN)
+            + path("M146 194Q150 182 162 186Q168 190 166 198Q160 190 150 196Z", VEIL)
+            + circle(161, 198, 1.2, BLACK)
+            + path("M158 222Q166 220 172 226L168 232Q162 230 156 230Z", ROBE_BLUE)
+            + ellipse(172, 228, 4, 3.5, SKIN))
+    parts.append(("mary", mary, (124, 180, 54, 114)))
+
+    joseph = (path("M244 290L250 196Q262 184 276 196L282 290Z", BROWN)
+              + path("M262 192Q276 196 278 230L282 290L268 290Q270 230 262 192Z", BROWN_DARK, ' opacity="0.6"')
+              + rect(248, 236, 31, 5, BROWN_LIGHT)
+              + circle(262, 178, 10, SKIN)
+              + path("M252 180Q252 196 262 198Q272 196 272 184Q266 190 258 188Q254 186 252 180Z", "#6b5a4a")
+              + path("M250 178Q250 162 264 162Q276 164 276 178L272 196L270 178Q262 170 254 176L254 196Z", "#c9b48a")
+              + circle(256, 176, 1.2, BLACK)
+              + stroke("M240 146Q236 138 242 134Q248 134 246 142L244 292", STICK, 4)
+              + path("M256 210Q250 216 246 222L250 226Q256 222 262 216Z", BROWN)
+              + ellipse(245, 223, 3.6, 3.6, SKIN))
+    parts.append(("joseph", joseph, (230, 130, 56, 164)))
+
+    # The ox lying at the back on the left, and the donkey standing at the back on the
+    # right, both looking at the manger
+    animals = (ellipse(94, 270, 30, 14, "#7a5a3c")
+               + ellipse(88, 265, 18, 7, "#8e6c4a")
+               + ellipse(114, 252, 11, 9, "#7a5a3c")
+               + ellipse(122, 256, 6, 5, "#c9a88a")
+               + stroke("M108 245Q102 234 108 230M118 244Q122 234 118 230", "#efe4c8", 2.5)
+               + circle(117, 249, 1.3, BLACK)
+               + ellipse(104, 248, 5, 2.5, "#5e4430")
+               + stroke("M300 262L298 286M334 262L336 286", "#6d6a72", 5)
+               + ellipse(318, 254, 26, 15, "#8d8a92")
+               + path("M300 248Q294 228 288 214L298 206Q306 226 314 242Z", "#8d8a92")
+               + ellipse(287, 214, 8, 12, "#8d8a92", ' transform="rotate(-30 287 214)"')
+               + ellipse(281, 222, 5.5, 5, "#5d5a62")
+               + stroke("M292 204L296 186M297 207L304 190", "#6d6a72", 4)
+               + stroke("M342 250Q350 258 346 270", "#6d6a72", 2.5)
+               + circle(285, 210, 1.3, BLACK))
+    parts.append(("animals", animals, (62, 182, 292, 106)))
+
+    shepherd = (stroke("M14 146Q8 134 16 128Q24 128 22 138L22 292", STICK, 3.5)
+                + path("M22 290L26 200Q36 188 48 200L54 290Z", "#a08a5a")
+                + path("M36 196Q50 200 50 240L54 290L44 290Q44 240 36 196Z", "#7d6a40")
+                + circle(36, 184, 9, "#c68a5c")
+                + path("M26 184Q26 168 37 168Q48 170 47 182L44 198L43 184Q36 176 29 182L29 198Z", "#d9c9a0")
+                + rect(27, 176, 19, 3, BERRY)
+                + circle(40, 183, 1.2, BLACK)
+                + path("M32 208Q26 216 23 222L27 226Q32 220 38 214Z", "#a08a5a")
+                + ellipse(23, 224, 3.4, 3.4, "#c68a5c")
+                + ellipse(62, 280, 14, 9, WHITE)
+                + circle(54, 276, 4.5, WHITE) + circle(62, 274, 4.5, WHITE) + circle(70, 276, 4.5, WHITE)
+                + ellipse(77, 272, 5, 4, "#3a3034")
+                + stroke("M56 288L56 292M68 288L68 292", "#3a3034", 2))
+    parts.append(("shepherd", shepherd, (6, 124, 80, 170)))
+
+    def casket(x, y):
+        return rect(x - 4, y, 8, 6, GOLD) + rect(x - 4, y, 8, 2, GOLD_DARK)
+
+    def jar(x, y):
+        return path(f"M{x - 3} {y}L{x + 3} {y}L{x + 4} {y + 7}L{x - 4} {y + 7}Z", "#c9c9d6") + rect(x - 2, y - 2, 4, 2, GOLD)
+
+    def urn(x, y):
+        return ellipse(x, y + 4, 4, 4, "#b0702a") + rect(x - 1.5, y - 2, 3, 3, "#b0702a")
+
+    kings = (king(360, 196, "#7b2cbf", GOLD, "#f2c3a0", casket)
+             + king(388, 186, "#b02525", GOLD, "#a86f45", jar)
+             + king(416, 200, "#1f6b3a", GOLD, "#6e4630", urn))
+    parts.append(("kings", kings, (336, 176, 104, 118)))
+
+    angel = (ellipse(186, 82, 14, 6, "#f3e6b0", ' transform="rotate(-30 186 82)"')
+             + ellipse(214, 82, 14, 6, "#f3e6b0", ' transform="rotate(30 214 82)"')
+             + path("M200 70L186 110L214 110Z", VEIL)
+             + ellipse(200, 59, 8, 2.5, "none", f' stroke="{GOLD}" stroke-width="1.6"')
+             + circle(200, 67, 6.5, SKIN)
+             + path("M193 66Q194 58 200 59Q206 58 207 66Q203 62 200 63Q196 62 193 66Z", GOLD))
+    parts.append(("angel", angel, (170, 54, 60, 58)))
+
+    star = (circle(200, 22, 21, HALO, ' opacity="0.3"')
+            + poly(star_points(200, 22, 17, 7), GOLD)
+            + poly(star_points(200, 22, 9, 4), "#fff1a8"))
+    parts.append(("star", star, (178, 0, 44, 44)))
+    return parts
+
+
+def icon_crib():
+    """The side rail's icon for the crib: a stable with a star over it and the baby in the
+    manger, 64 by 64"""
+    b = (poly(star_points(32, 9, 7, 3), GOLD)
+         + poly([(4, 32), (32, 16), (60, 32)], THATCH)
+         + poly([(12, 31), (32, 21), (52, 31)], INSIDE)
+         + rect(12, 30, 40, 28, WOOD)
+         + rect(9, 30, 5, 28, BROWN_DARK) + rect(50, 30, 5, 28, BROWN_DARK)
+         + stroke("M24 58L30 48M30 58L24 48M34 58L40 48M40 58L34 48", BROWN_DARK, 2)
+         + poly([(20, 46), (44, 46), (40, 52), (24, 52)], BROWN)
+         + path("M18 47Q32 38 46 47Z", STRAW)
+         + circle(26, 42, 5, HALO, ' opacity="0.6"')
+         + ellipse(34, 43, 7, 3, VEIL)
+         + circle(26, 42, 3, SKIN))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">\n  <!-- A stable with a star over it, and the baby in the manger -->\n{b}</svg>\n'
+
+
 def icon_snowman():
     """The side rail's icon for the snowman: 64 by 64"""
     b = (circle(32, 46, 14, SNOW) + circle(32, 26, 10, SNOW) + circle(32, 46, 14, "none", f' stroke="{SNOW_SHADE}" stroke-width="2"')
@@ -330,13 +509,20 @@ def main():
     for name, body, crop in snowman_parts():
         drawings[f"snowman-{name}.svg"] = svg(*SNOWMAN, body, f"The snowman's {name}, drawn where it goes on the finished snowman, which stands at (100, 334)")
         crops[name] = {"x": crop[0], "y": crop[1], "width": crop[2], "height": crop[3]}
+    crib_crops = {}
+    for name, body, crop in crib_parts():
+        drawings[f"crib-{name}.svg"] = svg(*CRIB, body, f"The crib's {name}, drawn where it goes in the finished crib, which stands at {CRIB_STANDS}")
+        crib_crops[name] = {"x": crop[0], "y": crop[1], "width": crop[2], "height": crop[3]}
     for name, drawing in drawings.items():
         (OUT / name).write_text(drawing)
     (ICONS / "snowman.svg").write_text(icon_snowman())
     (ICONS / "wreath.svg").write_text(icon_wreath())
+    (ICONS / "crib.svg").write_text(icon_crib())
+    CRIB_JSON.write_text(json.dumps({"canvas": {"width": CRIB[0], "height": CRIB[1]}, "stands": {"x": CRIB_STANDS[0], "y": CRIB_STANDS[1]},
+                                     "parts": crib_crops}, indent=2) + "\n")
     PARTS_JSON.write_text(json.dumps({"canvas": {"width": SNOWMAN[0], "height": SNOWMAN[1]}, "stands": {"x": 100, "y": 334},
                                       "parts": crops}, indent=2) + "\n")
-    print(f"Wrote {len(drawings)} drawings to {OUT}, two icons to {ICONS}, and the snowman's parts to {PARTS_JSON}")
+    print(f"Wrote {len(drawings)} drawings to {OUT}, three icons to {ICONS}, and the snowman's and the crib's parts to {PARTS_JSON} and {CRIB_JSON}")
 
 
 if __name__ == "__main__":

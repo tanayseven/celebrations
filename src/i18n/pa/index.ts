@@ -66,6 +66,29 @@ const pa = {
 			hat: "ਟੋਪੀ",
 			hatHint: "ਇਸ ਨੂੰ ਬਰਫ਼ ਦੇ ਪੁਤਲੇ ਦੇ ਸਿਰ 'ਤੇ ਖਿੱਚ ਕੇ ਲਿਆਓ",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ਕ੍ਰਿਸਮਸ ਦੀ ਝਾਕੀ ਬਣਾਓ",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "ਕ੍ਰਿਸਮਸ ਦੀ ਝਾਕੀ",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "ਝਾਕੀ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਇਸ ਨੂੰ ਆਪਣੇ ਬਰਾਂਡੇ 'ਤੇ ਖਿੱਚ ਕੇ ਲਿਆਓ",
+		cribPlace: "ਇਸ ਨੂੰ ਝਾਕੀ ਵਿੱਚ ਖਿੱਚ ਕੇ ਲਿਆਓ",
+		// Shown above the bar once a crib's finished
+		cribFinished: "ਤੁਹਾਡੀ ਝਾਕੀ ਤਿਆਰ ਹੈ! ਇੱਕ ਹੋਰ ਬਣਾਉਣ ਲਈ ਇੱਕ ਹੋਰ ਤਬੇਲਾ ਬਰਾਂਡੇ 'ਤੇ ਖਿੱਚ ਕੇ ਲਿਆਓ",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "ਤਬੇਲਾ",
+			manger: "ਖੁਰਲੀ",
+			baby: "ਬਾਲ ਯਿਸੂ",
+			mary: "ਮਰਿਯਮ",
+			joseph: "ਯੂਸੁਫ਼",
+			animals: "ਬਲਦ ਅਤੇ ਖੋਤਾ",
+			shepherd: "ਆਜੜੀ ਅਤੇ ਲੇਲਾ",
+			kings: "ਤਿੰਨ ਰਾਜੇ",
+			angel: "ਫ਼ਰਿਸ਼ਤਾ",
+			star: "ਬੈਤਲਹਮ ਦਾ ਤਾਰਾ",
+		},
 		housePickerHint: "ਇਸ ਨੂੰ ਕ੍ਰਿਸਮਸ ਲਈ ਸਜਾਓ। ਤੁਹਾਡੇ ਗੁਆਂਢੀ ਆਪਣੇ ਰੁੱਖ ਅਤੇ ਲਾਈਟਾਂ ਪਹਿਲਾਂ ਹੀ ਲਗਾ ਚੁੱਕੇ ਹਨ, ਅਤੇ ਬਰਫ਼ ਪੈ ਰਹੀ ਹੈ।",
 	},
 	tools: {

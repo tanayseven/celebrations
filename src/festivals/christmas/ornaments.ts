@@ -2,8 +2,9 @@ import {Application, Container, Graphics, PointData, Sprite} from "pixi.js"
 import type {Background} from "../../core/background"
 import type {Light, Lighting} from "../../core/lighting"
 import {LL} from "../../core/locale"
+import {happen} from "../../core/happenings"
 import {report} from "../../core/progress"
-import {createDragBar, Movable, Piece, pieceSprite, standIn} from "./dragBar"
+import {createDragBar, Movable, Piece, pieceSprite, standIn, standing} from "./dragBar"
 
 const treeUrl = "sprites/christmas/tree.svg"
 const starUrl = "sprites/christmas/star.svg"
@@ -70,6 +71,7 @@ const createOrnaments = (app: Application, background: Background, lighting: Lig
   glowLayer.eventMode = "none"
   background.decorations.addChild(glowLayer)
   const trees: Tree[] = []
+  const gifts: Gift[] = []
   const treeOf = new Map<Movable, Tree>()
   const giftOf = new Map<Movable, Gift>()
 
@@ -98,6 +100,7 @@ const createOrnaments = (app: Application, background: Background, lighting: Lig
         } else {
           putTree(at)
           report("treePlaced")
+          happen("decorated", {x: at.x, y: at.y - treeHeight * 0.55})
         }
       },
     } : undefined,
@@ -110,6 +113,7 @@ const createOrnaments = (app: Application, background: Background, lighting: Lig
       return tree && !tree.star ? {at: starAt(tree), put: () => {
         putStar(tree)
         report("ornamentHung")
+        happen("decorated", starAt(tree))
       }} : undefined
     },
   }
@@ -121,6 +125,7 @@ const createOrnaments = (app: Application, background: Background, lighting: Lig
       return tree && tree.baubles.length < mostBaubles ? {at, put: () => {
         putBauble(tree, at, tint)
         report("ornamentHung")
+        happen("decorated", at)
       }} : undefined
     },
   })
@@ -132,6 +137,7 @@ const createOrnaments = (app: Application, background: Background, lighting: Lig
       return tree && tree.bulbs.length === 0 ? {at, put: () => {
         lightUp(tree, Math.random)
         report("ornamentHung")
+        happen("decorated", {x: tree.at.x, y: tree.at.y - treeHeight * 0.55})
       }} : undefined
     },
   }
@@ -149,6 +155,7 @@ const createOrnaments = (app: Application, background: Background, lighting: Lig
           showGift(gift, true)
         } else {
           putGift(at, true)
+          happen("decorated", at)
         }
       },
     } : undefined,
@@ -254,12 +261,14 @@ const createOrnaments = (app: Application, background: Background, lighting: Lig
     sprite.zIndex = at.y
     background.decorations.addChild(sprite)
     const gift: Gift = {sprite, shape: standIn(app, lighting, giftPiece, at)}
+    gifts.push(gift)
     if (ownable) {
       const movable: Movable = {
         display: sprite, piece: giftPiece,
         lift: () => showGift(gift, false),
         drop: () => showGift(gift, true),
         remove: () => {
+          gifts.splice(gifts.indexOf(gift), 1)
           sprite.destroy()
           gift.shape.destroy()
           bar.removeMovable(movable)
@@ -283,6 +292,10 @@ const createOrnaments = (app: Application, background: Background, lighting: Lig
 
   return {
     ...bar,
+    // Every tree and present that's shown, the neighbours' too, for the people on the
+    // porches to walk round and admire
+    standingAt: () => [...trees.map(tree => tree.sprite), ...gifts.map(gift => gift.sprite)]
+      .filter(sprite => sprite.visible).map(standing),
     // Puts a decorated tree on a neighbour's porch, at a point, lit, with a star and
     // baubles and a present or two under it, made up by a seed, the same every time
     putFixed(at: PointData, seed: number) {

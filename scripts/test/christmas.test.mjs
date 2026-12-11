@@ -4,7 +4,7 @@
 // signs, that the bar's tree says what it is and how it's put up, that a tree dragged
 // onto the porch, and a star dragged onto it, show there, and that its lights dragged
 // onto it light it up; that Santa dragged onto the porch stands there; and that a
-// snowman's built a step at a time, its parts refused out of order.
+// snowman and a crib are each built a step at a time, their parts refused out of order.
 //
 //   npm run test:e2e
 //
@@ -28,9 +28,11 @@ const porch = {x: 450, y: 225}
 // The top of a tree put there, where its star goes, and a point on its branches
 const treeTop = {x: 450, y: 12}
 const branches = {x: 450, y: 110}
-// The rail's buttons down the left: the tree, the fairy lights, the outdoor decorations
-// and the snowman
-const rail = {ornaments: {x: 56, y: 60}, decorate: {x: 56, y: 138}, outdoor: {x: 56, y: 216}, snowman: {x: 56, y: 294}}
+// The rail's buttons down the left: the tree, the fairy lights, the outdoor decorations,
+// the snowman and the crib, shrunk to fit the screen's height
+const rail = {
+  ornaments: {x: 51, y: 43}, decorate: {x: 51, y: 110}, outdoor: {x: 51, y: 177}, snowman: {x: 51, y: 244}, crib: {x: 51, y: 311},
+}
 // A finger dragging something shows it this far above and to the left of it, as
 // src/core/touchMarker.ts does
 const lift = 64
@@ -59,7 +61,7 @@ before(async () => {
   touchscreen = await context.newCDPSession(page)
   page.on("pageerror", error => errors.push(error.message))
   // Close up on the porch, where it puts things, as the other tests start
-  await page.goto(`http://localhost:${port}/?start=porch`)
+  await page.goto(`http://localhost:${port}/?start=porch&guests=off`)
   await page.getByRole("button", {name: "English"}).tap()
   for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
     await page.getByText(text).waitFor({timeout: 60000})
@@ -245,5 +247,32 @@ test("a snowman's built a step at a time, and a part taken out of order says wha
   const again = await page.getByText("Drag it onto your porch to start a snowman").waitFor({timeout: 10000}).then(() => true, () => false)
   await touchscreen.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []})
   assert.ok(again, "the big snowball says to start another")
+  assert.deepEqual(errors, [])
+})
+
+test("a crib's put together a step at a time, from its stable to the star over it", async () => {
+  await pickTool(rail.crib)
+  // The manger, before there's a stable to put it in
+  await touchscreen.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [slot(1)]})
+  const refused = await page.getByText("Not yet: first, the Stable").waitFor({timeout: 10000}).then(() => true, () => false)
+  await touchscreen.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []})
+  assert.ok(refused, "the manger says the stable comes first")
+  await page.waitForTimeout(500)
+  // The stable, held by its middle, so it stands on the left of the porch, and each part
+  // after it dragged into it
+  const stable = {x: 200, y: 150}
+  const inside = {x: 200, y: 120}
+  const empty = await pixelsAt(inside, 40)
+  await touchDrag(slot(0), stable)
+  const built = await changedSince(empty, inside, 40)
+  assert.ok(built > 0.4, `the stable's where it's put (${built} of it changed)`)
+  for (let part = 1; part < 10; part++) {
+    await touchDrag(slot(part), inside)
+  }
+  // Finished, the stable can be taken again, to build another
+  await touchscreen.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [slot(0)]})
+  const again = await page.getByText("Drag it onto your porch to start a crib").waitFor({timeout: 10000}).then(() => true, () => false)
+  await touchscreen.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []})
+  assert.ok(again, "the stable says to start another")
   assert.deepEqual(errors, [])
 })

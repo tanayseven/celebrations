@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="1320" height="900">
+  <!-- The crib's joseph, drawn where it goes in the finished crib, which stands at (200, 294) -->
+  <path d="M244 290L250 196Q262 184 276 196L282 290Z" fill="#8a5a32"/>
+  <path d="M262 192Q276 196 278 230L282 290L268 290Q270 230 262 192Z" fill="#5e3a1c" opacity="0.6"/>
+  <rect x="248.0" y="236.0" width="31.0" height="5.0" fill="#c49464"/>
+  <circle cx="262.0" cy="178.0" r="10.0" fill="#f2c3a0"/>
+  <path d="M252 180Q252 196 262 198Q272 196 272 184Q266 190 258 188Q254 186 252 180Z" fill="#6b5a4a"/>
+  <path d="M250 178Q250 162 264 162Q276 164 276 178L272 196L270 178Q262 170 254 176L254 196Z" fill="#c9b48a"/>
+  <circle cx="256.0" cy="176.0" r="1.2" fill="#24222a"/>
+  <path d="M240 146Q236 138 242 134Q248 134 246 142L244 292" fill="none" stroke="#6b4325" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 210Q250 216 246 222L250 226Q256 222 262 216Z" fill="#8a5a32"/>
+  <ellipse cx="245.0" cy="223.0" rx="3.6" ry="3.6" fill="#f2c3a0"/>
+
+</svg>

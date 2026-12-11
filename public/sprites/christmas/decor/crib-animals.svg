@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="1320" height="900">
+  <!-- The crib's animals, drawn where it goes in the finished crib, which stands at (200, 294) -->
+  <ellipse cx="94.0" cy="270.0" rx="30.0" ry="14.0" fill="#7a5a3c"/>
+  <ellipse cx="88.0" cy="265.0" rx="18.0" ry="7.0" fill="#8e6c4a"/>
+  <ellipse cx="114.0" cy="252.0" rx="11.0" ry="9.0" fill="#7a5a3c"/>
+  <ellipse cx="122.0" cy="256.0" rx="6.0" ry="5.0" fill="#c9a88a"/>
+  <path d="M108 245Q102 234 108 230M118 244Q122 234 118 230" fill="none" stroke="#efe4c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="117.0" cy="249.0" r="1.3" fill="#24222a"/>
+  <ellipse cx="104.0" cy="248.0" rx="5.0" ry="2.5" fill="#5e4430"/>
+  <path d="M300 262L298 286M334 262L336 286" fill="none" stroke="#6d6a72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="318.0" cy="254.0" rx="26.0" ry="15.0" fill="#8d8a92"/>
+  <path d="M300 248Q294 228 288 214L298 206Q306 226 314 242Z" fill="#8d8a92"/>
+  <ellipse cx="287.0" cy="214.0" rx="8.0" ry="12.0" fill="#8d8a92" transform="rotate(-30 287 214)"/>
+  <ellipse cx="281.0" cy="222.0" rx="5.5" ry="5.0" fill="#5d5a62"/>
+  <path d="M292 204L296 186M297 207L304 190" fill="none" stroke="#6d6a72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M342 250Q350 258 346 270" fill="none" stroke="#6d6a72" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="285.0" cy="210.0" r="1.3" fill="#24222a"/>
+
+</svg>

@@ -66,6 +66,29 @@ const bn = {
 			hat: "টুপি",
 			hatHint: "এটি টেনে স্নোম্যানের মাথায় আনুন",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ক্রিব বানান",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "বড়দিনের ক্রিব",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "ক্রিব শুরু করতে এটি টেনে আপনার বারান্দায় আনুন",
+		cribPlace: "এটি টেনে ক্রিবের ভেতরে বসান",
+		// Shown above the bar once a crib's finished
+		cribFinished: "আপনার ক্রিব তৈরি! আরেকটা বানাতে আরেকটা গোয়ালঘর টেনে বারান্দায় আনুন",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "গোয়ালঘর",
+			manger: "যাবপাত্র",
+			baby: "শিশু যিশু",
+			mary: "মা মরিয়ম",
+			joseph: "যোসেফ",
+			animals: "ষাঁড় আর গাধা",
+			shepherd: "রাখাল আর মেষশাবক",
+			kings: "তিন জ্ঞানী রাজা",
+			angel: "স্বর্গদূত",
+			star: "বেথলেহেমের তারা",
+		},
 		housePickerHint: "বড়দিনের জন্য এটি সাজান। আপনার প্রতিবেশীরা তাঁদের গাছ আর আলো আগেই লাগিয়ে ফেলেছেন, আর বরফ পড়ছে।",
 	},
 	tools: {

@@ -1,0 +1,72 @@
+{
+  "canvas": {
+    "width": 440,
+    "height": 300
+  },
+  "stands": {
+    "x": 200,
+    "y": 294
+  },
+  "parts": {
+    "stable": {
+      "x": 26,
+      "y": 32,
+      "width": 348,
+      "height": 266
+    },
+    "manger": {
+      "x": 170,
+      "y": 234,
+      "width": 76,
+      "height": 60
+    },
+    "baby": {
+      "x": 184,
+      "y": 228,
+      "width": 48,
+      "height": 22
+    },
+    "mary": {
+      "x": 124,
+      "y": 180,
+      "width": 54,
+      "height": 114
+    },
+    "joseph": {
+      "x": 230,
+      "y": 130,
+      "width": 56,
+      "height": 164
+    },
+    "animals": {
+      "x": 62,
+      "y": 182,
+      "width": 292,
+      "height": 106
+    },
+    "shepherd": {
+      "x": 6,
+      "y": 124,
+      "width": 80,
+      "height": 170
+    },
+    "kings": {
+      "x": 336,
+      "y": 176,
+      "width": 104,
+      "height": 118
+    },
+    "angel": {
+      "x": 170,
+      "y": 54,
+      "width": 60,
+      "height": 58
+    },
+    "star": {
+      "x": 178,
+      "y": 0,
+      "width": 44,
+      "height": 44
+    }
+  }
+}

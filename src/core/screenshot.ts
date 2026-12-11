@@ -4,9 +4,9 @@ import {LL} from "./locale"
 import {withoutHints} from "./outline"
 import {shareFile} from "./share"
 import {wasLongPressed} from "./tooltip"
+import {highlightHex} from "./theme"
 
 const siteUrl = "https://diwali.tanay.tech"
-const highlight = "#ffd700"
 const fileName = "celebrations.png"
 // The address printed in the photo's bottom-right corner, sized to the photo
 const urlHeightShare = 0.045
@@ -41,7 +41,7 @@ const takePhoto = (app: Application, scene: Container) => {
   context.beginPath()
   context.roundRect(left, top, pillWidth, pillHeight, pillHeight / 2)
   context.fill()
-  context.fillStyle = highlight
+  context.fillStyle = highlightHex()
   context.fillText(siteUrl, left + padX, top + pillHeight / 2)
   return new Promise<Blob>((resolve, reject) =>
     shot.toBlob(blob => blob ? resolve(blob) : reject(new Error("Couldn't make the photo")), "image/png"))
@@ -81,18 +81,18 @@ const createScreenshotButton = (app: Application, scene: Container, radius: numb
   // A camera: its body, the bump on top and the lens
   const camera = new Graphics()
     .roundRect(-12, -7, 24, 17, 4)
-    .stroke({width: 2.5, color: highlight})
+    .stroke({width: 2.5, color: highlightHex()})
     .roundRect(-5, -11, 10, 4, 1.5)
-    .fill(highlight)
+    .fill(highlightHex())
     .circle(0, 1.5, 5)
-    .stroke({width: 2.5, color: highlight})
+    .stroke({width: 2.5, color: highlightHex()})
   button.addChild(circle, camera)
   button.eventMode = "static"
   button.cursor = "pointer"
   const render = (hovered: boolean) => circle.clear()
     .circle(0, 0, radius)
     .fill(0x1a1a1a)
-    .stroke({width: 3, color: hovered ? highlight : 0x555555})
+    .stroke({width: 3, color: hovered ? highlightHex() : 0x555555})
   render(false)
   button.on("pointerover", () => render(true))
   button.on("pointerout", () => render(false))

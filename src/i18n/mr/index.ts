@@ -66,6 +66,29 @@ const mr = {
 			hat: "टोपी",
 			hatHint: "ती ओढून बर्फाच्या माणसाच्या डोक्यावर ठेवा",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ख्रिस्तजन्माचा देखावा बनवा",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "नाताळचा देखावा",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "देखावा सुरू करण्यासाठी तो ओढून ओसरीवर ठेवा",
+		cribPlace: "ते ओढून देखाव्यात ठेवा",
+		// Shown above the bar once a crib's finished
+		cribFinished: "तुमचा देखावा तयार झाला! अजून एक बनवण्यासाठी आणखी एक गोठा ओढून ओसरीवर ठेवा",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "गोठा",
+			manger: "गव्हाण",
+			baby: "बाळ येशू",
+			mary: "मरिया",
+			joseph: "योसेफ",
+			animals: "बैल आणि गाढव",
+			shepherd: "मेंढपाळ आणि कोकरू",
+			kings: "तीन ज्ञानी राजे",
+			angel: "देवदूत",
+			star: "बेथलेहेमचा तारा",
+		},
 		housePickerHint: "नाताळसाठी ते सजवा. तुमच्या शेजाऱ्यांनी आपली झाडं आणि दिवे आधीच लावले आहेत, आणि बर्फ पडतोय.",
 	},
 	tools: {

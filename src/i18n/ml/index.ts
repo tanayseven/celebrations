@@ -66,6 +66,29 @@ const ml = {
 			hat: "തൊപ്പി",
 			hatHint: "അത് വലിച്ച് മഞ്ഞുമനുഷ്യന്റെ തലയിൽ വയ്ക്കൂ",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ഒരു പുൽക്കൂട് ഒരുക്കൂ",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "ക്രിസ്മസ് പുൽക്കൂട്",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "പുൽക്കൂട് തുടങ്ങാൻ അത് വലിച്ച് ഉമ്മറത്ത് വയ്ക്കൂ",
+		cribPlace: "അത് വലിച്ച് പുൽക്കൂട്ടിൽ വയ്ക്കൂ",
+		// Shown above the bar once a crib's finished
+		cribFinished: "നിങ്ങളുടെ പുൽക്കൂട് തയ്യാർ! ഒന്നുകൂടി ഒരുക്കാൻ മറ്റൊരു കാലിത്തൊഴുത്ത് ഉമ്മറത്തേക്ക് വലിച്ചിടൂ",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "കാലിത്തൊഴുത്ത്",
+			manger: "പുൽത്തൊട്ടി",
+			baby: "ഉണ്ണിയേശു",
+			mary: "മറിയം",
+			joseph: "യൗസേപ്പ്",
+			animals: "കാളയും കഴുതയും",
+			shepherd: "ഇടയനും കുഞ്ഞാടും",
+			kings: "മൂന്ന് രാജാക്കന്മാർ",
+			angel: "മാലാഖ",
+			star: "ബെത്‌ലഹേം നക്ഷത്രം",
+		},
 		housePickerHint: "ക്രിസ്മസിനായി അത് അലങ്കരിക്കൂ. നിങ്ങളുടെ അയൽക്കാർ അവരുടെ മരങ്ങളും വിളക്കുകളും നേരത്തേ ഒരുക്കിക്കഴിഞ്ഞു, മഞ്ഞ് പെയ്യുന്നുണ്ട്.",
 	},
 	tools: {

@@ -9,6 +9,7 @@ import {LL, loadLocale, preferredLocale, savedLocale} from "./core/locale"
 import {createPortraitWarning} from "./core/portraitWarning"
 import type {Festival, Stage} from "./core/scene"
 import {showSoundSplash, showSplashWarning} from "./core/splashWarning"
+import {setTheme} from "./core/theme"
 import {siteFestival} from "./siteFestival"
 import {handAssets} from "./core/touchMarker"
 import {christmas} from "./festivals/christmas"
@@ -38,6 +39,10 @@ const main = async () => {
   // The site's festival, or the one the link asked for, if either, whose music is
   // loaded with everything else, to start the moment it's opened
   const chosen = siteFestival(window.location.hostname, window.location.search)
+  // In its colours from the start, if it's known already
+  if (chosen) {
+    setTheme(festivals[chosen].theme)
+  }
   // Whatever is on screen right now, laid out again whenever the window changes size
   const screens: Stage["screens"] = []
 
@@ -76,6 +81,7 @@ const main = async () => {
     {key: "diwali", icon: festivalIcons.diwali, name: LL.festivals.diwali(), about: LL.festivals.diwaliAbout()},
     {key: "christmas", icon: festivalIcons.christmas, name: LL.festivals.christmas(), about: LL.festivals.christmasAbout()},
   ])
+  setTheme(festivals[picked].theme)
   audio.playTracks(festivals[picked].music)
   await festivals[picked].play({app, audio, locale, portraitWarning, screens, failed})
 }

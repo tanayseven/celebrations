@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="1320" height="900">
+  <!-- The crib's angel, drawn where it goes in the finished crib, which stands at (200, 294) -->
+  <ellipse cx="186.0" cy="82.0" rx="14.0" ry="6.0" fill="#f3e6b0" transform="rotate(-30 186 82)"/>
+  <ellipse cx="214.0" cy="82.0" rx="14.0" ry="6.0" fill="#f3e6b0" transform="rotate(30 214 82)"/>
+  <path d="M200 70L186 110L214 110Z" fill="#f2f0ea"/>
+  <ellipse cx="200.0" cy="59.0" rx="8.0" ry="2.5" fill="none" stroke="#f2bf3a" stroke-width="1.6"/>
+  <circle cx="200.0" cy="67.0" r="6.5" fill="#f2c3a0"/>
+  <path d="M193 66Q194 58 200 59Q206 58 207 66Q203 62 200 63Q196 62 193 66Z" fill="#f2bf3a"/>
+
+</svg>

@@ -1,15 +1,14 @@
 import {Application, Container, Graphics, PointData, Sprite} from "pixi.js"
-import {doorway, porchFloor, porchPots} from "../../core/background"
-import type {Background} from "../../core/background"
-import {createFigure, looks, makeLook} from "./guestFigures"
-import type {Action, Figure, Look, Role} from "./guestFigures"
-import type {FireworkKind} from "./fireworks"
-import {onHappening} from "../../core/happenings"
-import type {Happening} from "../../core/happenings"
-import type {Light, Lighting} from "../../core/lighting"
+import type {Background} from "./background"
+import {createFigure} from "./figure"
+import type {Action, Figure, Holdable, Look, Role} from "./figure"
+import {onHappening} from "./happenings"
+import type {Happening} from "./happenings"
+import type {Light, Lighting} from "./lighting"
 
 // The family and friends celebrating on the porch. They come out of the house's front
-// door now and then, wander about, chat, admire what's lit, and go back in. They turn
+// door now and then, wander about, chat, admire what's lit or put up, and go back in,
+// cheering or clapping as something's put up on their porch. At Diwali they turn
 // to watch a firework's fuse being lit, stepping back if they're close, cheer or clap
 // as it goes off and flinch at a bang; they look up and point at a kandil as it's lit,
 // and go over to a diya as it's lit to fold their hands to it. Now and then one comes
@@ -17,7 +16,8 @@ import type {Light, Lighting} from "../../core/lighting"
 // the player's like any other. They're only seen, never pressed: presses go through
 // them to whatever's behind
 
-// What they can see on the porch, from the tools that put it there
+// What they can see on the porch, from the tools that put it there, and what they
+// carry about it
 type Porch = {
   diyas?: {
     placedAt: () => (PointData & {lit: boolean})[]
@@ -25,7 +25,7 @@ type Porch = {
   }
   fireworks?: {
     placedAt: () => (PointData & {alight: boolean})[]
-    placeForGuest: (kind: FireworkKind, at: PointData) => object
+    placeForGuest(kind: string, at: PointData): object
     lightForGuest: (firework: object, at: PointData) => boolean
     spent: () => (PointData & {firework: object, since: number})[]
     clearSpent: (firework: object) => boolean
@@ -34,6 +34,17 @@ type Porch = {
   kandils?: {standingAt: () => PointData[], litAt: () => PointData[]}
   // The middle of each rangoli design put down, and how far it reaches across and down
   rangoli?: {placedAt: () => PointData[], reach: {x: number, y: number}}
+  // The fireworks a family brings out to set off, the commoner ones more often
+  fireworkKinds?: string[]
+  // Anything else standing on the floor, to walk round: each by its foot, and how far it
+  // reaches across and down the floor, as the floor's seen at a slant
+  standing?: () => {at: PointData, x: number, y: number}[]
+  // What else they go over to admire, by the point they look at
+  sights?: () => PointData[]
+  // How they admire something lit, or put up, besides looking at it
+  admireWith?: Action
+  // What can be put in their hands
+  holdable?: () => Holdable
 }
 
 // A house the guests live in: its open door, from its top to the step at its foot,
@@ -53,22 +64,6 @@ type Home = {
 // the family
 type Member = {look: Look, speed: number, firstOut: number, child?: boolean, follows?: number}
 
-// The first house, the one the scene's built round
-const firstHome: Home = {
-  door: {left: doorway.topLeft.x, right: doorway.bottomRight.x, top: doorway.topLeft.y, bottom: doorway.bottomRight.y},
-  floor: porchFloor,
-  pots: porchPots,
-}
-
-// And its family. The grandson follows his grandfather in and out, and stays near him
-const firstFamily: Member[] = [
-  {look: looks.grandfather, speed: 22, firstOut: 2},
-  {look: looks.grandson, speed: 34, firstOut: 2.8, child: true, follows: 0},
-  {look: looks.sari, speed: 28, firstOut: 7},
-  {look: looks.youngMan, speed: 32, firstOut: 12},
-  {look: looks.girl, speed: 36, firstOut: 17, child: true},
-]
-
 // A source of randomness that gives the same numbers from the same seed, so a house's
 // family looks the same each time
 const seeded = (seed: number) => () => {
@@ -79,8 +74,9 @@ const seeded = (seed: number) => () => {
 }
 
 // A family made up for a house from a seed: grandparents, perhaps, a couple or two,
-// and children, who each follow one of the grown-ups, and their outfits and looks
-const familyFor = (seed: number): Member[] => {
+// and children, who each follow one of the grown-ups, and their outfits and looks, as
+// the festival dresses each role
+const familyFor = (seed: number, makeLook: (role: Role, random: () => number) => Look): Member[] => {
   const random = seeded(seed)
   const roles: Role[] = []
   if (random() < 0.6) {
@@ -142,10 +138,9 @@ const keepFromKandil = 28
 // they put down in all
 const mostDiyas = 18
 const mostGuestDiyas = 12
-// The fireworks they bring out to set off, the commoner ones more often, how many can
-// be on their porch, lit or not, for them to bring out another, how far from anyone
-// they put one down, and how long a burnt-out one's left before it's cleared away
-const guestFireworks: FireworkKind[] = ["anar", "anar", "anar", "chakri", "chakri", "chakri", "rocket", "rocket", "skyshot", "laddi", "sutli"]
+// How many fireworks can be on their porch, lit or not, for them to bring out another,
+// how far from anyone they put one down, and how long a burnt-out one's left before
+// it's cleared away
 const mostFireworks = 5
 const fireworkClearance = 60
 const clearAfter = 6
@@ -201,7 +196,7 @@ type Guest = {
   carrying?: PointData
   // The firework they've brought out, where they mean to put it, and once it's down,
   // what to light it by
-  firework?: {kind: FireworkKind, spot: PointData, placed?: object}
+  firework?: {kind: string, spot: PointData, placed?: object}
   // A burnt-out firework they're going over to clear away
   clearing?: PointData & {firework: object}
   // When they'll next think of setting off a firework
@@ -231,9 +226,10 @@ type Family = "player" | "neighbour"
 // A family on a house's porch, coming and going through its door
 const createGuests = (
   app: Application, background: Background, lighting: Lighting, porch: Porch,
-  home: Home = firstHome, family: Member[] = firstFamily, whose: Family = "neighbour",
+  home: Home, family: Member[], whose: Family = "neighbour",
 ) => {
   const decorates = whose === "neighbour"
+  const admireWith = porch.admireWith ?? "namaste"
   const layer = background.decorations
   const {floor, pots} = home
   const isOnFloor = (point: PointData) => isInside(point, floor)
@@ -257,14 +253,14 @@ const createGuests = (
   const flame = {x: 0, y: 0}
 
   const guests: Guest[] = family.map(({look, speed, firstOut, child = false}) => {
-    const figure = createFigure(look)
+    const figure = createFigure(look, porch.holdable?.())
     figure.root.eventMode = "none"
     figure.root.visible = false
-    const silhouette = createFigure(look)
+    const silhouette = createFigure(look, porch.holdable?.())
     silhouette.root.visible = false
     lighting.inFrontOfHouse.addChild(silhouette.root)
     // And another, cut out of the glows of the lights behind them
-    const shield = createFigure(look)
+    const shield = createFigure(look, porch.holdable?.())
     shield.root.visible = false
     lighting.people.addChild(shield.root)
     const mask = new Graphics().rect(door.left, door.top, door.right - door.left, door.bottom - door.top + 4).fill(0xffffff)
@@ -299,7 +295,8 @@ const createGuests = (
   const waitingHere = () => (porch.fireworks?.waiting(lightAfter) ?? [])
     .filter(waiting => isOnFloor(waiting) && !lighting_.has(waiting.firework))
   // Whether a grown-up could go and fetch a firework to set off now
-  const couldSetOff = (guest: Guest) => decorates && !guest.child && porch.fireworks !== undefined && now >= guest.nextFireworkAt
+  const couldSetOff = (guest: Guest) => decorates && !guest.child && porch.fireworks !== undefined
+    && !!porch.fireworkKinds?.length && now >= guest.nextFireworkAt
     && fireworksHere().length < mostFireworks && !fireworksHere().some(firework => firework.alight)
     && !guests.some(other => other.firework)
 
@@ -364,6 +361,7 @@ const createGuests = (
     ...(porch.rangoli?.placedAt() ?? []).map(at => ({at, ...porch.rangoli!.reach})),
     ...pots.map(at => ({at, x: 20, y: 10})),
     ...(home.bin ? [{at: home.bin, x: 14, y: 8}] : []),
+    ...(porch.standing?.() ?? []),
   ].filter(({at}) => isOnFloor(at) || pots.includes(at) || at === home.bin)
   // How far a point is inside something on the floor, as a share of its reach: under 1
   // is on it
@@ -454,7 +452,7 @@ const createGuests = (
       const others = guests.filter(other => other !== guest && !other.isInside)
       const spot = freeSpot(fireworkClearance, {avoid: [...others, outside]})
       if (spot) {
-        guest.firework = {kind: pick(guestFireworks), spot}
+        guest.firework = {kind: pick(porch.fireworkKinds!), spot}
         guest.figure.carrying("firework")
       }
     }
@@ -611,7 +609,10 @@ const createGuests = (
       }
     } else if (roll < 0.4) {
       // Over to admire something lit
-      const lit = [...(porch.kandils?.litAt() ?? []), ...(porch.diyas?.placedAt().filter(diya => diya.lit) ?? [])]
+      const lit = [
+        ...(porch.kandils?.litAt() ?? []), ...(porch.diyas?.placedAt().filter(diya => diya.lit) ?? []),
+        ...(porch.sights?.().filter(sight => isOnFloor({x: sight.x, y: Math.max(sight.y, porchBack + 6)})) ?? []),
+      ]
       if (lit.length) {
         const thing = pick(lit)
         const spot = freeSpot(keepFromDiya, {near: thing, reach: 60, from: guest})
@@ -619,7 +620,7 @@ const createGuests = (
           const up = thing.y < porchBack - 20
           return [
             {do: "walk", to: spot, pace: random(0.7, 1)},
-            {do: "act", action: up ? {point: thing} : chance(0.5) ? "namaste" : "idle", for: random(1.5, 3), face: thing},
+            {do: "act", action: up ? {point: thing} : chance(0.5) ? admireWith : "idle", for: random(1.5, 3), face: thing},
           ]
         }
       }
@@ -752,6 +753,14 @@ const createGuests = (
         {do: "act", action: "namaste", for: random(1.5, 2.5), face: at},
         ...after(),
       ]
+    } else if (kind === "decorated") {
+      // Something put up on the porch or the house: those near enough turn to it, and the
+      // children cheer, the grown-ups clap or point it out
+      if (away > 320 || !chance(0.8)) {
+        return
+      }
+      const action: Action = child ? "cheer" : pick<Action>(["clap", "clap", {point: at}, admireWith])
+      guest.plan = [{do: "act", action, for: random(1.8, 3.2), face: at}, ...after()]
     }
     guest.elapsed = 0
     guest.figure.setAction("idle")

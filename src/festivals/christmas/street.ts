@@ -42,6 +42,9 @@ const europeanStreet: StreetLook = {
   },
   // A snowy pavement of pale flags, and a road of dark cobbles with no line down it
   road: {footpath: 0x8d96b0, joint: 0x747d98, kerb: 0xa9b3cc, road: 0x3a3e50, line: 0x444a5e},
+  // A brighter night than Diwali's, as moonlight off the snow lights the street up, so
+  // the decorations and the families on the porches show more
+  night: 0x6c76a8,
   // Snow lying pale under a frosty night
   pickerBackground: "radial-gradient(ellipse at 50% 125%, #5d6f96 0%, transparent 55%), linear-gradient(180deg, #0a1430, #16244a 60%, #22345e)",
 }

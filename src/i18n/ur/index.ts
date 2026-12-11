@@ -66,6 +66,29 @@ const ur = {
 			hat: "ٹوپی",
 			hatHint: "اسے برف کے پتلے کے سر پر گھسیٹ کر لائیں",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "کرسمس کی جھانکی بنائیں",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "کرسمس کی جھانکی",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "جھانکی شروع کرنے کے لیے اسے اپنے برآمدے پر گھسیٹ کر لائیں",
+		cribPlace: "اسے جھانکی میں گھسیٹ کر لائیں",
+		// Shown above the bar once a crib's finished
+		cribFinished: "آپ کی جھانکی تیار ہے! ایک اور بنانے کے لیے ایک اور اصطبل برآمدے پر گھسیٹ کر لائیں",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "اصطبل",
+			manger: "چرنی",
+			baby: "ننھے یسوع",
+			mary: "مریم",
+			joseph: "یوسف",
+			animals: "بیل اور گدھا",
+			shepherd: "چرواہا اور میمنا",
+			kings: "تین مجوسی بادشاہ",
+			angel: "فرشتہ",
+			star: "بیت لحم کا ستارہ",
+		},
 		housePickerHint: "اسے کرسمس کے لیے سجائیں۔ آپ کے پڑوسی اپنے درخت اور روشنیاں پہلے ہی لگا چکے ہیں، اور برف گر رہی ہے۔",
 	},
 	tools: {

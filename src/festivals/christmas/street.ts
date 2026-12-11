@@ -21,6 +21,16 @@ const europeanStreet: StreetLook = {
     ganeshKunj: `${art}/huize-hulst.svg`,
     anandVilla: `${art}/haus-edelweiss.svg`,
   },
+  // Without its wreath, garlands, fir in its window boxes or a tree behind its door, for
+  // the player's own house, as the neighbours' are already decorated
+  bareHouses: {
+    lakshmiSadan: `${art}/bare/rose-cottage.svg`,
+    thulasiMana: `${art}/bare/maison-noel.svg`,
+    deepaNiwas: `${art}/bare/tannenhof.svg`,
+    saiKrupa: `${art}/bare/villa-stella.svg`,
+    ganeshKunj: `${art}/bare/huize-hulst.svg`,
+    anandVilla: `${art}/bare/haus-edelweiss.svg`,
+  },
   pots: false,
   names: {
     lakshmiSadan: "Rose Cottage",

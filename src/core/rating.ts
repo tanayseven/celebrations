@@ -80,7 +80,7 @@ const createRating = (settings: SettingsPanel, isBusy: () => boolean = () => fal
   }
   window.addEventListener("pointerdown", onPress, true)
   const stop = onProgress(done => {
-    if (done === "kandilLit" || done === "rangoliPlaced" || done === "ornamentHung") {
+    if (done === "kandilLit" || done === "rangoliPlaced" || done === "ornamentHung" || done === "snowmanBuilt") {
       made = true
       wait()
     }

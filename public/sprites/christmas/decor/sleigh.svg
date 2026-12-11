@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="960" height="600">
+  <!-- Santa's sleigh, red with gold scrolls, on gold runners, presents piled in the back, standing on the middle of its bottom edge -->
+  <rect x="178.0" y="40.0" width="54.0" height="50.0" fill="#3a7bd5"/>
+  <rect x="201.0" y="40.0" width="8.0" height="50.0" fill="#f2bf3a"/>
+  <rect x="178.0" y="60.0" width="54.0" height="7.0" fill="#f2bf3a"/>
+  <rect x="226.0" y="30.0" width="50.0" height="60.0" fill="#2f9e4f"/>
+  <rect x="247.0" y="30.0" width="8.0" height="60.0" fill="#d62f2f"/>
+  <rect x="226.0" y="54.0" width="50.0" height="7.0" fill="#d62f2f"/>
+  <rect x="204.0" y="18.0" width="40.0" height="30.0" fill="#f2c94c"/>
+  <rect x="220.0" y="18.0" width="8.0" height="30.0" fill="#d62f2f"/>
+  <rect x="204.0" y="30.0" width="40.0" height="7.0" fill="#d62f2f"/>
+  <path d="M40 74Q20 70 24 96Q28 120 60 126L80 150L270 150Q300 150 300 112L300 50Q300 30 280 32L268 34L268 92L96 92Q84 70 40 74Z" fill="#d62f2f"/>
+  <path d="M96 92L268 92L268 34L280 32Q300 30 300 50L300 112Q300 150 270 150L80 150L74 140L262 140Q284 136 286 112L286 104L96 104Z" fill="#a31f22" opacity="0.6"/>
+  <rect x="150.0" y="70.0" width="110.0" height="26.0" fill="#a31f22" rx="8"/>
+  <path d="M40 82Q30 94 44 104Q58 108 58 94Q56 86 48 90" fill="none" stroke="#f2bf3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 126Q140 112 170 126Q200 140 230 126Q256 114 278 126" fill="none" stroke="#f2bf3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286 52Q296 70 284 86" fill="none" stroke="#f2bf3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="110.0" y="150.0" width="10.0" height="30.0" fill="#c48f1c"/>
+  <rect x="236.0" y="150.0" width="10.0" height="30.0" fill="#c48f1c"/>
+  <path d="M8 160Q2 186 30 186L292 186Q312 186 312 170" fill="none" stroke="#f2bf3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 160Q4 150 16 148" fill="none" stroke="#f2bf3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

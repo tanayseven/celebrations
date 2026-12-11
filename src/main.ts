@@ -32,8 +32,12 @@ const main = async () => {
   // Only now is it known which script the text is in, so which font it needs
   await loadFont(LL.title())
   const portraitWarning = createPortraitWarning()
-  // Available on every screen, from the loader on
+  // Available on every screen, from the loader on, though there's no music until a
+  // festival's opened
   const audio = createAudioControl()
+  // The site's festival, or the one the link asked for, if either, whose music is
+  // loaded with everything else, to start the moment it's opened
+  const chosen = siteFestival(window.location.hostname, window.location.search)
   // Whatever is on screen right now, laid out again whenever the window changes size
   const screens: Stage["screens"] = []
 
@@ -55,8 +59,8 @@ const main = async () => {
       "sprites/caution-mark.svg", "sprites/caution-flasher.svg", "sprites/headphones.svg",
       ...Object.values(festivalIcons), ...all.flatMap(festival => festival.images),
     ])],
-    // Enough of the first track to start the music without a wait
-    others: [{url: audio.firstTrack, load: audio.ready}],
+    // Enough of the festival's first track to start its music without a wait
+    others: chosen ? [{url: festivals[chosen].music[0], load: audio.load(festivals[chosen].music)}] : [],
   }, progress => loader.setProgress(progress))
   loader.destroy()
   screens.length = 0
@@ -68,10 +72,11 @@ const main = async () => {
   void footer.remove()
   // Which festival to celebrate: the site's own, or the one the link asked for, or else
   // picked every time
-  const picked = siteFestival(window.location.hostname, window.location.search) ?? await showChoiceMenu<FestivalName>(LL.festivals.heading(), [
+  const picked = chosen ?? await showChoiceMenu<FestivalName>(LL.festivals.heading(), [
     {key: "diwali", icon: festivalIcons.diwali, name: LL.festivals.diwali(), about: LL.festivals.diwaliAbout()},
     {key: "christmas", icon: festivalIcons.christmas, name: LL.festivals.christmas(), about: LL.festivals.christmasAbout()},
   ])
+  audio.playTracks(festivals[picked].music)
   await festivals[picked].play({app, audio, locale, portraitWarning, screens, failed})
 }
 

@@ -170,6 +170,9 @@ type StreetLook = {
   hills: string
   skyline: {far: string, near: string}
   houses: Record<HouseName, string>
+  // Each house again, bare, if they're drawn decorated, for the player's own house, which
+  // they decorate themselves
+  bareHouses?: Record<HouseName, string>
   // Whether the main house's pots are drawn again over its porch floor, as they're cut
   // from the main house's drawing here (src/core/housePots.json)
   pots: boolean

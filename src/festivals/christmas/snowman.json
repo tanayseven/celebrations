@@ -1,0 +1,66 @@
+{
+  "canvas": {
+    "width": 200,
+    "height": 340
+  },
+  "stands": {
+    "x": 100,
+    "y": 334
+  },
+  "parts": {
+    "base": {
+      "x": 28,
+      "y": 190,
+      "width": 144,
+      "height": 148
+    },
+    "middle": {
+      "x": 48,
+      "y": 108,
+      "width": 104,
+      "height": 104
+    },
+    "head": {
+      "x": 62,
+      "y": 42,
+      "width": 76,
+      "height": 76
+    },
+    "eyes": {
+      "x": 80,
+      "y": 64,
+      "width": 40,
+      "height": 36
+    },
+    "nose": {
+      "x": 96,
+      "y": 76,
+      "width": 42,
+      "height": 16
+    },
+    "buttons": {
+      "x": 92,
+      "y": 130,
+      "width": 16,
+      "height": 60
+    },
+    "arms": {
+      "x": 8,
+      "y": 92,
+      "width": 184,
+      "height": 64
+    },
+    "scarf": {
+      "x": 60,
+      "y": 108,
+      "width": 84,
+      "height": 66
+    },
+    "hat": {
+      "x": 56,
+      "y": 6,
+      "width": 88,
+      "height": 54
+    }
+  }
+}

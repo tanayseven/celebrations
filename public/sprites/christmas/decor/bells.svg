@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="360" height="360">
+  <!-- Two gold bells hung from a red bow with holly, held by the bow -->
+  <g transform="rotate(14 40 28)">
+  <path d="M32.08 32Q21.52 44.0 22.4 77.6Q20.64 92.0 15.799999999999997 98.4L64.2 98.4Q59.36 92.0 57.6 77.6Q58.480000000000004 44.0 47.92 32Z" fill="#f2bf3a"/>
+  <path d="M44.4 36Q54.08 52.0 53.2 77.6Q54.96 92.0 60.24 98.4L64.2 98.4Q59.36 92.0 57.6 77.6Q58.480000000000004 44.0 47.92 32Z" fill="#c48f1c"/>
+  <rect x="14.5" y="96.8" width="51.0" height="6.4" fill="#c48f1c" rx="3"/>
+  <circle cx="40.0" cy="106.4" r="5.3" fill="#c48f1c"/>
+  </g>
+  <g transform="rotate(-14 80 28)">
+  <path d="M72.08 32Q61.519999999999996 44.0 62.4 77.6Q60.64 92.0 55.8 98.4L104.2 98.4Q99.36 92.0 97.6 77.6Q98.48 44.0 87.92 32Z" fill="#f2bf3a"/>
+  <path d="M84.4 36Q94.08 52.0 93.2 77.6Q94.96000000000001 92.0 100.24000000000001 98.4L104.2 98.4Q99.36 92.0 97.6 77.6Q98.48 44.0 87.92 32Z" fill="#c48f1c"/>
+  <rect x="54.5" y="96.8" width="51.0" height="6.4" fill="#c48f1c" rx="3"/>
+  <circle cx="80.0" cy="106.4" r="5.3" fill="#c48f1c"/>
+  </g>
+  <path d="M60 24Q42 0 30 12Q34 26 60 24Z" fill="#2f8a46"/>
+  <path d="M60 24Q78 0 90 12Q86 26 60 24Z" fill="#2f8a46"/>
+  <path d="M60 22L38 10Q30 22 38 34Z" fill="#d62f2f"/>
+  <path d="M60 22L82 10Q90 22 82 34Z" fill="#d62f2f"/>
+  <circle cx="60.0" cy="22.0" r="6.0" fill="#a31f22"/>
+  <circle cx="52.0" cy="14.0" r="3.2" fill="#d8262f"/>
+  <circle cx="60.0" cy="10.0" r="3.2" fill="#d8262f"/>
+  <circle cx="68.0" cy="14.0" r="3.2" fill="#d8262f"/>
+
+</svg>

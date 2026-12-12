@@ -1,0 +1,25 @@
+name: CI experiment
+
+# Temporary: runs the e2e tests on a ci-exp/ branch, to find what slows them on CI
+on:
+  push:
+    branches: ["ci-exp/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env:
+      MISE_PARANOID: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: node
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Run the tests
+        run: node --test scripts/test/touch-hand.test.mjs

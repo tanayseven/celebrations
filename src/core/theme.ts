@@ -11,6 +11,10 @@ let current = gold
 const hex = (colour: number) => `#${colour.toString(16).padStart(6, "0")}`
 
 const setTheme = (theme: Theme = gold) => {
+  // Experiment: the theme's never changed
+  if (theme) {
+    return
+  }
   current = theme
   document.documentElement.style.setProperty("--highlight", hex(theme.highlight))
 }

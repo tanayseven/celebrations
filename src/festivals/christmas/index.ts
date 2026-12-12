@@ -23,7 +23,6 @@ const tools: RailItem<Tool>[] = [
   {name: "decorate", icon: "sprites/icons/fairy-lights.svg", label: () => LL.tools.decorate()},
   {name: "outdoor", icon: "sprites/icons/wreath.svg", label: () => LL.christmas.outdoor()},
   {name: "snowman", icon: "sprites/icons/snowman.svg", label: () => LL.christmas.snowman()},
-  {name: "crib", icon: "sprites/icons/crib.svg", label: () => LL.christmas.crib()},
 ]
 
 // Where each neighbour's tree stands on its porch: this far across it, and this far
@@ -38,7 +37,7 @@ const neighbourTree = {across: 0.8, forward: 34}
 // put up their trees and lights already, and a family's out on every porch in their
 // Christmas best
 const christmas: Festival = {
-  textures: [...fairyLightAssets, ...ornamentAssets, ...outdoorAssets, ...snowmanAssets, ...cribAssets, ...tools.map(tool => tool.icon)],
+  textures: [...fairyLightAssets, ...ornamentAssets, ...outdoorAssets, ...snowmanAssets, ...tools.map(tool => tool.icon)],
   images: [],
   // Its controls picked out in holly red, not Diwali's gold, with a deep red behind the
   // tool that's picked
@@ -69,7 +68,8 @@ const christmas: Festival = {
     if (snowman) {
       controls.snowman = snowman
     }
-    const crib = loaded(cribAssets) ? createCrib(app, background, lighting) : undefined
+    const crib = undefined as ReturnType<typeof createCrib> | undefined
+    void cribAssets
     if (crib) {
       controls.crib = crib
     }

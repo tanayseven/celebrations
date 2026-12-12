@@ -1,6 +1,6 @@
 import {fontFamily} from "./app"
+import {highlightCss as highlight} from "./theme"
 
-const highlight = "#ffd700"
 const fadeDuration = 400
 
 // One of a menu's big buttons: what it resolves with, a picture, a name and a line on what

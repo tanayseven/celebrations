@@ -2,6 +2,7 @@ import {fontFamily} from "./app"
 import {reduceFlashing, setReduceFlashing} from "./flashing"
 import {createCautionIcon} from "./portraitWarning"
 import {LL} from "./locale"
+import {highlightCss as highlight} from "./theme"
 
 const fadeDuration = 800
 // Long enough to read the message at a comfortable pace
@@ -41,7 +42,7 @@ const showSplash = (iconUrl: string, heading: string, message: string, hold: num
 
   const title = document.createElement("p")
   title.textContent = heading
-  Object.assign(title.style, {margin: "0", fontSize: "min(80px, 13vh)", lineHeight: "1.1", color: "#ffd700"})
+  Object.assign(title.style, {margin: "0", fontSize: "min(80px, 13vh)", lineHeight: "1.1", color: highlight})
 
   const text = document.createElement("p")
   text.textContent = message
@@ -102,8 +103,8 @@ const reduceFlashingSwitch = () => {
     gap: "12px",
     padding: "8px 18px",
     borderRadius: "24px",
-    border: "2px solid #ffd700",
-    color: "#ffd700",
+    border: `2px solid ${highlight}`,
+    color: highlight,
     fontSize: "min(22px, 5vh)",
     cursor: "pointer",
   })
@@ -111,7 +112,7 @@ const reduceFlashingSwitch = () => {
   input.type = "checkbox"
   input.setAttribute("role", "switch")
   input.checked = reduceFlashing()
-  Object.assign(input.style, {width: "24px", height: "24px", margin: "0", accentColor: "#ffd700", cursor: "pointer"})
+  Object.assign(input.style, {width: "24px", height: "24px", margin: "0", accentColor: highlight, cursor: "pointer"})
   input.addEventListener("change", () => setReduceFlashing(input.checked))
   label.append(input, LL.settings.reduceFlashing())
   return label

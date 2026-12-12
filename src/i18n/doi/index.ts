@@ -66,6 +66,29 @@ const doi = {
 			hat: "टोपी",
 			hatHint: "इसगी खिच्चियै स्नोमैन दे सिरै पर लेई आओ",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "क्रिसमस दी झांकी बनाओ",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "क्रिसमस दी झांकी",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "झांकी शुरू करने आस्तै इसगी खिच्चियै अपने बरांडे पर लेई आओ",
+		cribPlace: "इसगी खिच्चियै झांकी च रक्खो",
+		// Shown above the bar once a crib's finished
+		cribFinished: "तुंदी झांकी बनी गेई! इक होर बनाने आस्तै इक होर गोहाल खिच्चियै बरांडे पर लेई आओ",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "गोहाल",
+			manger: "खुरली",
+			baby: "बाल यीशु",
+			mary: "मरियम",
+			joseph: "यूसुफ़",
+			animals: "बैल ते खोता",
+			shepherd: "चरवाहा ते लेला",
+			kings: "त्रै राजे",
+			angel: "फरिश्ता",
+			star: "बैतलहम दा तारा",
+		},
 		housePickerHint: "इसगी क्रिसमस आस्तै सजाओ। तुंदे गुआंढियें अपने बूह्टे ते लाइटां पैह्लें गै लाई लैतियां न, ते बर्फ पवा करदी ऐ।",
 	},
 	tools: {

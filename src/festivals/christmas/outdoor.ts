@@ -2,6 +2,7 @@ import {Application, Graphics, PointData, Sprite} from "pixi.js"
 import type {Background} from "../../core/background"
 import type {Lighting} from "../../core/lighting"
 import {LL} from "../../core/locale"
+import {happen} from "../../core/happenings"
 import {report} from "../../core/progress"
 import {createDragBar, Movable, Piece, pieceSprite, standIn} from "./dragBar"
 
@@ -100,6 +101,7 @@ const createOutdoor = (app: Application, background: Background, lighting: Light
     placed.set(movable, thing)
     bar.addMovable(movable)
     report("decorationPlaced")
+    happen("decorated", {x: at.x, y: at.y - made.height * made.anchor.y * 0.6})
   }
 
   return bar

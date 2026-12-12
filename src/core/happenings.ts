@@ -2,9 +2,10 @@ import type {PointData} from "pixi.js"
 
 // What goes on in the scene that the guests on the porch notice, where in the scene it
 // is: a firework's fuse lit, one going off in a show of sparks, a bang, a kandil or a
-// diya lit by the player, a rocket leaving its bottle and one bursting high in the sky
+// diya lit by the player, a rocket leaving its bottle and one bursting high in the sky,
+// or a decoration put up by the player
 type Happening = {
-  kind: "fuse" | "show" | "bang" | "kandil" | "diya" | "rocket" | "burst"
+  kind: "fuse" | "show" | "bang" | "kandil" | "diya" | "rocket" | "burst" | "decorated"
   at: PointData
 }
 

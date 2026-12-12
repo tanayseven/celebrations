@@ -66,6 +66,29 @@ const sd = {
 			hat: "ٽوپي",
 			hatHint: "هن کي برف جي ماڻهوءَ جي سر تي ڇڪي آڻيو",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ڪرسمس جو منظر ٺاهيو",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "ڪرسمس جو منظر",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "منظر شروع ڪرڻ لاءِ هن کي پنهنجي ورانڊي تي ڇڪي آڻيو",
+		cribPlace: "هن کي منظر ۾ ڇڪي آڻيو",
+		// Shown above the bar once a crib's finished
+		cribFinished: "توهان جو منظر تيار آهي! هڪ ٻيو ٺاهڻ لاءِ ٻيو طبيلو ورانڊي تي ڇڪي آڻيو",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "طبيلو",
+			manger: "گاهه جي کرلي",
+			baby: "ٻار عيسيٰ",
+			mary: "مريم",
+			joseph: "يوسف",
+			animals: "ڏاند ۽ گڏهه",
+			shepherd: "ڌنار ۽ ليلو",
+			kings: "ٽي بادشاهه",
+			angel: "فرشتو",
+			star: "بيت لحم جو تارو",
+		},
 		housePickerHint: "ان کي ڪرسمس لاءِ سينگاريو. توهان جي پاڙيسرين پنهنجا وڻ ۽ بتيون اڳ ۾ ئي لڳائي ڇڏيا آهن، ۽ برف پئجي رهي آهي.",
 	},
 	tools: {

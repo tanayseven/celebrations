@@ -66,6 +66,29 @@ const ks = {
 			hat: "ٹوپۍ",
 			hatHint: "یہِ کھٲنچِتھ تھٲوِو شیٖنہٕ مۄہنِس کلس پیٹھ",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "کرسمس جھانکی بناوِو",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "کرسمس جھانکی",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "جھانکی شروٗع کرنہٕ خٲطرٕ یہِ کھٲنچِتھ تھٲوِو برانڈس پیٹھ",
+		cribPlace: "یہِ کھٲنچِتھ تھٲوِو جھانکی منٛز",
+		// Shown above the bar once a crib's finished
+		cribFinished: "توٚہنٛز جھانکی گیہِ تیار! أکھ بیٚیہ بناونہٕ خٲطرٕ کھٲنچِتھ تھٲوِو أکھ بیٚیہ گان برانڈس پیٹھ",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "گان",
+			manger: "چرنی",
+			baby: "شُر عیسیٰ",
+			mary: "مریم",
+			joseph: "یوسف",
+			animals: "داند تہٕ خر",
+			shepherd: "پوہُل تہٕ کٔٹ",
+			kings: "ترٛےٚ بادشاہ",
+			angel: "فرشتہٕ",
+			star: "بیت لحمُک تارُکھ",
+		},
 		housePickerHint: "یہِ سجٲوِو کرسمس خٲطرٕ۔ توٚہی ہٕندۍ ہمسایہٕ چھِ پنٕنۍ کُل تہٕ لائٹ گۄڈٕے لٲگِتھ، تہٕ شیٖن چھُ پیوان۔",
 	},
 	tools: {

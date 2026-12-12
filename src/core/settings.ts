@@ -5,8 +5,8 @@ import {onReduceFlashing, reduceFlashing, setReduceFlashing} from "./flashing"
 import {createLanguageButton, pickLanguage} from "./languageButton"
 import {languageName} from "./languagePicker"
 import {LL} from "./locale"
+import {highlightCss as highlight} from "./theme"
 
-const highlight = "#ffd700"
 const size = 44
 // Beside the speaker button, which is 24 px in from the top right corner, 52 px across
 // with its border and padding, with this much between them and each other
@@ -107,8 +107,8 @@ const createSettings = (audio: AudioControl, locale: Locales) => {
   // A cog: a wheel with eight square teeth round it and a hole in its middle
   gear.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
     ${[0, 45, 90, 135, 180, 225, 270, 315].map(angle =>
-      `<rect x="9.75" y="1" width="4.5" height="5" rx="1" fill="${highlight}" transform="rotate(${angle} 12 12)"/>`).join("")}
-    <circle cx="12" cy="12" r="7.5" fill="${highlight}"/><circle cx="12" cy="12" r="3" fill="#1a1a1a"/></svg>`
+      `<rect x="9.75" y="1" width="4.5" height="5" rx="1" style="fill: ${highlight}" transform="rotate(${angle} 12 12)"/>`).join("")}
+    <circle cx="12" cy="12" r="7.5" style="fill: ${highlight}"/><circle cx="12" cy="12" r="3" fill="#1a1a1a"/></svg>`
   bar.append(createLanguageButton(locale), gear)
   document.body.appendChild(bar)
 

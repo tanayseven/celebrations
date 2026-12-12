@@ -1,5 +1,5 @@
 import {LL} from "./locale"
-const highlight = "#ffd700"
+import {highlightCss as highlight} from "./theme"
 const defaultVolume = 0.5
 // How long a press has to last to open the slider instead of toggling mute
 const holdDuration = 400
@@ -72,9 +72,9 @@ const saveSettings = (settings: Settings) => {
 }
 
 const speakerIcon = (muted: boolean) => `
-<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="${highlight}" stroke-width="2"
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" style="stroke: ${highlight}" stroke-width="2"
   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M4 9h4l5-4v14l-5-4H4z" fill="${highlight}"/>
+  <path d="M4 9h4l5-4v14l-5-4H4z" style="fill: ${highlight}"/>
   ${muted
     ? `<path d="M17 9l5 6M22 9l-5 6"/>`
     : `<path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>`}

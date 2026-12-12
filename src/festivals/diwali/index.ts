@@ -9,7 +9,8 @@ import {createBins} from "./bins"
 import {createDiyaInventory, diyaAssets, diyaImages} from "./diyaInventory"
 import {createFireworks, fireworksAssets} from "./fireworks"
 import {showGreeting} from "./greeting"
-import {createGuests, familyFor} from "./guests"
+import {createGuests, familyFor} from "../../core/guests"
+import {diwaliHeld, firstFamily, guestFireworks, makeLook} from "./guestFigures"
 import {createKandils, kandilAssets} from "./kandil"
 import type {Lightable} from "./matchstick"
 import {freePlayUrl, greetingUrl, showModeMenu} from "./modeMenu"
@@ -93,8 +94,8 @@ const diwali: Festival = {
     if (new URLSearchParams(window.location.search).get("guests") !== "off") {
       background.houses.forEach(({name, porch, door, pots}, idx) => {
         const home = {floor: porch, door, pots, bin: bins.at(idx)}
-        createGuests(app, background, lighting, {diyas, fireworks, kandils, rangoli}, home,
-          name === "deepaNiwas" ? undefined : familyFor(idx + 1), idx === background.home() ? "player" : "neighbour")
+        createGuests(app, background, lighting, {diyas, fireworks, kandils, rangoli, fireworkKinds: guestFireworks, holdable: diwaliHeld}, home,
+          name === "deepaNiwas" ? firstFamily : familyFor(idx + 1, makeLook), idx === background.home() ? "player" : "neighbour")
       })
     }
     // A "?" badge, and a faint outline, on whatever's placed and still to be finished,

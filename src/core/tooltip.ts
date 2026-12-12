@@ -1,6 +1,7 @@
 import {Container, FederatedPointerEvent} from "pixi.js"
 import {fontFamily} from "./app"
 import {setOutline} from "./outline"
+import {highlightCss as highlight} from "./theme"
 
 type Tooltip = {
   title: string
@@ -8,7 +9,6 @@ type Tooltip = {
   lines?: string[]
 }
 
-const highlight = "#ffd700"
 // How far from the pointer it sits
 const pointerOffset = 18
 // Least space kept between it and the edges of the screen

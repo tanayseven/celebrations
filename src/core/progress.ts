@@ -7,7 +7,7 @@ type Progress =
   | "kandilLit" | "lightsHung"
   | "rangoliPlaced"
   | "treePlaced" | "ornamentHung"
-  | "decorationPlaced" | "snowmanBuilt"
+  | "decorationPlaced" | "snowmanBuilt" | "cribBuilt"
 
 const listeners = new Set<(done: Progress) => void>()
 

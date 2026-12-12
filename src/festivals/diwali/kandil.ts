@@ -402,7 +402,7 @@ const createKandils = (app: Application, background: Background, lighting: Light
     const said = kandil.lit ? tips.lit() : !kandil.paper ? tips.needsPaper() : !kandil.tails ? tips.needsTails() : tips.ready()
     labels.get(kandil)?.text.destroy()
     const text = new Text({text: said, style: {
-      fontFamily, fontSize: 20, fill: highlight, stroke: {color: 0x000000, width: 5}, align: "center",
+      fontFamily, fontSize: 20, fill: highlight(), stroke: {color: 0x000000, width: 5}, align: "center",
     }})
     text.anchor.set(0.5, 1)
     labelLayer.addChild(text)
@@ -426,8 +426,8 @@ const createKandils = (app: Application, background: Background, lighting: Light
   const spots = new Graphics()
   const eaves = background.houses.flatMap(house => house.eaves)
   eaves.forEach(([left, right]) => spots.moveTo(left.x, left.y).lineTo(right.x, right.y))
-  spots.stroke({width: spotLine, color: highlight})
-  background.houses.forEach(({porch}) => spots.poly(porch.flatMap(p => [p.x, p.y])).stroke({width: spotLine, color: highlight}))
+  spots.stroke({width: spotLine, color: highlight()})
+  background.houses.forEach(({porch}) => spots.poly(porch.flatMap(p => [p.x, p.y])).stroke({width: spotLine, color: highlight()}))
   const hangingFrom = new Graphics()
   const spotLayer = new Container()
   spotLayer.zIndex = lighting.aboveNight
@@ -484,7 +484,7 @@ const createKandils = (app: Application, background: Background, lighting: Light
       tether.moveTo(from.x + (end.x - from.x) * a, from.y + (end.y - from.y) * a)
         .lineTo(from.x + (end.x - from.x) * b, from.y + (end.y - from.y) * b)
     }
-    tether.stroke({width: 2, color: highlight})
+    tether.stroke({width: 2, color: highlight()})
   }
 
   dragLayer.addChild(tether)
@@ -843,7 +843,7 @@ const createKandils = (app: Application, background: Background, lighting: Light
       const next = needed.has(idx) || (idx === 0 && needed.size === 0)
       stepSlots[idx].forEach(slot => slot.container.alpha = usable ? 1 : fadedStep)
       badge.scale.set(next ? 1 + 0.15 * pulse : 1)
-      circle.tint = next ? highlight : 0xffffff
+      circle.tint = next ? highlight() : 0xffffff
       badge.alpha = usable ? 1 : fadedStep
     })
     spots.alpha = 0.45 + 0.4 * pulse

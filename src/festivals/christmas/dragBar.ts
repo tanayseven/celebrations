@@ -56,6 +56,13 @@ type Movable = {
   remove: () => void
 }
 
+// Something standing in the scene, by its foot, how far it reaches across and down the
+// floor and how tall it is
+const standing = (display: Container) => {
+  const {width, height} = display
+  return {at: {x: display.x, y: display.y}, x: width * 0.42, y: width * 0.17, height}
+}
+
 const partOf = (piece: Piece) => piece.crop ?? new Rectangle(0, 0, piece.size.width, piece.size.height)
 
 // Scene units to a unit of a piece's drawing
@@ -341,6 +348,10 @@ const createDragBar = (app: Application, background: Background, pieces: Piece[]
     render,
     addMovable,
     removeMovable,
+    // What's been put down and is shown, by where it stands, how far it reaches across
+    // and down the floor, as the floor's seen at a slant, and how tall it stands, for the
+    // people on the porch to walk round and admire
+    standingAt: () => [...movables].filter(({display}) => display.visible).map(({display}) => standing(display)),
     setHudShown(shown: boolean) {
       hudShown = shown
       bar.setShown(shown)
@@ -367,5 +378,5 @@ const createDragBar = (app: Application, background: Background, pieces: Piece[]
 
 type DragBar = ReturnType<typeof createDragBar>
 
-export {createDragBar, pieceSprite, standIn, unitsOf}
+export {createDragBar, pieceSprite, standIn, standing, unitsOf}
 export type {DragBar, Movable, Piece, Target}

@@ -5,8 +5,8 @@ import {LL} from "./locale"
 import {onProgress} from "./progress"
 import type {SettingsPanel} from "./settings"
 import {textButton} from "./settings"
+import {highlightCss as highlight} from "./theme"
 
-const highlight = "#ffd700"
 // The app's page in whichever store's installed: Google Play's or F-Droid's app opens it.
 // With neither, nothing happens, as the app can't open it any other way
 const storeUrl = "market://details?id=tech.tanay.diwali"
@@ -80,7 +80,7 @@ const createRating = (settings: SettingsPanel, isBusy: () => boolean = () => fal
   }
   window.addEventListener("pointerdown", onPress, true)
   const stop = onProgress(done => {
-    if (done === "kandilLit" || done === "rangoliPlaced" || done === "ornamentHung" || done === "snowmanBuilt") {
+    if (done === "kandilLit" || done === "rangoliPlaced" || done === "ornamentHung" || done === "snowmanBuilt" || done === "cribBuilt") {
       made = true
       wait()
     }

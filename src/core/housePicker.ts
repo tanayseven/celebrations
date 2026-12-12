@@ -3,8 +3,8 @@ import {houses, housesFor, streetLook} from "./background"
 import type {StreetLook} from "./background"
 import {LL} from "./locale"
 import type {HouseName} from "./street"
+import {highlightCss as highlight} from "./theme"
 
-const highlight = "#ffd700"
 const storageKey = "diwali-house"
 const fadeDuration = 400
 

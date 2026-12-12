@@ -66,6 +66,29 @@ const asm = {
 			hat: "টুপী",
 			hatHint: "ইয়াক টানি স্ন'মেনৰ মূৰলৈ আনক",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ক্ৰিব বনাওক",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "বৰদিনৰ ক্ৰিব",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "ক্ৰিব আৰম্ভ কৰিবলৈ ইয়াক টানি আপোনাৰ বাৰান্দালৈ আনক",
+		cribPlace: "ইয়াক টানি ক্ৰিবৰ ভিতৰত বহুৱাওক",
+		// Shown above the bar once a crib's finished
+		cribFinished: "আপোনাৰ ক্ৰিব সম্পূৰ্ণ হ'ল! আৰু এটা বনাবলৈ আন এটা গোহালি টানি বাৰান্দালৈ আনক",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "গোহালি",
+			manger: "দোণ",
+			baby: "শিশু যীচু",
+			mary: "মৰিয়ম",
+			joseph: "যোচেফ",
+			animals: "গৰু আৰু গাধ",
+			shepherd: "মেৰপালক আৰু মেৰ পোৱালি",
+			kings: "তিনিজন জ্ঞানী ৰজা",
+			angel: "স্বৰ্গদূত",
+			star: "বেথলেহেমৰ তৰা",
+		},
 		housePickerHint: "বৰদিনৰ বাবে ইয়াক সজাওক। আপোনাৰ চুবুৰীয়াসকলে নিজৰ গছ আৰু লাইট আগতেই লগাই থৈছে, আৰু বৰফ পৰিছে।",
 	},
 	tools: {

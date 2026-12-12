@@ -3,12 +3,12 @@ import type {Background} from "./background"
 import {hudFrame} from "./hud"
 import {LL} from "./locale"
 import {addTooltip, wasLongPressed} from "./tooltip"
+import {highlight} from "./theme"
 
 // Matches the side rail's buttons
 const buttonRadius = 26
 const buttonGap = 12
 const sideMargin = 24
-const highlight = 0xffd700
 // Clear of the speaker button above, and of the bar's eye button below
 const clearTop = 96
 const eyeRadius = 26
@@ -28,9 +28,9 @@ const createZoomControls = (app: Application, background: Background, below: Con
     const circle = new Graphics()
     const symbol = new Graphics()
       .rect(-10, -1.5, 20, 3)
-      .fill(highlight)
+      .fill(highlight())
     if (sign > 0) {
-      symbol.rect(-1.5, -10, 3, 20).fill(highlight)
+      symbol.rect(-1.5, -10, 3, 20).fill(highlight())
     }
     button.addChild(circle, symbol)
     button.eventMode = "static"
@@ -58,7 +58,7 @@ const createZoomControls = (app: Application, background: Background, below: Con
       circle.clear()
         .circle(0, 0, buttonRadius)
         .fill(0x1a1a1a)
-        .stroke({width: 3, color: enabled && hovered ? highlight : 0x555555})
+        .stroke({width: 3, color: enabled && hovered ? highlight() : 0x555555})
       button.alpha = enabled ? 1 : 0.4
       button.cursor = enabled ? "pointer" : "default"
     }

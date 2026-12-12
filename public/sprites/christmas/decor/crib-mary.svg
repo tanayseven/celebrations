@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="880" height="600">
-  <!-- The crib's mary, drawn where it goes in the finished crib, which stands at (200, 294) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="124 180 54 114" width="162" height="342">
+  <!-- The crib's mary, cropped from where it goes in the finished crib, which stands at (200, 294) -->
   <path d="M128 290Q126 244 142 212Q152 204 162 214Q170 250 176 290Z" fill="#2f5fb3"/>
   <path d="M150 210Q164 216 168 250Q172 272 176 290L160 290Q164 250 150 210Z" fill="#234a8c"/>
   <path d="M134 226Q130 206 144 192Q158 184 166 196Q170 214 164 242Q148 244 134 226Z" fill="#f2f0ea"/>

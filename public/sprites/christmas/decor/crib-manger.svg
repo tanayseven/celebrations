@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="880" height="600">
-  <!-- The crib's manger, drawn where it goes in the finished crib, which stands at (200, 294) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="170 234 76 60" width="228" height="180">
+  <!-- The crib's manger, cropped from where it goes in the finished crib, which stands at (200, 294) -->
   <path d="M184 268L198 292M198 268L184 292M218 268L232 292M232 268L218 292" fill="none" stroke="#5e3a1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <polygon points="176.0,250.0 240.0,250.0 231.0,272.0 185.0,272.0" fill="#8a5a32"/>
   <rect x="176.0" y="248.0" width="64.0" height="5.0" fill="#c49464"/>

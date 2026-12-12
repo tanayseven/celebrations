@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="880" height="600">
-  <!-- The crib's joseph, drawn where it goes in the finished crib, which stands at (200, 294) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="230 130 56 164" width="168" height="492">
+  <!-- The crib's joseph, cropped from where it goes in the finished crib, which stands at (200, 294) -->
   <path d="M244 290L250 196Q262 184 276 196L282 290Z" fill="#8a5a32"/>
   <path d="M262 192Q276 196 278 230L282 290L268 290Q270 230 262 192Z" fill="#5e3a1c" opacity="0.6"/>
   <rect x="248.0" y="236.0" width="31.0" height="5.0" fill="#c49464"/>

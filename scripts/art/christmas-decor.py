@@ -6,7 +6,7 @@ rail's icons for the outdoor decorations, the snowman and the crib.
 Each is drawn by day, in flat colours lit from the left, as the tree is, and the night
 darkens it in the game. The snowman's parts are each drawn in the same canvas, where
 they go on the finished snowman, so they're put together by putting them all at the same
-place; where each one is in it, to show it on its own, is written beside them as
+place; each is cropped to its own box in it, and where that is is written beside them as
 snowman.json, as src/festivals/christmas/snowman.ts reads it. The crib's are drawn and
 written the same way, as crib.json.
 
@@ -22,11 +22,8 @@ ICONS = ROOT / "public/sprites/icons"
 PARTS_JSON = ROOT / "src/festivals/christmas/snowman.json"
 CRIB_JSON = ROOT / "src/festivals/christmas/crib.json"
 
-# Drawn this many times their canvas's size, so they're sharp close up. The crib's parts
-# are each the whole of its wide canvas, so they're drawn smaller, as sharp as they need
-# to be, to keep what they take on a phone down
+# Drawn this many times their canvas's size, so they're sharp close up
 SCALE = 3
-CRIB_SCALE = 2
 
 RED = "#d62f2f"
 RED_DARK = "#a31f22"
@@ -51,9 +48,18 @@ SCARF = "#d93a3a"
 SCARF_STRIPE = "#f2f2f2"
 
 
-def svg(width, height, body, note, scale=SCALE):
+def svg(width, height, body, note):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-            f'width="{width * scale}" height="{height * scale}">\n  <!-- {note} -->\n{body}\n</svg>\n')
+            f'width="{width * SCALE}" height="{height * SCALE}">\n  <!-- {note} -->\n{body}\n</svg>\n')
+
+
+def part_svg(crop, body, note):
+    """A part of something built a step at a time, drawn in the canvas they share, but
+    cropped to its own box, so it takes no more than it needs: where it goes in the canvas
+    is written beside it"""
+    x, y, w, h = crop
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" '
+            f'width="{w * SCALE}" height="{h * SCALE}">\n  <!-- {note} -->\n{body}\n</svg>\n')
 
 
 def circle(cx, cy, r, fill, extra=""):
@@ -414,7 +420,7 @@ def crib_parts():
                + stroke("M292 204L296 186M297 207L304 190", "#6d6a72", 4)
                + stroke("M342 250Q350 258 346 270", "#6d6a72", 2.5)
                + circle(285, 210, 1.3, BLACK))
-    parts.append(("animals", animals, (62, 182, 292, 106)))
+    parts.append(("animals", animals, (62, 182, 292, 108)))
 
     shepherd = (stroke("M14 146Q8 134 16 128Q24 128 22 138L22 292", STICK, 3.5)
                 + path("M22 290L26 200Q36 188 48 200L54 290Z", "#a08a5a")
@@ -510,11 +516,11 @@ def main():
     }
     crops = {}
     for name, body, crop in snowman_parts():
-        drawings[f"snowman-{name}.svg"] = svg(*SNOWMAN, body, f"The snowman's {name}, drawn where it goes on the finished snowman, which stands at (100, 334)")
+        drawings[f"snowman-{name}.svg"] = part_svg(crop, body, f"The snowman's {name}, cropped from where it goes on the finished snowman, which stands at (100, 334)")
         crops[name] = {"x": crop[0], "y": crop[1], "width": crop[2], "height": crop[3]}
     crib_crops = {}
     for name, body, crop in crib_parts():
-        drawings[f"crib-{name}.svg"] = svg(*CRIB, body, f"The crib's {name}, drawn where it goes in the finished crib, which stands at {CRIB_STANDS}", CRIB_SCALE)
+        drawings[f"crib-{name}.svg"] = part_svg(crop, body, f"The crib's {name}, cropped from where it goes in the finished crib, which stands at {CRIB_STANDS}")
         crib_crops[name] = {"x": crop[0], "y": crop[1], "width": crop[2], "height": crop[3]}
     for name, drawing in drawings.items():
         (OUT / name).write_text(drawing)

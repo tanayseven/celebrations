@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="880" height="600">
-  <!-- The crib's animals, drawn where it goes in the finished crib, which stands at (200, 294) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 182 292 108" width="876" height="324">
+  <!-- The crib's animals, cropped from where it goes in the finished crib, which stands at (200, 294) -->
   <ellipse cx="94.0" cy="270.0" rx="30.0" ry="14.0" fill="#7a5a3c"/>
   <ellipse cx="88.0" cy="265.0" rx="18.0" ry="7.0" fill="#8e6c4a"/>
   <ellipse cx="114.0" cy="252.0" rx="11.0" ry="9.0" fill="#7a5a3c"/>

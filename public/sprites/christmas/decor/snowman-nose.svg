@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 340" width="600" height="1020">
-  <!-- The snowman's nose, drawn where it goes on the finished snowman, which stands at (100, 334) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="96 76 42 16" width="126" height="48">
+  <!-- The snowman's nose, cropped from where it goes on the finished snowman, which stands at (100, 334) -->
   <path d="M99 80L134 88L99 89Z" fill="#f07a1e"/>
   <path d="M99 85L134 88L99 89Z" fill="#c95c12"/>
 

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="880" height="600">
-  <!-- The crib's angel, drawn where it goes in the finished crib, which stands at (200, 294) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="170 54 60 58" width="180" height="174">
+  <!-- The crib's angel, cropped from where it goes in the finished crib, which stands at (200, 294) -->
   <ellipse cx="186.0" cy="82.0" rx="14.0" ry="6.0" fill="#f3e6b0" transform="rotate(-30 186 82)"/>
   <ellipse cx="214.0" cy="82.0" rx="14.0" ry="6.0" fill="#f3e6b0" transform="rotate(30 214 82)"/>
   <path d="M200 70L186 110L214 110Z" fill="#f2f0ea"/>

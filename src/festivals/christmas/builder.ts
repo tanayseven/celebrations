@@ -61,12 +61,13 @@ const createBuild = <Part extends string>(app: Application, background: Backgrou
   const next = () => building ? building.parts.length : 0
   const finished = (snowman: Snowman) => snowman.parts.length === order.length
 
-  // Each part, as it's carried from the bar: its drawing cropped to it, held by its middle
+  // Each part, as it's carried from the bar: its drawing, cropped to it in the canvas they
+  // share, held by its middle
   const partPiece = (part: Part, idx: number): Piece => {
     const crop = drawing.parts[part]
     const middle = {x: crop.x + crop.width / 2, y: crop.y + crop.height / 2}
     return {
-      url: urlOf(part), size: drawing.canvas, crop: new Rectangle(crop.x, crop.y, crop.width, crop.height),
+      url: urlOf(part), size: {width: crop.width, height: crop.height},
       anchor: {x: 0.5, y: 0.5}, height: crop.height * units,
       name: () => build.name(part), hint: () => build.hint(part),
       notYet: () => next() === idx ? undefined : LL.christmas.notYet({part: build.name(order[next()])}),
@@ -91,11 +92,14 @@ const createBuild = <Part extends string>(app: Application, background: Backgrou
     }
   }
   const pieces = order.map(partPiece)
-  // A part as it's put on, its whole canvas, standing where the snowman does
-  const fitted = (part: Part): Piece => ({
-    ...pieces[order.indexOf(part)], crop: undefined,
-    anchor: {x: stands.x / drawing.canvas.width, y: stands.y / drawing.canvas.height}, height: canvasHeight,
-  })
+  // A part as it's put on, held where the whole thing stands, so it's just where it goes
+  const fitted = (part: Part): Piece => {
+    const crop = drawing.parts[part]
+    return {
+      ...pieces[order.indexOf(part)],
+      anchor: {x: (stands.x - crop.x) / crop.width, y: (stands.y - crop.y) / crop.height},
+    }
+  }
 
   // A snowman, carried whole, held where it stands
   const wholePiece = (snowman: Snowman): Piece => ({

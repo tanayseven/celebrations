@@ -1,0 +1,7 @@
+• Update Capacitor to v9.1.0 (#146)
+• Run typesafe-i18n's generator on TypeScript 6, as TypeScript 7 has no compiler API
+• Christmas: outdoor decorations, a snowman to build, and sleigh-bell music
+• Update Android build tools
+• Use the optimizing ProGuard defaults, as the Android Gradle plugin 9 refuses the others
+• Move the Android build to the Android Gradle plugin 9 for Capacitor 9
+• Update dependency gh to v2.106.1

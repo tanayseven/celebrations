@@ -329,6 +329,18 @@ const says = async (at, text) => {
   }
   await page.mouse.move(at.x - 60, at.y - 60)
 }
+// Whether the hand's gone from the square round a point, as it is once the match is put
+// away, which waits for whatever it's lighting to catch: polled rather than looked at after
+// a fixed wait, as how long that takes depends on how busy the machine is
+const handGoneFrom = async (at, timeout = 30000) => {
+  const until = Date.now() + timeout
+  let held = await handPixels(at)
+  while (held >= notShown && Date.now() < until) {
+    await page.waitForTimeout(200)
+    held = await handPixels(at)
+  }
+  return held
+}
 // Where a diya's put down, standing on the porch, away from what the tests before left
 const diya = {x: porch.x + 70, y: porch.y - 10}
 
@@ -416,10 +428,10 @@ test("a tap on the matchstick, then on a diya, lights it, and a tap on nothing p
   // Still in hand, held to the diya by the stick, the hand reaching up from below right
   const hand = {x: at.x + 90, y: at.y + 55}
   assert.ok(await handPixels(hand) > shown, "the match is still in hand by the diya")
-  // Up on the house, with nothing to light
+  // Up on the house, with nothing to light, which puts the match away once the diya has
+  // caught, which takes a second, or longer on a slow machine
   await page.touchscreen.tap(porch.x, 60)
-  await page.waitForTimeout(300)
-  assert.ok(await handPixels(hand) < notShown, "the match is put away")
+  assert.ok(await handGoneFrom(hand) < notShown, "the match is put away")
   await says(at, "Lit")
 })
 

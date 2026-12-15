@@ -297,6 +297,18 @@ const bluePixels = async clip => {
     return count / (canvas.width * canvas.height)
   }, shot.toString("base64"))
 }
+// How much of a part of the screen is blue once it's more than `least` above `before`, or
+// as it is when that hasn't happened within `timeout`, polled rather than looked at after a
+// fixed wait, as how soon a drawing shows depends on how busy the machine is
+const blueRisesFrom = async (clip, before, least, timeout = 10000) => {
+  const until = Date.now() + timeout
+  let now = await bluePixels(clip)
+  while (now <= before + least && Date.now() < until) {
+    await page.waitForTimeout(200)
+    now = await bluePixels(clip)
+  }
+  return now
+}
 // That something placed's tooltip says something of it, from hovering over it with the
 // mouse, again and again until it does, as on a slow machine pouring oil or striking the
 // match takes longer than it should
@@ -492,8 +504,7 @@ test("a ready-made rangoli design, mixed in its panel, is put down where the flo
   const clip = {x: at.x - 50, y: at.y - 25, width: 100, height: 50}
   const before = await bluePixels(clip)
   await page.touchscreen.tap(at.x, at.y)
-  await page.waitForTimeout(500)
-  const after = await bluePixels(clip)
+  const after = await blueRisesFrom(clip, before, 0.02)
   assert.ok(after > before + 0.02, `the design's blue ring is on the floor there (${before.toFixed(3)} to ${after.toFixed(3)} of it blue)`)
 })
 
@@ -505,7 +516,7 @@ test("a ready-made rangoli design is slid by a finger to where it's let go", asy
   const before = await bluePixels(clip)
   await touchDown(from, to)
   await touchUp()
-  const after = await bluePixels(clip)
+  const after = await blueRisesFrom(clip, before, 0.02)
   assert.ok(after > before + 0.02, `the design's blue ring is on the floor where it was let go (${before.toFixed(3)} to ${after.toFixed(3)} of it blue)`)
 })
 

@@ -312,9 +312,9 @@ const blueRisesFrom = async (clip, before, least, timeout = 10000) => {
 // That something placed's tooltip says something of it, from hovering over it with the
 // mouse, again and again until it does, as on a slow machine pouring oil or striking the
 // match takes longer than it should
-const says = async (at, text) => {
+const says = async (at, text, within = 20000) => {
   const said = page.getByText(text, {exact: true})
-  const until = Date.now() + 20000
+  const until = Date.now() + within
   for (;;) {
     await page.mouse.move(at.x - 60, at.y - 60)
     await page.mouse.move(at.x, at.y - 4, {steps: 4})
@@ -352,7 +352,9 @@ test("oil goes into a diya the bottle only touches, not just one under the point
   await says(diya, "Needs oil")
   // The pointer's above the bowl, clear of it, but the bottle reaches down onto it
   await mouseDrag(slot(2), {x: diya.x, y: diya.y - 22})
-  await says(diya, "Ready to light with the matchstick")
+  // The pour takes about a second and a half of the game's time, which a slow machine's
+  // frames, counted up to a tenth of a second each, can take well over 20 seconds to show
+  await says(diya, "Ready to light with the matchstick", 60000)
 })
 
 test("the Fireworks bar's matchstick lights a diya", async () => {

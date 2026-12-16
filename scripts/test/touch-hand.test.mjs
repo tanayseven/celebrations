@@ -469,12 +469,14 @@ test("the match let go a moment after it's put to a diya still lights it", async
 test("a click on the matchstick takes it in hand, to light a diya by moving the mouse over it", async () => {
   const at = {x: porch.x + 20, y: porch.y - 35}
   await readyDiya(at)
+  await page.evaluate(() => window.vibrations.length = 0)
   await page.mouse.click(slot(3).x, slot(3).y)
   // No button held, as it's carried
   await page.mouse.move(at.x + 14, at.y - 18, {steps: 12})
   // Held there till it's caught, which on a slow machine, whose frames are only counted
-  // up to a tenth of a second, takes a good deal longer than a second, then put away
-  await page.waitForTimeout(6000)
+  // up to a tenth of a second, takes a good deal longer than a second: waited for by the
+  // buzz of something lit, not a fixed time, then put away
+  await page.waitForFunction(() => window.vibrations.includes(30), undefined, {timeout: 60000})
   await page.keyboard.press("Escape")
   await says(at, "Lit")
 })

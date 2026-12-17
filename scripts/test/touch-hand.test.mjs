@@ -47,6 +47,27 @@ let browser
 let page
 let touchscreen
 
+// A wait for the game to have played on for a while: as long, by its own clock, which
+// counts each frame up to a tenth of a second (as Pixi's ticker does), so on a slow,
+// busy machine, which draws only a few frames a second, it waits longer, for the bar to
+// have slid in or a match to have caught, just as it would on a fast one. Never longer
+// than ten times as long as asked, in case its frames stop
+const settle = (on, ms) => on.evaluate(ms => new Promise(resolve => {
+  const until = performance.now() + Math.max(ms * 10, 10000)
+  let played = 0
+  let last = performance.now()
+  const frame = now => {
+    played += Math.min(Math.max(now - last, 0), 100)
+    last = now
+    if (played >= ms || now > until) {
+      resolve()
+    } else {
+      requestAnimationFrame(frame)
+    }
+  }
+  requestAnimationFrame(frame)
+}), ms)
+
 // A button on a menu, once it's faded in, as taps before then are taken to be meant for
 // the screen before
 const pickFrom = async (on, heading, choice) => {
@@ -116,11 +137,11 @@ before(async () => {
   // Past the warning and the advice on sound, each as soon as it's shown
   for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
     await page.getByText(text).waitFor({timeout: 60000})
-    await page.waitForTimeout(900)
+    await settle(page, 900)
     await page.touchscreen.tap(screen.width / 2, screen.height / 2)
   }
   await freePlay(page)
-  await page.waitForTimeout(2000)
+  await settle(page, 2000)
 })
 
 after(async () => {
@@ -134,13 +155,13 @@ const touchDown = async (from, to) => {
   await touch("touchStart", from)
   for (let step = 1; step <= 12; step++) {
     await touch("touchMove", {x: from.x + (to.x - from.x) * step / 12, y: from.y + (to.y - from.y) * step / 12})
-    await page.waitForTimeout(16)
+    await settle(page, 16)
   }
-  await page.waitForTimeout(300)
+  await settle(page, 300)
 }
 const touchUp = async () => {
   await touchscreen.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []})
-  await page.waitForTimeout(300)
+  await settle(page, 300)
 }
 
 // How many pixels in the square round a point, a little up and to the left of it, are
@@ -186,7 +207,7 @@ test("the first visit shows how to zoom, in and then out", async () => {
 
 test("a diya dragged by a finger is held by a hand, which goes once it's let go", async () => {
   await page.touchscreen.tap(52, rail.diyas)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   assert.ok(await handPixels(porch) < notShown, "nothing hand-coloured there before")
   await touchDown(slot(0), porch)
   const holding = await handPixels(porch)
@@ -206,7 +227,7 @@ test("the match dragged by a finger is held by a hand", async () => {
 
 test("a firework dragged by a finger is held by a hand", async () => {
   await page.touchscreen.tap(52, rail.fireworks)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   const at = {x: porch.x - 150, y: porch.y}
   await touchDown(slot(0), at)
   const holding = await handPixels(at)
@@ -220,7 +241,7 @@ test("a mouse drag has no hand", async () => {
   await page.mouse.move(slot(1).x, slot(1).y)
   await page.mouse.down()
   await page.mouse.move(at.x, at.y, {steps: 12})
-  await page.waitForTimeout(300)
+  await settle(page, 300)
   const holding = await handPixels(at)
   await page.mouse.up()
   assert.ok(holding < notShown, `no hand with a mouse (${holding.toFixed(3)} of the square)`)
@@ -228,7 +249,7 @@ test("a mouse drag has no hand", async () => {
 
 test("a kandil's frame dragged by a finger is held by a hand", async () => {
   await page.touchscreen.tap(52, rail.kandil)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   const at = {x: porch.x - 100, y: porch.y - 45}
   await touchDown(slot(0), at)
   const holding = await handPixels(at)
@@ -241,18 +262,18 @@ test("a kandil just made takes paper tapped in the bar, and says so when it can'
   await page.evaluate(() => window.vibrations.length = 0)
   // The frame just put down is picked, so a tap on a paper wraps it
   await page.touchscreen.tap(slot(1).x, slot(1).y)
-  await page.waitForTimeout(400)
+  await settle(page, 400)
   // Already wrapped, a second paper isn't taken, and that's felt
   await page.touchscreen.tap(slot(2).x, slot(2).y)
-  await page.waitForTimeout(400)
+  await settle(page, 400)
   assert.deepEqual(await page.evaluate(() => window.vibrations), [20, [25, 60, 25]])
   // Until the kandil's tooltip, saying what it needs, has gone, as it can cover the rail
-  await page.waitForTimeout(2800)
+  await settle(page, 2800)
 })
 
 test("a string of fairy lights hung by a finger is held up by a hand, and hung", async () => {
   await page.touchscreen.tap(52, rail.decorate)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   await page.evaluate(() => window.vibrations.length = 0)
   // Across the front of the house, above the porch, held up and to the left of the finger,
   // right of the kandil the tests before put down, so the finger doesn't pick that up
@@ -271,9 +292,9 @@ const mouseDrag = async (from, to, hold = 300) => {
   await page.mouse.move(from.x, from.y)
   await page.mouse.down()
   await page.mouse.move(to.x, to.y, {steps: 12})
-  await page.waitForTimeout(hold)
+  await settle(page, hold)
   await page.mouse.up()
-  await page.waitForTimeout(300)
+  await settle(page, 300)
 }
 // How much of a part of the screen is blue
 const bluePixels = async clip => {
@@ -302,7 +323,7 @@ const bluePixels = async clip => {
 // match takes longer than it should
 const says = async (at, text) => {
   const said = page.getByText(text, {exact: true})
-  const until = Date.now() + 20000
+  const until = Date.now() + 45000
   for (;;) {
     await page.mouse.move(at.x - 60, at.y - 60)
     await page.mouse.move(at.x, at.y - 4, {steps: 4})
@@ -322,7 +343,7 @@ const diya = {x: porch.x + 70, y: porch.y - 10}
 
 test("oil goes into a diya the bottle only touches, not just one under the pointer", async () => {
   await page.mouse.click(52, rail.diyas)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   await mouseDrag(slot(0), diya)
   await mouseDrag(slot(1), diya)
   await says(diya, "Needs oil")
@@ -333,7 +354,7 @@ test("oil goes into a diya the bottle only touches, not just one under the point
 
 test("the Fireworks bar's matchstick lights a diya", async () => {
   await page.mouse.click(52, rail.fireworks)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   // Held there while it's struck, put to the wick, and catches, which takes a second,
   // or longer on a slow machine, whose frames are only counted up to a tenth of a second
   await mouseDrag(slot(6), {x: diya.x + 14, y: diya.y - 18}, 4000)
@@ -342,7 +363,7 @@ test("the Fireworks bar's matchstick lights a diya", async () => {
 
 test("a diya let go by a finger with it shown just above the bar goes onto the porch", async () => {
   await page.touchscreen.tap(52, rail.diyas)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   // Shown on the porch, but with the finger, down and to the right of it, over the bar
   const shownAt = {x: porch.x + 170, y: porch.y + 22}
   await touchDown(slot(0), {x: shownAt.x + 64, y: shownAt.y + 64})
@@ -352,12 +373,12 @@ test("a diya let go by a finger with it shown just above the bar goes onto the p
 
 test("a tap on a placed firework leaves it where it is", async () => {
   await page.touchscreen.tap(52, rail.fireworks)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   // Low on the porch, so if a tap picked it up, it'd be put down on the porch further up
   const anar = {x: porch.x + 90, y: porch.y + 33}
   await mouseDrag(slot(0), anar)
   await page.touchscreen.tap(anar.x, anar.y - 6)
-  await page.waitForTimeout(500)
+  await settle(page, 500)
   await says(anar, "Anar")
 })
 
@@ -384,7 +405,7 @@ test("a finger held on a placed diya shows what it is", async () => {
 // A diya put down and given a wick and oil by mouse, ready to light
 const readyDiya = async at => {
   await page.mouse.click(52, rail.diyas)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   await mouseDrag(slot(0), at)
   await mouseDrag(slot(1), at)
   await mouseDrag(slot(2), {x: at.x, y: at.y - 22})
@@ -395,18 +416,18 @@ test("a tap on the matchstick, then on a diya, lights it, and a tap on nothing p
   const at = {x: porch.x - 40, y: porch.y - 10}
   await readyDiya(at)
   await page.touchscreen.tap(slot(3).x, slot(3).y)
-  await page.waitForTimeout(300)
+  await settle(page, 300)
   // Held up from the slot by the hand, ready
   assert.ok(await handPixels({x: slot(3).x, y: slot(3).y}) > shown, "the match is in hand")
   await page.touchscreen.tap(at.x, at.y - 6)
   // Struck and caught, which takes a second, or longer on a slow machine
-  await page.waitForTimeout(2500)
+  await settle(page, 2500)
   // Still in hand, held to the diya by the stick, the hand reaching up from below right
   const hand = {x: at.x + 90, y: at.y + 55}
   assert.ok(await handPixels(hand) > shown, "the match is still in hand by the diya")
   // Up on the house, with nothing to light
   await page.touchscreen.tap(porch.x, 60)
-  await page.waitForTimeout(300)
+  await settle(page, 300)
   assert.ok(await handPixels(hand) < notShown, "the match is put away")
   await says(at, "Lit")
 })
@@ -417,14 +438,14 @@ test("taps on one diya after another, without waiting, light each of them in tur
   await readyDiya(first)
   await readyDiya(second)
   await page.touchscreen.tap(slot(3).x, slot(3).y)
-  await page.waitForTimeout(300)
+  await settle(page, 300)
   await page.touchscreen.tap(first.x, first.y - 6)
-  await page.waitForTimeout(150)
+  await settle(page, 150)
   await page.touchscreen.tap(second.x, second.y - 6)
   // Then put away, once both have caught
-  await page.waitForTimeout(150)
+  await settle(page, 150)
   await page.touchscreen.tap(porch.x, 60)
-  await page.waitForTimeout(4000)
+  await settle(page, 4000)
   await says(first, "Lit")
   await says(second, "Lit")
 })
@@ -436,9 +457,9 @@ test("the match let go a moment after it's put to a diya still lights it", async
   await page.mouse.down()
   await page.mouse.move(at.x + 14, at.y - 18, {steps: 12})
   // Let go as it's struck, long before it's caught
-  await page.waitForTimeout(200)
+  await settle(page, 200)
   await page.mouse.up()
-  await page.waitForTimeout(2500)
+  await settle(page, 2500)
   await says(at, "Lit")
 })
 
@@ -450,14 +471,14 @@ test("a click on the matchstick takes it in hand, to light a diya by moving the 
   await page.mouse.move(at.x + 14, at.y - 18, {steps: 12})
   // Held there till it's caught, which on a slow machine, whose frames are only counted
   // up to a tenth of a second, takes a good deal longer than a second, then put away
-  await page.waitForTimeout(6000)
+  await settle(page, 6000)
   await page.keyboard.press("Escape")
   await says(at, "Lit")
 })
 
 test("a diya let go off the porch goes back, buzzes, and its slot says where it goes", async () => {
   await page.touchscreen.tap(52, rail.diyas)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   await page.evaluate(() => window.vibrations.length = 0)
   // Shown up in the sky, well off the porch
   await touchDown(slot(0), {x: porch.x + 64, y: 40 + 64})
@@ -477,7 +498,7 @@ test("a diya put down on the porch by a finger is felt", async () => {
 
 test("a ready-made rangoli design, mixed in its panel, is put down where the floor's tapped", async () => {
   await page.touchscreen.tap(52, rail.rangoli)
-  await page.waitForTimeout(800)
+  await settle(page, 800)
   // Its bar's first slot, which shows the design picked, opens the panel
   await page.touchscreen.tap(slot(0).x, slot(0).y)
   const panel = page.getByRole("dialog", {name: "Draw Rangoli"})
@@ -492,7 +513,7 @@ test("a ready-made rangoli design, mixed in its panel, is put down where the flo
   const clip = {x: at.x - 50, y: at.y - 25, width: 100, height: 50}
   const before = await bluePixels(clip)
   await page.touchscreen.tap(at.x, at.y)
-  await page.waitForTimeout(500)
+  await settle(page, 500)
   const after = await bluePixels(clip)
   assert.ok(after > before + 0.02, `the design's blue ring is on the floor there (${before.toFixed(3)} to ${after.toFixed(3)} of it blue)`)
 })
@@ -536,7 +557,7 @@ test("the first visit picks a house, then the guided first run waits for each st
     await first.getByRole("button", {name: "English"}).tap()
     for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
       await first.getByText(text).waitFor({timeout: 60000})
-      await first.waitForTimeout(900)
+      await settle(first, 900)
       await first.touchscreen.tap(screen.width / 2, screen.height / 2)
     }
     // Then which festival, and for Diwali, free play or a greeting
@@ -555,7 +576,7 @@ test("the first visit picks a house, then the guided first run waits for each st
     assert.equal(await picker.getByRole("button").count(), 6)
     // Once it's faded in, as taps before then are taken to be meant for the screen before
     await first.waitForFunction(() => getComputedStyle(document.querySelector("[aria-label='Pick your house']")).opacity === "1")
-    await first.waitForTimeout(500)
+    await settle(first, 500)
     await picker.getByRole("button", {name: "Deepa Niwas"}).tap()
     // Fading out can take a while on a slow, busy machine, as the tests' runner can be
     try {
@@ -611,24 +632,24 @@ test("in the Android app, a kandil lit in a later session is followed, after a p
     await app.getByRole("button", {name: "English"}).tap()
     for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
       await app.getByText(text).waitFor({timeout: 60000})
-      await app.waitForTimeout(900)
+      await settle(app, 900)
       await app.touchscreen.tap(screen.width / 2, screen.height / 2)
     }
     await freePlay(app)
-    await app.waitForTimeout(1500)
+    await settle(app, 1500)
     // Rated any time from the settings
     await app.getByRole("button", {name: "Settings"}).tap()
     await app.getByRole("button", {name: "Rate", exact: true}).waitFor({timeout: 3000})
     await app.getByRole("button", {name: "Close"}).tap()
     // A kandil hung from the house, given paper, tails and the bulb by tapping them
     await app.touchscreen.tap(52, rail.kandil)
-    await app.waitForTimeout(800)
+    await settle(app, 800)
     await app.mouse.move(slot(0).x, slot(0).y)
     await app.mouse.down()
     await app.mouse.move(330, 110, {steps: 12})
     await app.mouse.up()
     for (const idx of [1, 5, 9]) {
-      await app.waitForTimeout(300)
+      await settle(app, 300)
       await app.mouse.click(slot(idx).x, slot(idx).y)
     }
     const asked = app.getByRole("dialog", {name: "Rate the app"})
@@ -648,15 +669,15 @@ test("the language picked is used again next time, and the globe button picks an
   // Straight to the warning, in English, with no picker, and a switch on it to reduce
   // flashing, which doesn't skip it
   await page.getByText("flashing and twinkling lights", {exact: false}).waitFor({timeout: 60000})
-  await page.waitForTimeout(900)
+  await settle(page, 900)
   await page.getByRole("switch", {name: "Reduce flashing"}).tap()
-  await page.waitForTimeout(300)
+  await settle(page, 300)
   assert.ok(await page.getByText("flashing and twinkling lights", {exact: false}).isVisible(), "the warning's still shown")
   assert.equal(await page.evaluate(() => localStorage.getItem("diwali-reduce-flashing")), "1")
   assert.equal(await page.getByRole("dialog", {name: "Choose a language"}).count(), 0)
   for (const text of ["flashing and twinkling lights", "stereo sound system"]) {
     await page.getByText(text).waitFor({timeout: 60000})
-    await page.waitForTimeout(900)
+    await settle(page, 900)
     await page.touchscreen.tap(screen.width / 2, screen.height / 2)
   }
   await freePlay(page)

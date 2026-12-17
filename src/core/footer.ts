@@ -1,8 +1,8 @@
 import {Capacitor} from "@capacitor/core"
 import {fontFamily} from "./app"
 import {LL} from "./locale"
+import {highlightCss as highlight} from "./theme"
 
-const highlight = "#ffd700"
 const footerHeight = 40
 // How long it takes to fade in and out with the splashes, in ms
 const fadeDuration = 800

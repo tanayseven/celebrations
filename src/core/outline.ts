@@ -1,7 +1,7 @@
 import {Application, Color, Container, defaultFilterVert, Filter, GlProgram, GpuProgram, Sprite} from "pixi.js"
 import {pixelDensity} from "./app"
+import {highlight} from "./theme"
 
-const highlight = 0xffd700
 // How thick the outline is on screen, in CSS pixels
 const thickness = 2.5
 // The fainter, thinner outline round things that are still to be finished, like an
@@ -115,7 +115,7 @@ class OutlineFilter extends Filter {
       resources: {
         outline: {
           uThickness: {value: new Float32Array(2), type: "vec2<f32>"},
-          uColor: {value: new Float32Array(new Color(highlight).toRgbArray()), type: "vec3<f32>"},
+          uColor: {value: new Float32Array(new Color(highlight()).toRgbArray()), type: "vec3<f32>"},
           uSolid: {value: solidAlpha, type: "f32"},
           uKnockout: {value: knockout ? 1 : 0, type: "f32"},
           uStrength: {value: strength, type: "f32"},

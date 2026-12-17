@@ -182,6 +182,9 @@ type StreetLook = {
   road?: RoadColours
   // The house picker's background, as CSS, if not Diwali's warm glow under the night
   pickerBackground?: string
+  // The night's colour, multiplied over the street, if not Diwali's, for a brighter
+  // night or a darker one
+  night?: number
 }
 
 const streetLook: StreetLook = {

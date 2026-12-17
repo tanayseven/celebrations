@@ -66,6 +66,29 @@ const mai = {
 			hat: "टोपी",
 			hatHint: "एकरा खींचि कऽ बर्फक पुतलाक माथ पर राखू",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "क्रिसमसक झाँकी बनाउ",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "क्रिसमसक झाँकी",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "झाँकी शुरू करबाक लेल एकरा खींचि कऽ ओसारा पर राखू",
+		cribPlace: "एकरा खींचि कऽ झाँकी मे राखू",
+		// Shown above the bar once a crib's finished
+		cribFinished: "अहाँक झाँकी बनि गेल! आओर एकटा बनेबाक लेल फेर एकटा गोहाल खींचि कऽ ओसारा पर राखू",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "गोहाल",
+			manger: "चरनी",
+			baby: "बालक यीशु",
+			mary: "मरियम",
+			joseph: "यूसुफ",
+			animals: "बड़द आ गदहा",
+			shepherd: "चरबाह आ मेमना",
+			kings: "तीन टा ज्ञानी राजा",
+			angel: "स्वर्गदूत",
+			star: "बेतलेहेमक तारा",
+		},
 		housePickerHint: "एकरा क्रिसमस लेल सजाउ। अहाँक पड़ोसी अपन गाछ आ लाइट पहिनहि लगा लेने छथि, आ बर्फ खसि रहल अछि।",
 	},
 	tools: {

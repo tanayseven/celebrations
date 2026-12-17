@@ -255,6 +255,68 @@ type RootTranslation = {
 			hatHint: string
 		}
 		/**
+		 * B​u​i​l​d​ ​a​ ​C​r​i​b
+		 */
+		crib: string
+		/**
+		 * C​h​r​i​s​t​m​a​s​ ​c​r​i​b
+		 */
+		cribName: string
+		/**
+		 * D​r​a​g​ ​i​t​ ​o​n​t​o​ ​y​o​u​r​ ​p​o​r​c​h​ ​t​o​ ​s​t​a​r​t​ ​a​ ​c​r​i​b
+		 */
+		cribStart: string
+		/**
+		 * D​r​a​g​ ​i​t​ ​i​n​t​o​ ​t​h​e​ ​c​r​i​b
+		 */
+		cribPlace: string
+		/**
+		 * Y​o​u​r​ ​c​r​i​b​ ​i​s​ ​f​i​n​i​s​h​e​d​!​ ​D​r​a​g​ ​a​n​o​t​h​e​r​ ​s​t​a​b​l​e​ ​o​n​t​o​ ​t​h​e​ ​p​o​r​c​h​ ​t​o​ ​b​u​i​l​d​ ​o​n​e​ ​m​o​r​e
+		 */
+		cribFinished: string
+		cribParts: {
+			/**
+			 * S​t​a​b​l​e
+			 */
+			stable: string
+			/**
+			 * M​a​n​g​e​r
+			 */
+			manger: string
+			/**
+			 * B​a​b​y​ ​J​e​s​u​s
+			 */
+			baby: string
+			/**
+			 * M​a​r​y
+			 */
+			mary: string
+			/**
+			 * J​o​s​e​p​h
+			 */
+			joseph: string
+			/**
+			 * O​x​ ​a​n​d​ ​d​o​n​k​e​y
+			 */
+			animals: string
+			/**
+			 * S​h​e​p​h​e​r​d​ ​a​n​d​ ​l​a​m​b
+			 */
+			shepherd: string
+			/**
+			 * T​h​r​e​e​ ​k​i​n​g​s
+			 */
+			kings: string
+			/**
+			 * A​n​g​e​l
+			 */
+			angel: string
+			/**
+			 * S​t​a​r​ ​o​f​ ​B​e​t​h​l​e​h​e​m
+			 */
+			star: string
+		}
+		/**
 		 * D​e​c​o​r​a​t​e​ ​i​t​ ​f​o​r​ ​C​h​r​i​s​t​m​a​s​.​ ​Y​o​u​r​ ​n​e​i​g​h​b​o​u​r​s​ ​h​a​v​e​ ​p​u​t​ ​u​p​ ​t​h​e​i​r​ ​t​r​e​e​s​ ​a​n​d​ ​l​i​g​h​t​s​ ​a​l​r​e​a​d​y​,​ ​a​n​d​ ​i​t​'​s​ ​s​n​o​w​i​n​g​.
 		 */
 		housePickerHint: string
@@ -1148,6 +1210,68 @@ export type TranslationFunctions = {
 			 * Drag it onto the snowman's head
 			 */
 			hatHint: () => LocalizedString
+		}
+		/**
+		 * Build a Crib
+		 */
+		crib: () => LocalizedString
+		/**
+		 * Christmas crib
+		 */
+		cribName: () => LocalizedString
+		/**
+		 * Drag it onto your porch to start a crib
+		 */
+		cribStart: () => LocalizedString
+		/**
+		 * Drag it into the crib
+		 */
+		cribPlace: () => LocalizedString
+		/**
+		 * Your crib is finished! Drag another stable onto the porch to build one more
+		 */
+		cribFinished: () => LocalizedString
+		cribParts: {
+			/**
+			 * Stable
+			 */
+			stable: () => LocalizedString
+			/**
+			 * Manger
+			 */
+			manger: () => LocalizedString
+			/**
+			 * Baby Jesus
+			 */
+			baby: () => LocalizedString
+			/**
+			 * Mary
+			 */
+			mary: () => LocalizedString
+			/**
+			 * Joseph
+			 */
+			joseph: () => LocalizedString
+			/**
+			 * Ox and donkey
+			 */
+			animals: () => LocalizedString
+			/**
+			 * Shepherd and lamb
+			 */
+			shepherd: () => LocalizedString
+			/**
+			 * Three kings
+			 */
+			kings: () => LocalizedString
+			/**
+			 * Angel
+			 */
+			angel: () => LocalizedString
+			/**
+			 * Star of Bethlehem
+			 */
+			star: () => LocalizedString
 		}
 		/**
 		 * Decorate it for Christmas. Your neighbours have put up their trees and lights already, and it's snowing.

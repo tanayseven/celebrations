@@ -66,6 +66,29 @@ const kn = {
 			hat: "ಟೋಪಿ",
 			hatHint: "ಇದನ್ನು ಸ್ನೋಮ್ಯಾನ್‌ನ ತಲೆಗೆ ಎಳೆದು ತನ್ನಿ",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ಕ್ರಿಸ್‌ಮಸ್ ಗೋದಲಿ ಮಾಡಿ",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "ಕ್ರಿಸ್‌ಮಸ್ ಗೋದಲಿ",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "ಗೋದಲಿ ಶುರು ಮಾಡಲು ಇದನ್ನು ನಿಮ್ಮ ಜಗುಲಿಗೆ ಎಳೆದು ತನ್ನಿ",
+		cribPlace: "ಇದನ್ನು ಗೋದಲಿಯೊಳಗೆ ಎಳೆದು ತನ್ನಿ",
+		// Shown above the bar once a crib's finished
+		cribFinished: "ನಿಮ್ಮ ಗೋದಲಿ ಸಿದ್ಧವಾಗಿದೆ! ಇನ್ನೊಂದನ್ನು ಮಾಡಲು ಇನ್ನೊಂದು ಕೊಟ್ಟಿಗೆಯನ್ನು ಜಗುಲಿಗೆ ಎಳೆದು ತನ್ನಿ",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "ಕೊಟ್ಟಿಗೆ",
+			manger: "ಮೇವಿನ ತೊಟ್ಟಿ",
+			baby: "ಬಾಲ ಯೇಸು",
+			mary: "ಮರಿಯ",
+			joseph: "ಯೋಸೇಫ",
+			animals: "ಎತ್ತು ಮತ್ತು ಕತ್ತೆ",
+			shepherd: "ಕುರುಬ ಮತ್ತು ಕುರಿಮರಿ",
+			kings: "ಮೂವರು ಜ್ಞಾನಿಗಳು",
+			angel: "ದೇವದೂತ",
+			star: "ಬೆತ್ಲೆಹೇಮಿನ ನಕ್ಷತ್ರ",
+		},
 		housePickerHint: "ಕ್ರಿಸ್‌ಮಸ್‌ಗೆ ಅದನ್ನು ಅಲಂಕರಿಸಿ. ನಿಮ್ಮ ನೆರೆಹೊರೆಯವರು ಈಗಾಗಲೇ ತಮ್ಮ ಮರಗಳು ಮತ್ತು ದೀಪಗಳನ್ನು ಹಾಕಿದ್ದಾರೆ, ಮತ್ತು ಹಿಮ ಬೀಳುತ್ತಿದೆ.",
 	},
 	tools: {

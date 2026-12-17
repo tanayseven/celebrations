@@ -66,6 +66,29 @@ const sat = {
 			hat: "ᱴᱩᱯᱤ",
 			hatHint: "ᱱᱚᱶᱟ ᱦᱤᱢ ᱦᱚᱲ ᱟᱜ ᱵᱚᱦᱚᱜ ᱨᱮ ᱚᱨ ᱟᱹᱜᱩ ᱢᱮ",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ᱠᱨᱤᱵ ᱵᱮᱱᱟᱣ ᱢᱮ",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "ᱠᱨᱤᱥᱢᱟᱥ ᱠᱨᱤᱵ",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "ᱠᱨᱤᱵ ᱮᱦᱚᱵ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱶᱟ ᱟᱢᱟᱜ ᱵᱟᱨᱟᱱᱰᱟ ᱨᱮ ᱚᱨ ᱟᱹᱜᱩ ᱢᱮ",
+		cribPlace: "ᱱᱚᱶᱟ ᱠᱨᱤᱵ ᱵᱷᱤᱛᱨᱤ ᱨᱮ ᱚᱨ ᱟᱹᱜᱩ ᱢᱮ",
+		// Shown above the bar once a crib's finished
+		cribFinished: "ᱟᱢᱟᱜ ᱠᱨᱤᱵ ᱵᱮᱱᱟᱣ ᱪᱟᱵᱟ ᱮᱱᱟ! ᱟᱨᱦᱚᱸ ᱢᱤᱫᱴᱟᱝ ᱵᱮᱱᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱮᱴᱟᱜ ᱢᱤᱫᱴᱟᱝ ᱜᱚᱲᱟ ᱵᱟᱨᱟᱱᱰᱟ ᱨᱮ ᱚᱨ ᱟᱹᱜᱩ ᱢᱮ",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "ᱜᱚᱲᱟ",
+			manger: "ᱪᱟᱨᱱᱤ",
+			baby: "ᱜᱤᱫᱽᱨᱤ ᱡᱤᱥᱩ",
+			mary: "ᱢᱟᱨᱤᱭᱟᱢ",
+			joseph: "ᱡᱚᱥᱮᱯᱷ",
+			animals: "ᱰᱟᱝᱨᱟ ᱟᱨ ᱜᱟᱫᱷᱟ",
+			shepherd: "ᱵᱷᱮᱰᱟ ᱜᱩᱯᱤᱭᱟᱹ ᱟᱨ ᱵᱷᱮᱰᱟ ᱦᱚᱯᱚᱱ",
+			kings: "ᱯᱮ ᱡᱚᱱ ᱨᱟᱡᱟ",
+			angel: "ᱥᱮᱨᱢᱟ ᱫᱩᱛ",
+			star: "ᱵᱮᱛᱞᱮᱦᱮᱢ ᱨᱮᱭᱟᱜ ᱤᱯᱤᱞ",
+		},
 		housePickerHint: "ᱠᱨᱤᱥᱢᱟᱥ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱶᱟ ᱥᱟᱡᱟᱣ ᱢᱮ᱾ ᱟᱢᱟᱜ ᱯᱟᱲᱚᱥᱤ ᱠᱚ ᱫᱚ ᱟᱡᱟᱜ ᱫᱟᱨᱮ ᱟᱨ ᱢᱟᱨᱥᱟᱞ ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱜᱮ ᱞᱟᱜᱟᱣ ᱠᱮᱫᱟ ᱠᱚᱣᱟ, ᱟᱨ ᱦᱤᱢ ᱧᱩᱨᱩᱜ ᱠᱟᱱᱟ᱾",
 	},
 	tools: {

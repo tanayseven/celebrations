@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 340" width="600" height="1020">
-  <!-- The snowman's hat, drawn where it goes on the finished snowman, which stands at (100, 334) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 6 88 54" width="264" height="162">
+  <!-- The snowman's hat, cropped from where it goes on the finished snowman, which stands at (100, 334) -->
   <ellipse cx="100.0" cy="50.0" rx="42.0" ry="8.0" fill="#24222a"/>
   <rect x="74.0" y="8.0" width="52.0" height="42.0" fill="#24222a" rx="3"/>
   <rect x="74.0" y="36.0" width="52.0" height="9.0" fill="#d62f2f"/>

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 340" width="600" height="1020">
-  <!-- The snowman's buttons, drawn where it goes on the finished snowman, which stands at (100, 334) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="92 130 16 60" width="48" height="180">
+  <!-- The snowman's buttons, cropped from where it goes on the finished snowman, which stands at (100, 334) -->
   <circle cx="100.0" cy="138.0" r="5.5" fill="#26252b"/>
   <circle cx="100.0" cy="160.0" r="5.5" fill="#26252b"/>
   <circle cx="100.0" cy="182.0" r="5.5" fill="#26252b"/>

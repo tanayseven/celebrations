@@ -66,6 +66,29 @@ const hiLatn = {
 			hat: "Topi",
 			hatHint: "Ise kheench ke snowman ke sir pe le jao",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "Christmas crib banao",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "Christmas crib",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "Crib shuru karne ke liye ise kheench ke apne porch pe le jao",
+		cribPlace: "Ise kheench ke crib mein rakho",
+		// Shown above the bar once a crib's finished
+		cribFinished: "Tumhara crib ban gaya! Ek aur banane ke liye ek aur gaushala kheench ke porch pe le jao",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "Gaushala",
+			manger: "Charni",
+			baby: "Baby Jesus",
+			mary: "Mother Mary",
+			joseph: "Joseph",
+			animals: "Bail aur gadha",
+			shepherd: "Charwaha aur memna",
+			kings: "Teen raja",
+			angel: "Farishta",
+			star: "Bethlehem ka tara",
+		},
 		housePickerHint: "Ise Christmas ke liye sajao. Tumhare padosi apne tree aur lights pehle hi laga chuke hain, aur barf gir rahi hai.",
 	},
 	tools: {

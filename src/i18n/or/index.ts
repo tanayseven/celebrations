@@ -66,6 +66,29 @@ const or = {
 			hat: "ଟୋପି",
 			hatHint: "ଏହାକୁ ଟାଣି ବରଫ ମଣିଷର ମୁଣ୍ଡରେ ରଖନ୍ତୁ",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ଖ୍ରୀଷ୍ଟମାସ କ୍ରିବ୍ ତିଆରି କରନ୍ତୁ",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "ଖ୍ରୀଷ୍ଟମାସ କ୍ରିବ୍",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "କ୍ରିବ୍ ଆରମ୍ଭ କରିବାକୁ ଏହାକୁ ଟାଣି ପିଣ୍ଡାରେ ରଖନ୍ତୁ",
+		cribPlace: "ଏହାକୁ ଟାଣି କ୍ରିବ୍ ଭିତରେ ରଖନ୍ତୁ",
+		// Shown above the bar once a crib's finished
+		cribFinished: "ଆପଣଙ୍କ କ୍ରିବ୍ ତିଆରି ହୋଇଗଲା! ଆଉ ଗୋଟିଏ ତିଆରି କରିବାକୁ ଆଉ ଏକ ଗୁହାଳ ଟାଣି ପିଣ୍ଡାରେ ରଖନ୍ତୁ",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "ଗୁହାଳ",
+			manger: "ଦାନା କୁଣ୍ଡ",
+			baby: "ଶିଶୁ ଯୀଶୁ",
+			mary: "ମରିୟମ",
+			joseph: "ଯୋଷେଫ",
+			animals: "ବଳଦ ଓ ଗଧ",
+			shepherd: "ମେଷପାଳକ ଓ ମେଣ୍ଢାଛୁଆ",
+			kings: "ତିନି ଜ୍ଞାନୀ ରାଜା",
+			angel: "ସ୍ୱର୍ଗଦୂତ",
+			star: "ବେଥଲେହମର ତାରା",
+		},
 		housePickerHint: "ଖ୍ରୀଷ୍ଟମାସ ପାଇଁ ଏହାକୁ ସଜାନ୍ତୁ। ଆପଣଙ୍କ ପଡ଼ୋଶୀମାନେ ସେମାନଙ୍କ ଗଛ ଓ ଆଲୋକ ଆଗରୁ ଲଗାଇ ସାରିଛନ୍ତି, ଏବଂ ବରଫ ପଡ଼ୁଛି।",
 	},
 	tools: {

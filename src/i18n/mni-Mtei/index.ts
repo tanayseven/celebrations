@@ -66,6 +66,29 @@ const mni = {
 			hat: "ꯇꯨꯄꯤ",
 			hatHint: "ꯃꯁꯤ ꯆꯤꯡꯗꯨꯅꯥ ꯁ꯭ꯅꯣꯃꯦꯟꯒꯤ ꯃꯀꯣꯛꯇꯥ ꯊꯝꯕꯤꯌꯨ",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ꯀ꯭ꯔꯤꯕ ꯁꯥꯕꯤꯌꯨ",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "ꯀ꯭ꯔꯤꯁꯃꯁ ꯀ꯭ꯔꯤꯕ",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "ꯀ꯭ꯔꯤꯕ ꯍꯧꯗꯣꯛꯅꯕꯥ ꯃꯁꯤ ꯆꯤꯡꯗꯨꯅꯥ ꯃꯪꯒꯣꯜꯗꯥ ꯊꯝꯕꯤꯌꯨ",
+		cribPlace: "ꯃꯁꯤ ꯆꯤꯡꯗꯨꯅꯥ ꯀ꯭ꯔꯤꯕꯇꯥ ꯊꯝꯕꯤꯌꯨ",
+		// Shown above the bar once a crib's finished
+		cribFinished: "ꯅꯍꯥꯛꯀꯤ ꯀ꯭ꯔꯤꯕ ꯂꯣꯏꯔꯦ! ꯑꯃꯨꯛ ꯁꯥꯅꯕꯥ ꯁꯟꯒꯣꯜ ꯑꯃꯨꯛ ꯆꯤꯡꯗꯨꯅꯥ ꯃꯪꯒꯣꯜꯗꯥ ꯊꯝꯕꯤꯌꯨ",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "ꯁꯟꯒꯣꯜ",
+			manger: "ꯃꯦꯟꯖꯔ",
+			baby: "ꯑꯉꯥꯡ ꯌꯤꯁꯨ",
+			mary: "ꯃꯦꯔꯤ",
+			joseph: "ꯌꯣꯁꯦꯐ",
+			animals: "ꯁꯟ ꯑꯃꯁꯨꯡ ꯒꯙꯥ",
+			shepherd: "ꯌꯥꯝꯕꯤ ꯌꯦꯡꯕ ꯑꯃꯁꯨꯡ ꯌꯥꯝꯕꯤ ꯃꯆꯥ",
+			kings: "ꯅꯤꯡꯊꯧ ꯑꯍꯨꯝ",
+			angel: "ꯁ꯭ꯋꯔꯒꯗꯨꯠ",
+			star: "ꯕꯦꯊꯂꯦꯍꯦꯃꯒꯤ ꯊꯋꯥꯟꯃꯤꯆꯥꯛ",
+		},
 		housePickerHint: "ꯀ꯭ꯔꯤꯁꯃꯁꯀꯤꯗꯃꯛ ꯃꯗꯨ ꯁꯦꯃꯖꯤꯟꯕꯤꯌꯨ꯫ ꯅꯍꯥꯛꯀꯤ ꯌꯨꯝꯂꯣꯟꯅꯕꯁꯤꯡꯅꯥ ꯃꯈꯣꯌꯒꯤ ꯎꯄꯥꯜ ꯑꯃꯁꯨꯡ ꯃꯩꯔꯥ ꯍꯥꯟꯅꯅꯥ ꯊꯥꯔꯦ, ꯑꯃꯁꯨꯡ ꯁ꯭ꯅꯣ ꯇꯥꯔꯤ꯫",
 	},
 	tools: {

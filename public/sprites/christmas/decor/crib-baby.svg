@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="184 228 48 22" width="144" height="66">
+  <!-- The crib's baby, cropped from where it goes in the finished crib, which stands at (200, 294) -->
+  <circle cx="195.0" cy="239.0" r="10.0" fill="#f6d66b" opacity="0.55"/>
+  <ellipse cx="213.0" cy="242.0" rx="17.0" ry="6.5" fill="#f2f0ea"/>
+  <path d="M204 237L204 248M214 236L214 248M223 238L223 247" fill="none" stroke="#d9dde6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="195.0" cy="240.0" r="6.5" fill="#f2c3a0"/>
+  <path d="M197 239L200 239" fill="none" stroke="#5e3a1c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

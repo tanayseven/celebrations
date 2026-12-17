@@ -3,8 +3,8 @@ import {fontFamily} from "./app"
 import {LL} from "./locale"
 import {pulseHints, setOutline} from "./outline"
 import {hideTooltipFor, isHoverable, refreshTooltip, showTooltipBeside, Tooltip, tooltipFor} from "./tooltip"
+import {highlightCss as highlight} from "./theme"
 
-const highlight = "#ffd700"
 // Whether the screen's pressed with a finger, which needs bigger things to tap
 const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches
 // The badge's size on screen, in CSS pixels, bigger for a finger to tap

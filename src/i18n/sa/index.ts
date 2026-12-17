@@ -66,6 +66,29 @@ const sa = {
 			hat: "शिरस्कम्",
 			hatHint: "एतद् हिमपुरुषस्य शिरः प्रति कर्षतु",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "क्रिस्तजन्मदृश्यं रचयतु",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "क्रिस्मस्-जन्मदृश्यम्",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "जन्मदृश्यम् आरब्धुम् एतद् स्वालिन्दं प्रति कर्षतु",
+		cribPlace: "एतद् जन्मदृश्यं प्रति कर्षतु",
+		// Shown above the bar once a crib's finished
+		cribFinished: "भवतः जन्मदृश्यं सम्पूर्णम्! अपरं रचयितुम् अन्यां गोशालाम् अलिन्दं प्रति कर्षतु",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "गोशाला",
+			manger: "गोद्रोणी",
+			baby: "बालयीशुः",
+			mary: "मरियम्",
+			joseph: "योसेफः",
+			animals: "वृषभः गर्दभः च",
+			shepherd: "मेषपालः मेषशावकः च",
+			kings: "त्रयः राजानः",
+			angel: "देवदूतः",
+			star: "बेथलेहेम-तारका",
+		},
 		housePickerHint: "क्रिस्मस्-पर्वणे तद् अलङ्करोतु। भवतः प्रतिवेशिनः स्ववृक्षान् दीपमालाः च पूर्वमेव स्थापितवन्तः, हिमं च पतति।",
 	},
 	tools: {

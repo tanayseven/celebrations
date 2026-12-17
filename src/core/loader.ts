@@ -1,8 +1,8 @@
 import {Application, Assets, Container, Graphics, Text} from "pixi.js"
 import {Screen, fontFamily} from "./app"
 import {LL} from "./locale"
+import {highlight} from "./theme"
 
-const highlight = 0xffd700
 const maxBarWidth = 320
 const barHeight = 12
 const sideGutter = 24
@@ -13,7 +13,7 @@ const createLoader = (app: Application): Screen & {setProgress: (progress: numbe
   const container = new Container()
   const label = new Text({
     text: LL.loading(),
-    style: {fontFamily, fontSize: 32, fill: highlight},
+    style: {fontFamily, fontSize: 32, fill: highlight()},
   })
   label.anchor.set(0.5)
   label.roundPixels = true
@@ -29,7 +29,7 @@ const createLoader = (app: Application): Screen & {setProgress: (progress: numbe
       .stroke({width: 2, color: 0x555555})
     if (progress > 0) {
       bar.roundRect(-width / 2, 0, Math.max(barHeight, width * progress), barHeight, barHeight / 2)
-        .fill(highlight)
+        .fill(highlight())
     }
   }
 

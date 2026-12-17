@@ -72,6 +72,29 @@ const en = {
 			hat: "Hat",
 			hatHint: "Drag it onto the snowman's head",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "Build a Crib",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "Christmas crib",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "Drag it onto your porch to start a crib",
+		cribPlace: "Drag it into the crib",
+		// Shown above the bar once a crib's finished
+		cribFinished: "Your crib is finished! Drag another stable onto the porch to build one more",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "Stable",
+			manger: "Manger",
+			baby: "Baby Jesus",
+			mary: "Mary",
+			joseph: "Joseph",
+			animals: "Ox and donkey",
+			shepherd: "Shepherd and lamb",
+			kings: "Three kings",
+			angel: "Angel",
+			star: "Star of Bethlehem",
+		},
 		housePickerHint: "Decorate it for Christmas. Your neighbours have put up their trees and lights already, and it's snowing.",
 	},
 	// The side rail's tools, each with its own bar of things to use

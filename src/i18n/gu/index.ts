@@ -66,6 +66,29 @@ const gu = {
 			hat: "ટોપી",
 			hatHint: "તેને ખેંચીને સ્નોમેનના માથા પર લાવો",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "ક્રિબ બનાવો",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "નાતાલનું ક્રિબ",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "ક્રિબ શરૂ કરવા તેને ખેંચીને તમારી ઓસરી પર લાવો",
+		cribPlace: "તેને ખેંચીને ક્રિબમાં મૂકો",
+		// Shown above the bar once a crib's finished
+		cribFinished: "તમારું ક્રિબ તૈયાર છે! બીજું બનાવવા બીજો તબેલો ખેંચીને ઓસરી પર લાવો",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "તબેલો",
+			manger: "ગભાણ",
+			baby: "બાળ ઈસુ",
+			mary: "મરિયમ",
+			joseph: "યૂસફ",
+			animals: "બળદ અને ગધેડો",
+			shepherd: "ભરવાડ અને ઘેટું",
+			kings: "ત્રણ જ્ઞાની રાજાઓ",
+			angel: "દેવદૂત",
+			star: "બેથલેહેમનો તારો",
+		},
 		housePickerHint: "તેને નાતાલ માટે શણગારો. તમારા પડોશીઓએ પોતાનાં વૃક્ષ અને લાઇટ પહેલેથી જ લગાવી દીધાં છે, અને બરફ પડી રહ્યો છે.",
 	},
 	tools: {

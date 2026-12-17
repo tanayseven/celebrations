@@ -2,11 +2,11 @@ import {Application, Container, Graphics} from "pixi.js"
 import {hudFrame} from "./hud"
 import {LL} from "./locale"
 import {addTooltip, wasLongPressed} from "./tooltip"
+import {highlight} from "./theme"
 
 // Matches the zoom buttons
 const buttonRadius = 26
 const gap = 14
-const highlight = 0xffd700
 
 // An eye: open while the bar shows, crossed out while it's hidden
 const drawEye = (eye: Graphics, open: boolean) => {
@@ -14,11 +14,11 @@ const drawEye = (eye: Graphics, open: boolean) => {
     .moveTo(-13, 0)
     .quadraticCurveTo(0, -11, 13, 0)
     .quadraticCurveTo(0, 11, -13, 0)
-    .stroke({width: 2.5, color: highlight})
+    .stroke({width: 2.5, color: highlight()})
     .circle(0, 0, 4)
-    .fill(highlight)
+    .fill(highlight())
   if (!open) {
-    eye.moveTo(-12, 10).lineTo(12, -10).stroke({width: 3, color: highlight})
+    eye.moveTo(-12, 10).lineTo(12, -10).stroke({width: 3, color: highlight()})
   }
 }
 
@@ -38,7 +38,7 @@ const createHudToggle = (app: Application, onChange: (shown: boolean) => void) =
     circle.clear()
       .circle(0, 0, buttonRadius)
       .fill(0x1a1a1a)
-      .stroke({width: 3, color: hovered ? highlight : 0x555555})
+      .stroke({width: 3, color: hovered ? highlight() : 0x555555})
     drawEye(eye, shown)
   }
 

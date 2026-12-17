@@ -66,6 +66,29 @@ const te = {
 			hat: "టోపీ",
 			hatHint: "దీన్ని మంచు మనిషి తలపైకి లాగండి",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "క్రిస్మస్ పాకను కట్టండి",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "క్రిస్మస్ పాక",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "పాకను మొదలుపెట్టడానికి దీన్ని మీ వరండాపైకి లాగండి",
+		cribPlace: "దీన్ని పాకలోకి లాగండి",
+		// Shown above the bar once a crib's finished
+		cribFinished: "మీ పాక పూర్తయింది! ఇంకొకటి కట్టడానికి మరో పశువుల కొట్టాన్ని వరండాపైకి లాగండి",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "పశువుల కొట్టం",
+			manger: "పశువుల తొట్టి",
+			baby: "బాల యేసు",
+			mary: "మరియ",
+			joseph: "యోసేపు",
+			animals: "ఎద్దు, గాడిద",
+			shepherd: "గొర్రెల కాపరి, గొర్రెపిల్ల",
+			kings: "ముగ్గురు జ్ఞానులు",
+			angel: "దేవదూత",
+			star: "బేత్లెహేము నక్షత్రం",
+		},
 		housePickerHint: "క్రిస్మస్‌కి దాన్ని అలంకరించండి. మీ పొరుగువారు ఇప్పటికే తమ చెట్లు, దీపాలు పెట్టేశారు, మంచు కురుస్తోంది.",
 	},
 	tools: {

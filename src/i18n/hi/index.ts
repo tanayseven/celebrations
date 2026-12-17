@@ -66,6 +66,29 @@ const hi = {
 			hat: "टोपी",
 			hatHint: "इसे खींचकर स्नोमैन के सिर पर ले जाएँ",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "क्रिसमस की झाँकी बनाएँ",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "क्रिसमस की झाँकी",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "झाँकी शुरू करने के लिए इसे खींचकर अपने बरामदे पर ले जाएँ",
+		cribPlace: "इसे खींचकर झाँकी में रखें",
+		// Shown above the bar once a crib's finished
+		cribFinished: "आपकी झाँकी तैयार है! एक और बनाने के लिए एक और गौशाला खींचकर बरामदे पर ले जाएँ",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "गौशाला",
+			manger: "चरनी",
+			baby: "बालक यीशु",
+			mary: "मरियम",
+			joseph: "यूसुफ़",
+			animals: "बैल और गधा",
+			shepherd: "चरवाहा और मेमना",
+			kings: "तीन ज्ञानी राजा",
+			angel: "स्वर्गदूत",
+			star: "बेतलेहेम का तारा",
+		},
 		housePickerHint: "इसे क्रिसमस के लिए सजाएँ। आपके पड़ोसी अपने पेड़ और लाइटें पहले ही लगा चुके हैं, और बर्फ़ गिर रही है।",
 	},
 	tools: {

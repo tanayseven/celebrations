@@ -21,6 +21,7 @@ import {createSkyline} from "./skyline"
 import {addTooltip, showTooltipOf} from "./tooltip"
 import {buttonRadius, createZoomControls} from "./zoomControls"
 import {showZoomTutorial} from "./zoomTutorial"
+import type {Theme} from "./theme"
 
 type Layout = {layout: () => void}
 
@@ -38,11 +39,12 @@ type Stage = {
 }
 
 // A festival to celebrate: what it needs loaded before it starts, the music it's played
-// to, and how it's played
+// to, the colour its controls are picked out in, if not gold, and how it's played
 type Festival = {
   textures: string[]
   music: string[]
   images: string[]
+  theme?: Theme
   play: (stage: Stage) => Promise<void>
 }
 
@@ -136,7 +138,7 @@ const createStreet = async ({app, audio, locale, screens, failed}: Stage, houseP
   app.stage.addChild(background.container)
   screens.push(background)
   // It's night: the porch is dark, lit only by what's lit on it
-  const lighting = createLighting(app, background)
+  const lighting = createLighting(app, background, look.night)
   lighting.setNight(1)
   // The houses drawn again sharp, close up, wherever the camera settles
   createHouseDetail(app, background, lighting)

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="336 176 104 118" width="312" height="354">
+  <!-- The crib's kings, cropped from where it goes in the finished crib, which stands at (200, 294) -->
+  <path d="M348 290L352 220Q360 212 368 220L373 290Z" fill="#7b2cbf"/>
+  <path d="M362 218Q368 220 368 226L373 290L364 290Z" fill="#000000" opacity="0.18"/>
+  <rect x="347.5" y="282.0" width="26.0" height="8.0" fill="#f2bf3a"/>
+  <path d="M356 218L354 288" fill="none" stroke="#f2bf3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="360.0" cy="208.0" r="8.0" fill="#f2c3a0"/>
+  <circle cx="356.0" cy="207.0" r="1.2" fill="#24222a"/>
+  <polygon points="352.0,202.0 352.0,192.0 356.0,197.0 360.0,190.0 364.0,197.0 368.0,192.0 368.0,202.0" fill="#f2bf3a"/>
+  <circle cx="360.0" cy="190.0" r="1.6" fill="#d8262f"/>
+  <path d="M356 226Q346 236 342 240L346 244Q354 238 362 232Z" fill="#7b2cbf"/>
+  <circle cx="343.0" cy="242.0" r="3.0" fill="#f2c3a0"/>
+  <rect x="336.0" y="236.0" width="8.0" height="6.0" fill="#f2bf3a"/>
+  <rect x="336.0" y="236.0" width="8.0" height="2.0" fill="#c48f1c"/>
+  <path d="M376 290L380 210Q388 202 396 210L401 290Z" fill="#b02525"/>
+  <path d="M390 208Q396 210 396 216L401 290L392 290Z" fill="#000000" opacity="0.18"/>
+  <rect x="375.5" y="282.0" width="26.0" height="8.0" fill="#f2bf3a"/>
+  <path d="M384 208L382 288" fill="none" stroke="#f2bf3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="388.0" cy="198.0" r="8.0" fill="#a86f45"/>
+  <circle cx="384.0" cy="197.0" r="1.2" fill="#24222a"/>
+  <polygon points="380.0,192.0 380.0,182.0 384.0,187.0 388.0,180.0 392.0,187.0 396.0,182.0 396.0,192.0" fill="#f2bf3a"/>
+  <circle cx="388.0" cy="180.0" r="1.6" fill="#d8262f"/>
+  <path d="M384 216Q374 226 370 230L374 234Q382 228 390 222Z" fill="#b02525"/>
+  <circle cx="371.0" cy="232.0" r="3.0" fill="#a86f45"/>
+  <path d="M365 226L371 226L372 233L364 233Z" fill="#c9c9d6"/>
+  <rect x="366.0" y="224.0" width="4.0" height="2.0" fill="#f2bf3a"/>
+  <path d="M404 290L408 224Q416 216 424 224L429 290Z" fill="#1f6b3a"/>
+  <path d="M418 222Q424 224 424 230L429 290L420 290Z" fill="#000000" opacity="0.18"/>
+  <rect x="403.5" y="282.0" width="26.0" height="8.0" fill="#f2bf3a"/>
+  <path d="M412 222L410 288" fill="none" stroke="#f2bf3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="416.0" cy="212.0" r="8.0" fill="#6e4630"/>
+  <circle cx="412.0" cy="211.0" r="1.2" fill="#24222a"/>
+  <polygon points="408.0,206.0 408.0,196.0 412.0,201.0 416.0,194.0 420.0,201.0 424.0,196.0 424.0,206.0" fill="#f2bf3a"/>
+  <circle cx="416.0" cy="194.0" r="1.6" fill="#d8262f"/>
+  <path d="M412 230Q402 240 398 244L402 248Q410 242 418 236Z" fill="#1f6b3a"/>
+  <circle cx="399.0" cy="246.0" r="3.0" fill="#6e4630"/>
+  <ellipse cx="396.0" cy="244.0" rx="4.0" ry="4.0" fill="#b0702a"/>
+  <rect x="394.5" y="238.0" width="3.0" height="3.0" fill="#b0702a"/>
+
+</svg>

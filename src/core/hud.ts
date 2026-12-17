@@ -1,5 +1,6 @@
 import {Application, Assets, Container, Graphics, PointData, Rectangle, Sprite, Text, Texture} from "pixi.js"
 import {fontFamily} from "./app"
+import {highlight} from "./theme"
 
 const slotCount = 10
 // Big enough to be comfortable touch targets
@@ -13,7 +14,6 @@ const bottomMargin = 52
 const sideGutter = 16
 // How far a press on a slot can move and still be a tap, which puts what it took back
 const tapSlop = 12
-const highlight = 0xffd700
 // Share of a slot an item's icon fills
 const iconFill = 0.8
 // The count badge in the slot's top-right corner
@@ -83,7 +83,7 @@ const createHud = (app: Application) => {
   const drawBoxes = (highlighted?: Graphics) => boxes.forEach(box => box.clear()
     .roundRect(-slotSize / 2, -slotSize / 2, slotSize, slotSize, 12)
     .fill(0x1a1a1a)
-    .stroke({width: 3, color: box === highlighted ? highlight : 0x555555}))
+    .stroke({width: 3, color: box === highlighted ? highlight() : 0x555555}))
 
   // Whether a point on screen is over the bar
   const isOver = (point: PointData) => {
@@ -148,7 +148,7 @@ const createHud = (app: Application) => {
     badge.position.set(slotSize / 2 - badgeInset, -slotSize / 2 + badgeInset)
     const circle = new Graphics()
       .circle(0, 0, badgeRadius)
-      .fill(highlight)
+      .fill(highlight())
       .stroke({width: 2, color: 0x000000})
     const label = new Text({text: "", style: {fontFamily, fontSize: 20, fill: 0x000000}})
     label.anchor.set(0.5)

@@ -1,5 +1,6 @@
 import {fontFamily} from "./app"
 import {LL} from "./locale"
+import {highlightCss as highlight} from "./theme"
 
 // The app is laid out for landscape screens, so in portrait it's covered
 // with a notice asking to rotate the device, which clears once rotated
@@ -15,7 +16,7 @@ const createCautionIcon = (size: number, url = "sprites/caution-mark.svg") => {
     width: `${size}px`,
     height: `${size}px`,
     flexShrink: "0",
-    background: "#ffd700",
+    background: highlight,
     mask: iconMask,
     webkitMask: iconMask,
   })
@@ -47,7 +48,7 @@ const createPortraitWarning = () => {
 
   const heading = document.createElement("p")
   heading.textContent = LL.portraitWarning.heading()
-  Object.assign(heading.style, {margin: "0", fontSize: "32px", lineHeight: "1.1", color: "#ffd700"})
+  Object.assign(heading.style, {margin: "0", fontSize: "32px", lineHeight: "1.1", color: highlight})
 
   const message = document.createElement("p")
   message.textContent = LL.portraitWarning.message()

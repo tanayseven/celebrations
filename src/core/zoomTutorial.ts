@@ -1,5 +1,6 @@
 import {Container} from "pixi.js"
 import {hideTooltipFor, showTooltipOf} from "./tooltip"
+import {highlightCss as highlight} from "./theme"
 
 // The camera it moves, as the background has it, and how far in it is
 type Camera = {zoomBy: (factor: number) => void, scale: () => number}
@@ -44,7 +45,7 @@ const showZoomTutorial = (camera: Camera, zoomIn: Container, zoomOut: Container)
       margin: `${-fingerSize / 2}px 0 0 ${-fingerSize / 2}px`,
       borderRadius: "50%",
       background: "rgba(255, 255, 255, 0.55)",
-      border: "3px solid #ffd700",
+      border: `3px solid ${highlight}`,
       boxShadow: "0 0 12px rgba(255, 215, 0, 0.6)",
       transition: `transform ${fingerMove}ms ease-in-out, opacity 300ms`,
       opacity: "0",

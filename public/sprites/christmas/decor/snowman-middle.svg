@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 340" width="600" height="1020">
-  <!-- The snowman's middle, drawn where it goes on the finished snowman, which stands at (100, 334) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 108 104 104" width="312" height="312">
+  <!-- The snowman's middle, cropped from where it goes on the finished snowman, which stands at (100, 334) -->
   <circle cx="100.0" cy="160.0" r="50.0" fill="#f4f7fc"/>
   <path d="M110.0 111.0A50 50 0 0 1 72.5 201.5A47.5 47.5 0 0 0 110.0 111.0Z" fill="#cdd8ea" opacity="0.9"/>
   <ellipse cx="82.5" cy="140.0" rx="14.0" ry="9.0" fill="#ffffff" opacity="0.8" transform="rotate(-35 82.5 140.0)"/>

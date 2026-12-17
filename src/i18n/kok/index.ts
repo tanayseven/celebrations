@@ -66,6 +66,29 @@ const kok = {
 			hat: "टोपी",
 			hatHint: "ती ओडून बर्फाच्या मनशाच्या तकलेर दवरात",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "नाताळाचो गोठो करात",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "नाताळाचो गोठो",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "गोठो सुरू करपाक तो ओडून सोप्यार दवरात",
+		cribPlace: "तो ओडून गोठ्यांत दवरात",
+		// Shown above the bar once a crib's finished
+		cribFinished: "तुमचो गोठो तयार जालो! आनीक एक करपाक आनीक एक मांगर ओडून सोप्यार दवरात",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "मांगर",
+			manger: "पाळणो",
+			baby: "बाळ जेजू",
+			mary: "मारीय",
+			joseph: "जुजे",
+			animals: "बैल आनी गाढव",
+			shepherd: "गुराखी आनी कोंकरूं",
+			kings: "तीन राय",
+			angel: "देवदूत",
+			star: "बेथलेहेमचें नखेत्र",
+		},
 		housePickerHint: "नाताळाखातीर तें सजयात. तुमच्या शेजाऱ्यांनी आपलीं झाडां आनी दिवे आदींच लायल्यात, आनी बर्फ पडटा.",
 	},
 	tools: {

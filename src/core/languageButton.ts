@@ -2,8 +2,8 @@ import {fontFamily} from "./app"
 import type {Locales} from "../i18n/i18n-types"
 import {languageName, showLanguagePicker} from "./languagePicker"
 import {restartIn} from "./locale"
+import {highlightCss as highlight} from "./theme"
 
-const highlight = "#ffd700"
 const size = 44
 
 // Opens the language picker, and starts the game again in the language picked, as
@@ -50,7 +50,7 @@ const createLanguageButton = (current: Locales) => {
     touchAction: "manipulation",
   })
   // A globe, its meridians and parallels, and the language's name
-  button.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${highlight}"
+  button.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="stroke: ${highlight}"
     stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"/>
     <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>`
   const name = document.createElement("span")

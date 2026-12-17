@@ -7,7 +7,7 @@ type Background = ReturnType<typeof createBackground>
 // At night the porch is dark, so whatever's lit in it shows. The light is drawn into a
 // small map of the scene, multiplied over it: the night's colour where it's dark, and
 // warmer and brighter around each light
-const nightColour = 0x4a5280
+const defaultNight = 0x4a5280
 const lightMapScale = 4
 // How far down the map of light goes: past the scene's bottom, over the road in front
 // of the houses, so the street lamps and what's lit beside it light it too
@@ -32,10 +32,10 @@ const radialTexture = (size: number, stops: [number, number][]) => {
 // else. What's too bright to brighten that far, like its lit windows, is made up for by
 // a copy of just the shortfall, added on above the night. Both are drawn once, on the
 // graphics card, from the house as drawn
-const night = [nightColour >> 16, (nightColour >> 8) & 0xff, nightColour & 0xff].map(level => level / 255)
+const levels = (colour: number) => [colour >> 16, (colour >> 8) & 0xff, colour & 0xff].map(level => level / 255)
 // A drawing of a house, brightened by as much as the night darkens it, and what's left
 // over above the night's colour, at a resolution of its own
-const litByNight = (app: Application, drawn: Texture, shortfallResolution: number) => {
+const litByNight = (app: Application, drawn: Texture, shortfallResolution: number, night: number[]) => {
   const redraw = (matrix: ColorMatrix, resolution = drawn.source.resolution) => {
     const copy = new Sprite(drawn)
     const filter = new ColorMatrixFilter()
@@ -55,10 +55,10 @@ const litByNight = (app: Application, drawn: Texture, shortfallResolution: numbe
   }
 }
 
-const undoNight = (app: Application, house: Sprite, url: string) => {
+const undoNight = (app: Application, house: Sprite, url: string, night: number[]) => {
   // What's left over at half the resolution, as it's only the flat colours of the lit
   // windows, and it saves a good deal of memory on a phone
-  const {lit, shortfall: leftOver} = litByNight(app, house.texture, house.texture.source.resolution / 2)
+  const {lit, shortfall: leftOver} = litByNight(app, house.texture, house.texture.source.resolution / 2, night)
   house.texture = lit
   const shortfall = new Sprite(leftOver)
   // The house as drawn isn't shown any more, so it's let go from the loaded assets
@@ -74,8 +74,10 @@ const undoNight = (app: Application, house: Sprite, url: string) => {
 // The night over the street, with lights that can be added to it. setNight sets how
 // dark it is, from 0 (as by day) to 1. It's drawn above everything placed in the scene
 // up to zIndex sceneHeight, so things drawn above that, like sparks, aren't darkened.
-// Its map of light covers the scenery's whole width, from its left edge
-const createLighting = (app: Application, background: Background) => {
+// Its map of light covers the scenery's whole width, from its left edge. The night's
+// colour is a street look's own, if it has one, for a brighter night or a darker one
+const createLighting = (app: Application, background: Background, nightColour = defaultNight) => {
+  const night = levels(nightColour)
   // Shared with whatever wants a glow of the same shape
   const glowTexture = radialTexture(128, [[0, 1], [0.2, 0.6], [0.45, 0.25], [0.7, 0.08], [1, 0]])
   const lightMap = RenderTexture.create({width: (scenery.right - scenery.left) / lightMapScale, height: litDepth / lightMapScale})
@@ -100,7 +102,7 @@ const createLighting = (app: Application, background: Background) => {
   background.decorations.addChild(shade, shadeAround)
   // Each house along the street, with what's too bright to brighten added back over it
   const houseShortfall = new Container()
-  const shortfalls = background.houses.map(({sprite, url}) => houseShortfall.addChild(undoNight(app, sprite, url)))
+  const shortfalls = background.houses.map(({sprite, url}) => houseShortfall.addChild(undoNight(app, sprite, url, night)))
   houseShortfall.visible = false
   houseShortfall.zIndex = sceneHeight + 1
   // Whoever stands in front of the houses, cut out of what's added back over them, so
@@ -139,7 +141,7 @@ const createLighting = (app: Application, background: Background) => {
     // Each house's left over brightness, added over it above the night, by its place
     // along the street, and a drawing of part of a house lit the same way, as both
     houseShortfalls: shortfalls as readonly Sprite[],
-    litByNight: (drawn: Texture) => litByNight(app, drawn, drawn.source.resolution / 2),
+    litByNight: (drawn: Texture) => litByNight(app, drawn, drawn.source.resolution / 2, night),
     // Shapes of whatever stands in front of the houses, in the scene's units, for their
     // lit windows not to shine through them
     inFrontOfHouse,

@@ -66,6 +66,29 @@ const ta = {
 			hat: "தொப்பி",
 			hatHint: "இதைப் பனிமனிதனின் தலையின் மேல் இழுத்து விடுங்கள்",
 		},
+		// A Christmas crib, the nativity in its stable, put together a step at a time, a
+		// figure from the bar at each
+		crib: "கிறிஸ்துமஸ் குடில் அமையுங்கள்",
+		// A crib put on the porch, as its tooltip names it
+		cribName: "கிறிஸ்துமஸ் குடில்",
+		// Shown above the bar at the first step, and at every one after it
+		cribStart: "குடிலைத் தொடங்க இதை உங்கள் திண்ணைக்கு இழுத்து விடுங்கள்",
+		cribPlace: "இதைக் குடிலுக்குள் இழுத்து விடுங்கள்",
+		// Shown above the bar once a crib's finished
+		cribFinished: "உங்கள் குடில் தயார்! இன்னொன்று அமைக்க மற்றொரு தொழுவத்தைத் திண்ணைக்கு இழுத்து விடுங்கள்",
+		// The crib's parts, in the order they're put in
+		cribParts: {
+			stable: "மாட்டுத் தொழுவம்",
+			manger: "தீவனத் தொட்டி",
+			baby: "குழந்தை இயேசு",
+			mary: "மரியாள்",
+			joseph: "யோசேப்பு",
+			animals: "எருதும் கழுதையும்",
+			shepherd: "இடையனும் ஆட்டுக்குட்டியும்",
+			kings: "மூன்று ஞானிகள்",
+			angel: "வானதூதர்",
+			star: "பெத்லகேம் நட்சத்திரம்",
+		},
 		housePickerHint: "கிறிஸ்துமஸுக்காக அதை அலங்கரியுங்கள். உங்கள் அக்கம்பக்கத்தினர் ஏற்கெனவே தங்கள் மரங்களையும் விளக்குகளையும் வைத்துவிட்டார்கள், பனி பெய்துகொண்டிருக்கிறது.",
 	},
 	tools: {

@@ -189,7 +189,7 @@ test("a diya dragged by a finger is held by a hand, which goes once it's let go"
   await page.waitForTimeout(800)
   assert.ok(await handPixels(porch) < notShown, "nothing hand-coloured there before")
   await touchDown(slot(0), porch)
-  const holding = await handPixels(porch)
+  const holding = await holdingFrom(porch)
   await touchUp()
   assert.ok(holding > shown, `the hand holds the diya (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(porch) < notShown, "the hand's gone once the diya's let go")
@@ -198,7 +198,7 @@ test("a diya dragged by a finger is held by a hand, which goes once it's let go"
 test("the match dragged by a finger is held by a hand", async () => {
   const at = {x: porch.x + 150, y: porch.y}
   await touchDown(slot(3), at)
-  const holding = await handPixels(at)
+  const holding = await holdingFrom(at)
   await touchUp()
   assert.ok(holding > shown, `the hand holds the match (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(at) < notShown, "the hand's gone once the match is put back")
@@ -209,7 +209,7 @@ test("a firework dragged by a finger is held by a hand", async () => {
   await page.waitForTimeout(800)
   const at = {x: porch.x - 150, y: porch.y}
   await touchDown(slot(0), at)
-  const holding = await handPixels(at)
+  const holding = await holdingFrom(at)
   await touchUp()
   assert.ok(holding > shown, `the hand holds the anar (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(at) < notShown, "the hand's gone once the anar's let go")
@@ -231,7 +231,7 @@ test("a kandil's frame dragged by a finger is held by a hand", async () => {
   await page.waitForTimeout(800)
   const at = {x: porch.x - 100, y: porch.y - 45}
   await touchDown(slot(0), at)
-  const holding = await handPixels(at)
+  const holding = await holdingFrom(at)
   await touchUp()
   assert.ok(holding > shown, `the hand holds the frame (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(at) < notShown, "the hand's gone once the frame's let go")
@@ -259,7 +259,7 @@ test("a string of fairy lights hung by a finger is held up by a hand, and hung",
   const from = {x: porch.x + 40, y: 145}
   const to = {x: porch.x + 260, y: 135}
   await touchDown(from, to)
-  const holding = await handPixels(to)
+  const holding = await holdingFrom(to)
   await touchUp()
   assert.ok(holding > shown, `the hand holds the string's end (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(to) < notShown, "the hand's gone once the string's hung")
@@ -312,9 +312,9 @@ const blueRisesFrom = async (clip, before, least, timeout = 10000) => {
 // That something placed's tooltip says something of it, from hovering over it with the
 // mouse, again and again until it does, as on a slow machine pouring oil or striking the
 // match takes longer than it should
-const says = async (at, text) => {
+const says = async (at, text, within = 20000) => {
   const said = page.getByText(text, {exact: true})
-  const until = Date.now() + 20000
+  const until = Date.now() + within
   for (;;) {
     await page.mouse.move(at.x - 60, at.y - 60)
     await page.mouse.move(at.x, at.y - 4, {steps: 4})
@@ -328,6 +328,18 @@ const says = async (at, text) => {
     }
   }
   await page.mouse.move(at.x - 60, at.y - 60)
+}
+// How much of the square round a point is skin once the hand's there, polled rather than
+// looked at after a fixed wait, as the frame that draws it can come late on a busy machine.
+// Gives up after `timeout` with what it last saw, which the assertion then judges
+const holdingFrom = async (at, timeout = 10000) => {
+  const until = Date.now() + timeout
+  let held = await handPixels(at)
+  while (held <= shown && Date.now() < until) {
+    await page.waitForTimeout(200)
+    held = await handPixels(at)
+  }
+  return held
 }
 // Whether the hand's gone from the square round a point, as it is once the match is put
 // away, which waits for whatever it's lighting to catch: polled rather than looked at after
@@ -352,7 +364,9 @@ test("oil goes into a diya the bottle only touches, not just one under the point
   await says(diya, "Needs oil")
   // The pointer's above the bowl, clear of it, but the bottle reaches down onto it
   await mouseDrag(slot(2), {x: diya.x, y: diya.y - 22})
-  await says(diya, "Ready to light with the matchstick")
+  // The pour takes about a second and a half of the game's time, which a slow machine's
+  // frames, counted up to a tenth of a second each, can take well over 20 seconds to show
+  await says(diya, "Ready to light with the matchstick", 60000)
 })
 
 test("the Fireworks bar's matchstick lights a diya", async () => {
@@ -469,12 +483,14 @@ test("the match let go a moment after it's put to a diya still lights it", async
 test("a click on the matchstick takes it in hand, to light a diya by moving the mouse over it", async () => {
   const at = {x: porch.x + 20, y: porch.y - 35}
   await readyDiya(at)
+  await page.evaluate(() => window.vibrations.length = 0)
   await page.mouse.click(slot(3).x, slot(3).y)
   // No button held, as it's carried
   await page.mouse.move(at.x + 14, at.y - 18, {steps: 12})
   // Held there till it's caught, which on a slow machine, whose frames are only counted
-  // up to a tenth of a second, takes a good deal longer than a second, then put away
-  await page.waitForTimeout(6000)
+  // up to a tenth of a second, takes a good deal longer than a second: waited for by the
+  // buzz of something lit, not a fixed time, then put away
+  await page.waitForFunction(() => window.vibrations.includes(30), undefined, {timeout: 60000})
   await page.keyboard.press("Escape")
   await says(at, "Lit")
 })

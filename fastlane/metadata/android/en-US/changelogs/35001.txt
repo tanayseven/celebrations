@@ -1,0 +1,1 @@
+• Update dependency vite to v8.4.2 (#151)

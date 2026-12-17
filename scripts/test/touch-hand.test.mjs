@@ -318,6 +318,18 @@ const bluePixels = async clip => {
     return count / (canvas.width * canvas.height)
   }, shot.toString("base64"))
 }
+// How much of a part of the screen is blue once it's more than `least` above `before`, or
+// as it is when that hasn't happened within `timeout`, polled rather than looked at after a
+// fixed wait, as how soon a drawing shows depends on how busy the machine is
+const blueRisesFrom = async (clip, before, least, timeout = 10000) => {
+  const until = Date.now() + timeout
+  let now = await bluePixels(clip)
+  while (now <= before + least && Date.now() < until) {
+    await page.waitForTimeout(200)
+    now = await bluePixels(clip)
+  }
+  return now
+}
 // That something placed's tooltip says something of it, from hovering over it with the
 // mouse, again and again until it does, as on a slow machine pouring oil or striking the
 // match takes longer than it should
@@ -337,6 +349,18 @@ const says = async (at, text) => {
     }
   }
   await page.mouse.move(at.x - 60, at.y - 60)
+}
+// Whether the hand's gone from the square round a point, as it is once the match is put
+// away, which waits for whatever it's lighting to catch: polled rather than looked at after
+// a fixed wait, as how long that takes depends on how busy the machine is
+const handGoneFrom = async (at, timeout = 30000) => {
+  const until = Date.now() + timeout
+  let held = await handPixels(at)
+  while (held >= notShown && Date.now() < until) {
+    await page.waitForTimeout(200)
+    held = await handPixels(at)
+  }
+  return held
 }
 // Where a diya's put down, standing on the porch, away from what the tests before left
 const diya = {x: porch.x + 70, y: porch.y - 10}
@@ -425,10 +449,10 @@ test("a tap on the matchstick, then on a diya, lights it, and a tap on nothing p
   // Still in hand, held to the diya by the stick, the hand reaching up from below right
   const hand = {x: at.x + 90, y: at.y + 55}
   assert.ok(await handPixels(hand) > shown, "the match is still in hand by the diya")
-  // Up on the house, with nothing to light
+  // Up on the house, with nothing to light, which puts the match away once the diya has
+  // caught, which takes a second, or longer on a slow machine
   await page.touchscreen.tap(porch.x, 60)
-  await settle(page, 300)
-  assert.ok(await handPixels(hand) < notShown, "the match is put away")
+  assert.ok(await handGoneFrom(hand) < notShown, "the match is put away")
   await says(at, "Lit")
 })
 
@@ -513,8 +537,7 @@ test("a ready-made rangoli design, mixed in its panel, is put down where the flo
   const clip = {x: at.x - 50, y: at.y - 25, width: 100, height: 50}
   const before = await bluePixels(clip)
   await page.touchscreen.tap(at.x, at.y)
-  await settle(page, 500)
-  const after = await bluePixels(clip)
+  const after = await blueRisesFrom(clip, before, 0.02)
   assert.ok(after > before + 0.02, `the design's blue ring is on the floor there (${before.toFixed(3)} to ${after.toFixed(3)} of it blue)`)
 })
 
@@ -526,7 +549,7 @@ test("a ready-made rangoli design is slid by a finger to where it's let go", asy
   const before = await bluePixels(clip)
   await touchDown(from, to)
   await touchUp()
-  const after = await bluePixels(clip)
+  const after = await blueRisesFrom(clip, before, 0.02)
   assert.ok(after > before + 0.02, `the design's blue ring is on the floor where it was let go (${before.toFixed(3)} to ${after.toFixed(3)} of it blue)`)
 })
 

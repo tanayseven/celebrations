@@ -189,7 +189,7 @@ test("a diya dragged by a finger is held by a hand, which goes once it's let go"
   await page.waitForTimeout(800)
   assert.ok(await handPixels(porch) < notShown, "nothing hand-coloured there before")
   await touchDown(slot(0), porch)
-  const holding = await handPixels(porch)
+  const holding = await holdingFrom(porch)
   await touchUp()
   assert.ok(holding > shown, `the hand holds the diya (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(porch) < notShown, "the hand's gone once the diya's let go")
@@ -198,7 +198,7 @@ test("a diya dragged by a finger is held by a hand, which goes once it's let go"
 test("the match dragged by a finger is held by a hand", async () => {
   const at = {x: porch.x + 150, y: porch.y}
   await touchDown(slot(3), at)
-  const holding = await handPixels(at)
+  const holding = await holdingFrom(at)
   await touchUp()
   assert.ok(holding > shown, `the hand holds the match (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(at) < notShown, "the hand's gone once the match is put back")
@@ -209,7 +209,7 @@ test("a firework dragged by a finger is held by a hand", async () => {
   await page.waitForTimeout(800)
   const at = {x: porch.x - 150, y: porch.y}
   await touchDown(slot(0), at)
-  const holding = await handPixels(at)
+  const holding = await holdingFrom(at)
   await touchUp()
   assert.ok(holding > shown, `the hand holds the anar (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(at) < notShown, "the hand's gone once the anar's let go")
@@ -231,7 +231,7 @@ test("a kandil's frame dragged by a finger is held by a hand", async () => {
   await page.waitForTimeout(800)
   const at = {x: porch.x - 100, y: porch.y - 45}
   await touchDown(slot(0), at)
-  const holding = await handPixels(at)
+  const holding = await holdingFrom(at)
   await touchUp()
   assert.ok(holding > shown, `the hand holds the frame (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(at) < notShown, "the hand's gone once the frame's let go")
@@ -259,7 +259,7 @@ test("a string of fairy lights hung by a finger is held up by a hand, and hung",
   const from = {x: porch.x + 40, y: 145}
   const to = {x: porch.x + 260, y: 135}
   await touchDown(from, to)
-  const holding = await handPixels(to)
+  const holding = await holdingFrom(to)
   await touchUp()
   assert.ok(holding > shown, `the hand holds the string's end (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(to) < notShown, "the hand's gone once the string's hung")
@@ -328,6 +328,18 @@ const says = async (at, text, within = 20000) => {
     }
   }
   await page.mouse.move(at.x - 60, at.y - 60)
+}
+// How much of the square round a point is skin once the hand's there, polled rather than
+// looked at after a fixed wait, as the frame that draws it can come late on a busy machine.
+// Gives up after `timeout` with what it last saw, which the assertion then judges
+const holdingFrom = async (at, timeout = 10000) => {
+  const until = Date.now() + timeout
+  let held = await handPixels(at)
+  while (held <= shown && Date.now() < until) {
+    await page.waitForTimeout(200)
+    held = await handPixels(at)
+  }
+  return held
 }
 // Whether the hand's gone from the square round a point, as it is once the match is put
 // away, which waits for whatever it's lighting to catch: polled rather than looked at after

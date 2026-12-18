@@ -1,0 +1,2 @@
+• Update dependency aws-cli to v2.43.7 (#154)
+• Update dependency @types/node to v26.6.12 (#153)

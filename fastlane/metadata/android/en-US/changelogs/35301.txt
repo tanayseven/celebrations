@@ -1,0 +1,1 @@
+• Update dependency playwright-core to v1.66.0 (#155)

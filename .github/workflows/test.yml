@@ -21,8 +21,10 @@ jobs:
     # A version, not ubuntu-latest, so a newer one comes as an update of its own, which
     # these tests run on before it's taken
     runs-on: ubuntu-26.04
-    # Usually done in 11 or 12 minutes, but a slow runner can take twice that
-    timeout-minutes: 30
+    # The browser tests in scripts/test take about 40 minutes of test time between them
+    # (the touch-hand ones alone take around 30, waiting on a busy machine's frames), so
+    # the whole job, with its installs and builds, needs more than 30 minutes
+    timeout-minutes: 60
     env:
       # Every one of mise's protections, which it only takes from the environment
       MISE_PARANOID: 1

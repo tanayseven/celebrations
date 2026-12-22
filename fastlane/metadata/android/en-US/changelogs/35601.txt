@@ -1,0 +1,2 @@
+• Update dependency aws-cli to v2.44.0 (#160)
+• Update dependency go to v1.27.5 (#159)

@@ -125,6 +125,19 @@ const changedSince = (before, at, size) => pixelsAt(at, size).then(after => page
   return count / (a.length / 4)
 }, {before, after}))
 
+// How much of a square changed since it was drawn before, once it's more than `least`, or
+// as it is when that hasn't happened within 10 seconds: polled rather than looked at after
+// a fixed wait, as how soon a drawing shows depends on how busy the machine is
+const changedPast = async (before, at, size, least) => {
+  const until = Date.now() + 10000
+  let changed = await changedSince(before, at, size)
+  while (changed <= least && Date.now() < until) {
+    await page.waitForTimeout(250)
+    changed = await changedSince(before, at, size)
+  }
+  return changed
+}
+
 // How much of a square round a point is a colour, by a test of its red, green and blue
 const share = async (at, size, matches) => {
   const shot = await page.screenshot({clip: {x: at.x - size / 2, y: at.y - size / 2, width: size, height: size}})
@@ -201,8 +214,7 @@ test("a tree's put up unlit, and its lights dragged onto it light it up", async 
   const around = {x: porch.x, y: porch.y - 70}
   const unlit = await pixelsAt(around, 90)
   await touchDrag(slot(5), branches)
-  await page.waitForTimeout(500)
-  const lit = await changedSince(unlit, around, 90)
+  const lit = await changedPast(unlit, around, 90, 0.3)
   assert.ok(lit > 0.3, `the tree's lit up round it (${lit} of it changed)`)
   assert.deepEqual(errors, [])
 })
@@ -212,7 +224,7 @@ test("Santa dragged onto the porch stands there", async () => {
   const spot = {x: 640, y: 225}
   const before = await pixelsAt({x: spot.x, y: spot.y - 40}, 40)
   await touchDrag(slot(2), spot)
-  const santa = await changedSince(before, {x: spot.x, y: spot.y - 40}, 40)
+  const santa = await changedPast(before, {x: spot.x, y: spot.y - 40}, 40, 0.4)
   assert.ok(santa > 0.4, `Santa's where he's put (${santa} of it changed)`)
   assert.deepEqual(errors, [])
 })
@@ -231,11 +243,11 @@ test("a snowman's built a step at a time, and a part taken out of order says wha
   const body = {x: ball.x, y: ball.y - 60}
   const empty = await pixelsAt(ball, 40)
   await touchDrag(slot(0), ball)
-  const base = await changedSince(empty, ball, 40)
+  const base = await changedPast(empty, ball, 40, 0.4)
   assert.ok(base > 0.4, `the big snowball's where it's put (${base} of it changed)`)
   const noMiddle = await pixelsAt(body, 30)
   await touchDrag(slot(1), body)
-  const middle = await changedSince(noMiddle, body, 30)
+  const middle = await changedPast(noMiddle, body, 30, 0.25)
   assert.ok(middle > 0.25, `the snowball's on top of the big one (${middle} of it changed)`)
   for (let part = 2; part < 9; part++) {
     await touchDrag(slot(part), body)

@@ -133,7 +133,18 @@ case $platform in
     cp -R "$app" "$image/"
     ln -s /Applications "$image/Applications"
     dmg="$out/$name-$version-macos.dmg"
-    hdiutil create -volname "Celebrations" -srcfolder "$image" -ov -format UDZO "$dmg"
+    # hdiutil's often "Resource busy" on a CI runner, as the app's just been signed and
+    # zipped, which a moment later puts right, so it's tried again a few times
+    for attempt in 1 2 3 4 5; do
+      if hdiutil create -volname "Celebrations" -srcfolder "$image" -ov -format UDZO "$dmg"; then
+        break
+      elif [[ $attempt == 5 ]]; then
+        echo "hdiutil couldn't make the disk image after $attempt tries" >&2
+        exit 1
+      fi
+      echo "hdiutil failed, trying again in $((attempt * 5)) seconds" >&2
+      sleep $((attempt * 5))
+    done
     rm -rf "$image"
     if [[ -n $identity ]]; then
       codesign --force --timestamp --sign "$identity" "$dmg"

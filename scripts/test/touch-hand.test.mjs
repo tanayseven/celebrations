@@ -437,11 +437,11 @@ test("a tap on the matchstick, then on a diya, lights it, and a tap on nothing p
   // Held up from the slot by the hand, ready
   assert.ok(await handPixels({x: slot(3).x, y: slot(3).y}) > shown, "the match is in hand")
   await page.touchscreen.tap(at.x, at.y - 6)
-  // Struck and caught, which takes a second, or longer on a slow machine
-  await page.waitForTimeout(2500)
-  // Still in hand, held to the diya by the stick, the hand reaching up from below right
+  // Struck and caught, which takes a second, or longer on a slow machine. Still in hand,
+  // held to the diya by the stick, the hand reaching up from below right, polled rather
+  // than looked at after a fixed wait
   const hand = {x: at.x + 90, y: at.y + 55}
-  assert.ok(await handPixels(hand) > shown, "the match is still in hand by the diya")
+  assert.ok(await holdingFrom(hand) > shown, "the match is still in hand by the diya")
   // Up on the house, with nothing to light, which puts the match away once the diya has
   // caught, which takes a second, or longer on a slow machine
   await page.touchscreen.tap(porch.x, 60)
@@ -462,7 +462,8 @@ test("taps on one diya after another, without waiting, light each of them in tur
   // Then put away, once both have caught
   await page.waitForTimeout(150)
   await page.touchscreen.tap(porch.x, 60)
-  await page.waitForTimeout(4000)
+  // Each caught diya is waited for by its tooltip, not a fixed time, as how long that
+  // takes depends on how busy the machine is
   await says(first, "Lit")
   await says(second, "Lit")
 })
@@ -476,7 +477,8 @@ test("the match let go a moment after it's put to a diya still lights it", async
   // Let go as it's struck, long before it's caught
   await page.waitForTimeout(200)
   await page.mouse.up()
-  await page.waitForTimeout(2500)
+  // Waited for by the diya's tooltip, not a fixed time, as how long it takes to catch
+  // depends on how busy the machine is
   await says(at, "Lit")
 })
 

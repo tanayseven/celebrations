@@ -1,0 +1,4 @@
+• Update Gradle to v9.9.4 (#163)
+• Update dependency python to v3.15.3 (#161)
+• Update dependency vite to v8.4.4 (#158)
+• Update dependency aws-cli to v2.44.1 (#162)

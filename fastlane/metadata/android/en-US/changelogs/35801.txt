@@ -1,0 +1,1 @@
+• Update Wails to v2.17.3 (#165)

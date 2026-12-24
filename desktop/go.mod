@@ -2,7 +2,7 @@ module github.com/tanayseven/celebrations/desktop
 
 go 1.27.3
 
-require github.com/wailsapp/wails/v2 v2.17.1
+require github.com/wailsapp/wails/v2 v2.17.3
 
 require (
 	git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3 // indirect

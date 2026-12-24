@@ -312,7 +312,7 @@ const blueRisesFrom = async (clip, before, least, timeout = 10000) => {
 // That something placed's tooltip says something of it, from hovering over it with the
 // mouse, again and again until it does, as on a slow machine pouring oil or striking the
 // match takes longer than it should
-const says = async (at, text, within = 20000) => {
+const says = async (at, text, within = 60000) => {
   const said = page.getByText(text, {exact: true})
   const until = Date.now() + within
   for (;;) {

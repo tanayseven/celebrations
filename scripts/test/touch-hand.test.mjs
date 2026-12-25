@@ -311,7 +311,10 @@ const blueRisesFrom = async (clip, before, least, timeout = 10000) => {
 }
 // That something placed's tooltip says something of it, from hovering over it with the
 // mouse, again and again until it does, as on a slow machine pouring oil or striking the
-// match takes longer than it should
+// match takes longer than it should. Each time it's hovered it's waited on for a good while
+// before the pointer's taken away and put back, as moving off puts the tooltip away: on a
+// busy machine, whose frames come seconds apart, a short wait would take the pointer off
+// before the tooltip, or the badge that opens it, was ever drawn, again and again
 const says = async (at, text, within = 60000) => {
   const said = page.getByText(text, {exact: true})
   const until = Date.now() + within
@@ -319,7 +322,7 @@ const says = async (at, text, within = 60000) => {
     await page.mouse.move(at.x - 60, at.y - 60)
     await page.mouse.move(at.x, at.y - 4, {steps: 4})
     try {
-      await said.waitFor({timeout: 1500})
+      await said.waitFor({timeout: 8000})
       break
     } catch (error) {
       if (Date.now() > until) {

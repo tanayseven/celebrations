@@ -4,7 +4,7 @@
 # README) and commit both files
 [tools]
 # Capacitor 9's CLI needs Node 24 or newer
-node = "26.15.0"
+node = "26.15.1"
 # For Gradle's Android build
 java = "temurin-21.0.13+9.0.LTS"
 # Attaches the APK to a GitHub release (android.yml)

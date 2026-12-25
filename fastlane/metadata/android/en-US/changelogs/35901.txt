@@ -1,0 +1,3 @@
+• Update Node.js to v26.15.1 (#166)
+• Update dependency aws-cli to v2.44.3 (#164)
+• Update dependency playwright-core to v1.66.1 (#167)

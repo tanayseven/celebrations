@@ -1,0 +1,4 @@
+• Update Wails to v2.17.4 (#171)
+• Update dependency androidx.coordinatorlayout:coordinatorlayout to v1.4.0 (#168)
+• Update dependency gh to v2.108.0 (#170)
+• Update dependency aws-cli to v2.44.5 (#169)

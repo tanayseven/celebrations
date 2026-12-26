@@ -23,20 +23,20 @@ url_api = "https://api.github.com/repos/goreleaser/nfpm/releases/assets/86845502
 provenance = "cosign"
 
 [[tools.aws-cli]]
-version = "2.44.3"
+version = "2.44.5"
 backend = "aqua:aws/aws-cli"
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "sha256:e01caa764c28810d6384793e39c25a93fa98a6bb7c4acde01d835776b297aa55"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.3.zip"
+checksum = "sha256:3a82acac31f98f4d89e09ac9d2ced10ec21a1092608d433f5b4949bac2688aa5"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.5.zip"
 
 [tools.aws-cli."platforms.macos-arm64"]
-checksum = "sha256:c7ca3948c42874f2e9b53c5169b9762a2d1015e438fc1e70ff84756fda604512"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.3.pkg"
+checksum = "sha256:5cddfc3530bff61d7d1f555de4fd09233d98c808c26a98e989cabc3fcfb674db"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.5.pkg"
 
 [tools.aws-cli."platforms.windows-x64"]
-checksum = "sha256:9711108543b4e77038b41c5e3e1300033d13b07873511e147d25183c28df2c42"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.3.msi"
+checksum = "sha256:3356561d3facb30ae64cfc1a4765c3aae331ad7b8dc778efc1888917a8b6b9bf"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.5.msi"
 
 [[tools.gcloud]]
 version = "591.0.0"

@@ -27,6 +27,18 @@ allprojects {
     ext {
         cdvPluginPostBuildExtras = []
     }
+    // coordinatorlayout 1.4.0 needs every module that depends on it, the Capacitor
+    // libraries included, to compile against API 36.1 or later. Set in afterEvaluate so
+    // it applies after each module's own build script and before AGP reads compileSdk
+    afterEvaluate { p ->
+        if (p.plugins.hasPlugin('com.android.library') || p.plugins.hasPlugin('com.android.application')) {
+            p.android.compileSdk {
+                version = release(rootProject.ext.compileSdkVersion) {
+                    minorApiLevel = 1
+                }
+            }
+        }
+    }
 }
 
 task clean(type: Delete) {

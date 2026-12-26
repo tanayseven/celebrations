@@ -14,7 +14,7 @@ aws-cli = "2.44.3"
 # The desktop apps for Windows, macOS and Linux: Go, Wails, which builds them around
 # the system's web view, and nfpm, which packages the Linux one (desktop.yml)
 go = "1.27.5"
-"go:github.com/wailsapp/wails/v2/cmd/wails" = "v2.17.3"
+"go:github.com/wailsapp/wails/v2/cmd/wails" = "v2.17.4"
 "aqua:goreleaser/nfpm" = "2.49.2"
 # Sets up Google Play's publishing in Google Cloud: its API, and the service account
 # android.yml publishes with. mise has it only through a vfox plugin, which runs the

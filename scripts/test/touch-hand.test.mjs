@@ -245,6 +245,7 @@ test("a kandil just made takes paper tapped in the bar, and says so when it can'
   // Already wrapped, a second paper isn't taken, and that's felt
   await page.touchscreen.tap(slot(2).x, slot(2).y)
   await page.waitForTimeout(400)
+  await vibratedAtLeast(2)
   assert.deepEqual(await page.evaluate(() => window.vibrations), [20, [25, 60, 25]])
   // Until the kandil's tooltip, saying what it needs, has gone, as it can cover the rail
   await page.waitForTimeout(2800)
@@ -263,6 +264,7 @@ test("a string of fairy lights hung by a finger is held up by a hand, and hung",
   await touchUp()
   assert.ok(holding > shown, `the hand holds the string's end (${holding.toFixed(3)} of the square)`)
   assert.ok(await handPixels(to) < notShown, "the hand's gone once the string's hung")
+  await vibratedAtLeast(1)
   assert.deepEqual(await page.evaluate(() => window.vibrations), [20], "hung, it's felt")
 })
 
@@ -355,6 +357,12 @@ const handGoneFrom = async (at, timeout = 30000) => {
     held = await handPixels(at)
   }
   return held
+}
+// Waits until the game has asked for at least `count` vibrations, as when one's asked for
+// depends on how busy the machine is, then gives up after `timeout`, leaving the
+// assertion that follows to judge what was asked for
+const vibratedAtLeast = async (count, timeout = 30000) => {
+  await page.waitForFunction(count => window.vibrations.length >= count, count, {timeout}).catch(() => {})
 }
 // Where a diya's put down, standing on the porch, away from what the tests before left
 const diya = {x: porch.x + 70, y: porch.y - 10}
@@ -507,7 +515,8 @@ test("a diya let go off the porch goes back, buzzes, and its slot says where it 
   // Shown up in the sky, well off the porch
   await touchDown(slot(0), {x: porch.x + 64, y: 40 + 64})
   await touchUp()
-  await page.getByText("An oil lamp. Drag one onto the porch", {exact: true}).waitFor({timeout: 3000})
+  await page.getByText("An oil lamp. Drag one onto the porch", {exact: true}).waitFor({timeout: 30000})
+  await vibratedAtLeast(1)
   assert.deepEqual(await page.evaluate(() => window.vibrations), [[25, 60, 25]])
 })
 
@@ -517,6 +526,7 @@ test("a diya put down on the porch by a finger is felt", async () => {
   const shownAt = {x: porch.x + 250, y: porch.y + 10}
   await touchDown(slot(0), {x: shownAt.x + 64, y: shownAt.y + 64})
   await touchUp()
+  await vibratedAtLeast(1)
   assert.deepEqual(await page.evaluate(() => window.vibrations), [12])
 })
 

@@ -30,7 +30,12 @@ def releaseVersion = {
 
 android {
     namespace "tech.tanay.diwali"
-    compileSdk rootProject.ext.compileSdkVersion
+    // coordinatorlayout 1.4.0 needs apps to compile against API 36.1 or later
+    compileSdk {
+        version = release(rootProject.ext.compileSdkVersion) {
+            minorApiLevel = 1
+        }
+    }
     defaultConfig {
         applicationId "tech.tanay.diwali"
         minSdkVersion rootProject.ext.minSdkVersion

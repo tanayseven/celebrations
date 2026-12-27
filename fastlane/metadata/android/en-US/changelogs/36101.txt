@@ -1,0 +1,2 @@
+• Update dependency pixi.js to v8.24.0 (#172)
+• Update dependency typescript to v7.1.2 (#173)

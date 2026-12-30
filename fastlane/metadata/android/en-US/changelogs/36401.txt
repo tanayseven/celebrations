@@ -1,0 +1,2 @@
+• Update dependency aws-cli to v2.44.8 (#177)
+• Update Capacitor to v9.2.1 (#176)
